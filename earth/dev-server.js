@@ -568,7 +568,7 @@ function fuelIdentify(req, res) {
  */
 var DATA = path.join(__dirname, "public/data");
 var FORECASTS = process.env.OPS_FORECASTS || path.join(DATA, "forecasts");  // env var only to test with a fixture
-var DEFAULT_TIME = "2026-08-02T12:00:00Z";  // the demo moment
+var DEFAULT_TIME = "2026-08-14T12:00:00Z";  // the demo moment (issue of the ops demo fire, public/ops/ops.js)
 var BOUNDS = process.env.OPS_BOUNDS || path.join(DATA, "forecasts_bounds");  // lower/upper cases, scripts/growth_bounds.py
 var FORECAST_VALID_HOURS = 24;  // shortcut: assumes every forecast runs 24 h; read its "hours" once horizons differ
 var ACRES_PER_KM2 = 247.105;

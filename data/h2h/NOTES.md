@@ -66,3 +66,10 @@ at the same moment and the HRRR prefetch's flock (not enforced across nodes on G
 (`--array=` their line numbers; the cache is warm now). Same risk for 1214: resubmit failures after the first wave.
 Scoring: `uv run --script scripts/h2h_score.py 2026-08-12T12:00 2026-08-13T12:00 2026-08-14T12:00` -> results_DAY.* each + results_pooled_20260812_20260813_20260814.{md,json}
 (fire-days pooled, bootstrap over fire-days).
+
+## Ops-page demo fire (2026-11-17)
+The ops page now opens on Border 2 (FEDS 64659, WA; PyreCast slug wa-border-1), issue 2026-08-14 12Z, page time 18Z: the fire-day with
+our widest margin over PyreCast (rank recall 0.60 vs p50 0.17, buffer 0.14; own-threshold recall 0.85 vs 0.10). Best of 33, not typical.
+Export: the collect did not fetch fire-state.tif, so `scripts/h2h_demo_state.py` writes the FEDS-at-issue start (as h2h_score.py) and
+`forecast_to_geojson.py` ran on a symlinked copy of the adj1 outputs whose run.json drops OBSERVED (`data/h2h/demo/`). No worst-case bounds.
+`earth/public/data/fires/feds/index.json` rebuilt (`feds_to_earth_json.py --index`) to list the Aug 7-15 snapshots.

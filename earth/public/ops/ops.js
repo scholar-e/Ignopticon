@@ -11,12 +11,14 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const params = new URLSearchParams(location.search);
 const BASEMAPS = ["satellite"];
-// Demo day: the page opens on Aug 2, 2026 18Z, the day with ELMFIRE forecasts for its fires. ?t=now shows the latest.
-const DEMO_DAY = "2026-08-02T18:00Z";
-// Demo default fire, used only when no ?fire= is given on the demo day: SINLAHEKIN (FEDS 66433, WA). A real wildfire (WFIGS incident),
-// uncontained at issue, with bounded forecasts and FEDS truth at +12 h; the observed +12 h growth (38.9 km2) lies between the most
-// likely (11.3 km2) and worst case (45.7 km2) areas (data/bounds/heldout_per_fire.csv). A demo pick with visible growth, not a claim about accuracy.
-const DEMO_FIRE = 66433;
+// Demo day: the page opens on Aug 14, 2026 18Z, 6 h into the 12Z forecast of the demo fire. ?t=now shows the latest.
+const DEMO_DAY = "2026-08-14T18:00Z";
+// Demo default fire, used only when no ?fire= is given on the demo day: Border 2 (FEDS 64659, WA; PyreCast's "wa-border-1"), issue
+// 2026-08-14 12Z, uncontained at issue (WFIGS). Our widest margin over PyreCast in the head-to-head (MODELLING_LOG entry 38,
+// data/h2h/results_pooled_20260812_20260813_20260814.md): +12 h rank recall at equal area 0.60 vs PyreCast p50 0.17 (buffer 0.14);
+// at each model's own threshold ours found 85% of the observed growth, PyreCast p50 10%. One chosen fire-day, the best of 33,
+// not typical (ours better on 25). Exported with scripts/h2h_demo_state.py + forecast_to_geojson.py; no worst-case bounds for it.
+const DEMO_FIRE = 64659;
 const demoOpen = !params.get("fire") && (!params.get("t") || params.get("t") === DEMO_DAY);
 const state = {
   t: params.get("t") || DEMO_DAY, fire: +params.get("fire") || (demoOpen ? DEMO_FIRE : null), view: params.get("view") === "3d" ? "3d" : "2d",

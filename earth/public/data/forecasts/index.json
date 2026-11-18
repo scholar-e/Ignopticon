@@ -267,6 +267,13 @@
    "path": "64600/2026-08-02T1200.json"
   },
   {
+   "fire_id": 64659,
+   "name": "Border 2",
+   "issued": "2026-08-14T12:00:00Z",
+   "model": "ELMFIRE physics (FEDS-perimeter start, HRRR 12Z 15-min wind, HRRR/gridMET fuel moisture, no tuning)",
+   "path": "64659/2026-08-14T1200.json"
+  },
+  {
    "fire_id": 64816,
    "name": "Glasscock Co., TX",
    "issued": "2026-08-02T12:00:00Z",
