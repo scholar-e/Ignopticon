@@ -1,0 +1,20 @@
+{
+ "frozen": "2026-11-24T10:33:10+00:00",
+ "alpha": 3.0,
+ "selected_on": "2026-08-02T12:00 where_skill primary+dev (in-sample)",
+ "n": 30,
+ "fallback_fires": 2,
+ "grid_pooled_iou": {
+  "0.5": 0.10353451372168199,
+  "0.75": 0.12112937815995405,
+  "1.0": 0.130979004038224,
+  "1.5": 0.15057705057318854,
+  "2.0": 0.15547271821488054,
+  "3.0": 0.15798547454169487,
+  "4.0": 0.14859564276606532,
+  "6.0": 0.11682852759708143,
+  "8.0": 0.09382886208876856
+ },
+ "horizon_h": 12,
+ "doc": "Persistence sizing: how much from the fire's own recent FEDS growth, where from ELMFIRE's arrival order.\n\nRule (frozen in data/persist_size/rule.json before any test day is scored):\n  rate = burnable cells in P_k - P_j / hours between them, P_k the latest FEDS perimeter at or before issue and P_j the\n  latest at least 18 h before P_k (fire-observed.json, the perimeters where_skill.truth_start uses), so the window spans a\n  whole day and night (a 12 h window before a 12Z issue is mostly night); N = alpha * rate * 12 h cells.\n  Predicted growth = the N first cells of burnable & ~start ordered by ELMFIRE arrival (reached in 12 h first), then\n  distance to start. Nothing is sized or limited from the truth (unlike where_skill's equal-area domain).\n  No P_j -> fallback to the control (toa in (0, 12 h]), counted.\nArms: control (ELMFIRE as run), persist (alpha), oracle (N = observed growth, the ceiling for this ordering).\nalpha picked on Aug 2 (where_skill primary + dev, in-sample) from ALPHAS by pooled growth IoU; test days scored once.\n\nUsage: persist_size.py select            Aug 2 grid -> rule.json (refuses to overwrite)\n       persist_size.py test               Aug 3-5 + h2h Aug 12-14 with the frozen alpha -> results.{json,md}\n"
+}

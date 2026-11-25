@@ -1,0 +1,29 @@
+{
+ "frozen": "2026-11-24T22:50:51+00:00",
+ "mode": "pick_cut",
+ "alpha": 1.5,
+ "selected_on": "2026-08-02T12:00 multiday uncontained (in-sample)",
+ "n": 31,
+ "control_pooled_iou": 0.10926708966177262,
+ "grid_pooled_iou": {
+  "pick 0.5": 0.11744339831914839,
+  "pick 0.75": 0.11011409066156645,
+  "pick 1.0": 0.11414504575267045,
+  "pick 1.5": 0.11800069161812039,
+  "pick 2.0": 0.11869903790385862,
+  "pick 3.0": 0.1165113861932643,
+  "pick 4.0": 0.11641889824741045,
+  "pick 6.0": 0.11565103131666248,
+  "pick 8.0": 0.11211471618629198,
+  "pick_cut 0.5": 0.11827049951051143,
+  "pick_cut 0.75": 0.11479089771562592,
+  "pick_cut 1.0": 0.12299752513617096,
+  "pick_cut 1.5": 0.13610503823337297,
+  "pick_cut 2.0": 0.1351658805606743,
+  "pick_cut 3.0": 0.12097658196312905,
+  "pick_cut 4.0": 0.10494176867635283,
+  "pick_cut 6.0": 0.07863197403844537,
+  "pick_cut 8.0": 0.06116578947739645
+ },
+ "doc": "Persistence picks the ensemble member: how much from the fire's recent FEDS growth (persist_size.py's target), the\nphysics member whose 12 h reach is closest to it (|log| ratio, burnable cells outside the start) supplies where.\n\nMembers: the 11 worst-case members of data/multiday (adj1 + wind dir/speed + dead moisture), data/perimeter_batch/FIRE/\nruns/physics3/M/outputs. Modes: 'pick' = the chosen member's 12 h reach as is; 'pick_cut' = the chosen member's arrival\norder cut/extended (then distance) to the target, as persist_size. Target N = alpha * rate * 12 h; no rate -> adj1 reach.\nMode and alpha chosen on Aug 2 (multiday set, in-sample) by pooled growth IoU -> data/persist_member/rule.json (frozen);\nAug 3-5 scored once. Aug 12-14 has adj1 only, so it cannot be tested there.\n\nUsage: persist_member.py select | test\n"
+}

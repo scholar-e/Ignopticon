@@ -1,0 +1,16 @@
+{
+ "frozen": "2026-11-24T23:18:06+00:00",
+ "k": 6.497306452104075,
+ "quantile": 0.9,
+ "fit_on": "Aug 2-5 12Z where_skill fire-days (all used before)",
+ "n": 116,
+ "n_without_rate": 11,
+ "ratio_quantiles": {
+  "0.5": 1.3627438480173404,
+  "0.75": 2.8672854387656703,
+  "0.9": 6.497306452104075
+ },
+ "area": "A_new = max(A_entry35, k * rate_cells_h * 12 h * cell km2); same cell order (w = 1)",
+ "test": "Aug 6-7 12Z, scored once",
+ "doc": "Does the worst case catch the big, unpredictable fire-days? The frozen entry-35 worst case (data/worstcase3/calibration.json,\nw = 1, A = m(class) * 0.171 * size^0.696, earliest arrival over the local members) applied unchanged, graded on capture\n(share of FEDS +12 h burnable growth inside it). Groups frozen before any capture was computed:\n  all; big = top 10% of fire-days by observed growth km2; surprise = top 10% by observed growth / G(size) (G = the size law).\n\n  worstcase_tail.py            entry 41: Aug 3-5 (11 members) + Aug 12-14 (adj1)          -> data/worstcase_tail/results.md\n  worstcase_tail.py freeze     k for the recent-growth worst case, BEFORE any Aug 6-7 run:  -> data/worstcase_tail/rule.json\n                               k = q90 over the Aug 2-5 fire-days (all seen before) of observed burnable growth / (rate x 12 h),\n                               rate = persist_size.rate_cells_h (last ~24 h of FEDS growth); fire-days with rate 0 or none left out\n  worstcase_tail.py test       Aug 6-7 once: current worst case vs A' = max(A, k x rate x 12 h), same cell order -> results_0607.md\n"
+}

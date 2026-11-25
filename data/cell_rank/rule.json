@@ -1,0 +1,35 @@
+{
+ "frozen": "2026-11-25T10:53:49+00:00",
+ "feats": [
+  "toa_min_h",
+  "frac_reach",
+  "toa_adj1_h",
+  "dist_km",
+  "dist_rel",
+  "hot_dist_km",
+  "grow_dist_km",
+  "grow_cos",
+  "fbfm40",
+  "slope",
+  "cc",
+  "log_size",
+  "log_rate"
+ ],
+ "params": {
+  "objective": "binary",
+  "learning_rate": 0.05,
+  "num_leaves": 31,
+  "min_data_in_leaf": 200,
+  "feature_fraction": 0.8,
+  "bagging_fraction": 0.8,
+  "bagging_freq": 1,
+  "lambda_l2": 1.0,
+  "verbose": -1,
+  "num_threads": 4,
+  "seed": 0
+ },
+ "rounds": 300,
+ "trained_on": "Aug 2-7 12Z where_skill fire-days",
+ "n": 198,
+ "doc": "Learned per-cell ordering: which cells burn in the next 12 h, as a score that replaces \"earliest ensemble arrival, then\ndistance\" (worstcase_calibrate.order_for w = 1) inside a truth-free domain. Sizing is unchanged; only where.\n\nDomain (no truth used): the first max(2 x A_entry35, cells any member reaches in 12 h) candidate cells (burnable & ~start) of\nthe current order. Learned order = domain sorted by score, then the rest in the current order.\nFeatures per domain cell: ensemble earliest arrival h, share of members reaching in 12 h, adj1 arrival h, distance to start\nkm, distance / sqrt(size), distance to VIIRS hot cells of the 12 h before issue (associated-observed frames, time <= issue),\ndistance to the last ~24 h of FEDS growth and cos angle to its direction (persist_size.recent_perims), FBFM40, slope,\ncanopy cover, log size, log recent rate. Label: in FEDS +12 h (where_skill.truth_start), burnable.\nLightGBM binary, each fire-day weighs 1 (all positives up to 5000 + 10000 domain negatives sampled, reweighted).\n\n  cell_rank.py features ISSUE...   features per fire-day (where_skill manifests) -> data/cell_rank/feat/DAY/FIRE.npz\n  cell_rank.py cv                  Aug 2-7, 5 folds grouped by fire id (the same fire on other days in the same fold),\n                                   out-of-fold learned vs current order at equal area -> results_cv.md\n  cell_rank.py freeze              train on all Aug 2-7 -> model.txt, rule.json (refuses to overwrite)\n  cell_rank.py test                Aug 8-11 once with the frozen model -> results_0811.md\n"
+}

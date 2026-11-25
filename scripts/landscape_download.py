@@ -24,6 +24,7 @@ import sys
 import time
 import urllib.error
 import urllib.parse
+import http.client
 import urllib.request
 
 import numpy as np
@@ -79,7 +80,7 @@ def fetch_one(url, pixel_type, bbox, epsg, width, height, path):
                     f.write(body)
                 return
             log.warning("%s: not a GeoTIFF: %r", url, body[:200])
-        except (urllib.error.URLError, TimeoutError) as err:
+        except (urllib.error.URLError, TimeoutError, http.client.HTTPException, ConnectionError) as err:  # cut-off bodies, dropped connections too
             log.warning("%s: %s (attempt %d)", os.path.basename(path), err, attempt + 1)
         time.sleep(min(5 * 2 ** attempt, 60))
     raise RuntimeError("could not fetch " + path)

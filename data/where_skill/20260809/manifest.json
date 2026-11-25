@@ -1,0 +1,341 @@
+{
+ "frozen_by": "scripts/where_skill.py manifest, before any ranking or skill was computed",
+ "issue": "2026-08-09T12:00",
+ "horizon_h": 12,
+ "primary": [
+  {
+   "fire": "map20260809-61398",
+   "run": "data/perimeter_batch/map20260809-61398/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 657,
+   "candidate_cells": 8110,
+   "cell_m": 37.5
+  },
+  {
+   "fire": "map20260809-61855",
+   "run": "data/perimeter_batch/map20260809-61855/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 47,
+   "candidate_cells": 1901,
+   "cell_m": 37.5
+  },
+  {
+   "fire": "map20260809-63368",
+   "run": "data/perimeter_batch/map20260809-63368/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 2258,
+   "candidate_cells": 19037,
+   "cell_m": 37.5
+  },
+  {
+   "fire": "map20260809-63369",
+   "run": "data/perimeter_batch/map20260809-63369/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 1212,
+   "candidate_cells": 44754,
+   "cell_m": 75.0
+  },
+  {
+   "fire": "map20260809-63374",
+   "run": "data/perimeter_batch/map20260809-63374/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 4321,
+   "candidate_cells": 448645,
+   "cell_m": 75.0
+  },
+  {
+   "fire": "map20260809-63568",
+   "run": "data/perimeter_batch/map20260809-63568/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 1,
+   "candidate_cells": 4690,
+   "cell_m": 75.0
+  },
+  {
+   "fire": "map20260809-63588",
+   "run": "data/perimeter_batch/map20260809-63588/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 1730,
+   "candidate_cells": 31458,
+   "cell_m": 37.5
+  },
+  {
+   "fire": "map20260809-63683",
+   "run": "data/perimeter_batch/map20260809-63683/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 1984,
+   "candidate_cells": 199273,
+   "cell_m": 37.5
+  },
+  {
+   "fire": "map20260809-63715",
+   "run": "data/perimeter_batch/map20260809-63715/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 6705,
+   "candidate_cells": 195378,
+   "cell_m": 37.5
+  },
+  {
+   "fire": "map20260809-63962",
+   "run": "data/perimeter_batch/map20260809-63962/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 979,
+   "candidate_cells": 31519,
+   "cell_m": 37.5
+  },
+  {
+   "fire": "map20260809-64659",
+   "run": "data/perimeter_batch/map20260809-64659/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 1997,
+   "candidate_cells": 49009,
+   "cell_m": 37.5
+  },
+  {
+   "fire": "map20260809-65080",
+   "run": "data/perimeter_batch/map20260809-65080/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 574,
+   "candidate_cells": 35020,
+   "cell_m": 37.5
+  },
+  {
+   "fire": "map20260809-65395",
+   "run": "data/perimeter_batch/map20260809-65395/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 5151,
+   "candidate_cells": 1318088,
+   "cell_m": 75.0
+  },
+  {
+   "fire": "map20260809-65486",
+   "run": "data/perimeter_batch/map20260809-65486/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 61,
+   "candidate_cells": 11040,
+   "cell_m": 75.0
+  },
+  {
+   "fire": "map20260809-65489",
+   "run": "data/perimeter_batch/map20260809-65489/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 17268,
+   "candidate_cells": 336402,
+   "cell_m": 37.5
+  },
+  {
+   "fire": "map20260809-65682",
+   "run": "data/perimeter_batch/map20260809-65682/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 5,
+   "candidate_cells": 3720,
+   "cell_m": 37.5
+  },
+  {
+   "fire": "map20260809-65718",
+   "run": "data/perimeter_batch/map20260809-65718/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 65,
+   "candidate_cells": 2342,
+   "cell_m": 37.5
+  },
+  {
+   "fire": "map20260809-65995",
+   "run": "data/perimeter_batch/map20260809-65995/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 274,
+   "candidate_cells": 6692,
+   "cell_m": 37.5
+  },
+  {
+   "fire": "map20260809-66204",
+   "run": "data/perimeter_batch/map20260809-66204/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 816,
+   "candidate_cells": 17387,
+   "cell_m": 37.5
+  },
+  {
+   "fire": "map20260809-66244",
+   "run": "data/perimeter_batch/map20260809-66244/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 264,
+   "candidate_cells": 4810,
+   "cell_m": 37.5
+  },
+  {
+   "fire": "map20260809-66433",
+   "run": "data/perimeter_batch/map20260809-66433/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 8628,
+   "candidate_cells": 382779,
+   "cell_m": 37.5
+  },
+  {
+   "fire": "map20260809-66510",
+   "run": "data/perimeter_batch/map20260809-66510/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 6134,
+   "candidate_cells": 215179,
+   "cell_m": 37.5
+  },
+  {
+   "fire": "map20260809-66555",
+   "run": "data/perimeter_batch/map20260809-66555/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 198,
+   "candidate_cells": 35864,
+   "cell_m": 37.5
+  },
+  {
+   "fire": "map20260809-67083",
+   "run": "data/perimeter_batch/map20260809-67083/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 822,
+   "candidate_cells": 13465,
+   "cell_m": 37.5
+  },
+  {
+   "fire": "map20260809-67572",
+   "run": "data/perimeter_batch/map20260809-67572/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 1593,
+   "candidate_cells": 35356,
+   "cell_m": 37.5
+  },
+  {
+   "fire": "map20260809-67765",
+   "run": "data/perimeter_batch/map20260809-67765/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 8580,
+   "candidate_cells": 153673,
+   "cell_m": 37.5
+  },
+  {
+   "fire": "map20260809-67885",
+   "run": "data/perimeter_batch/map20260809-67885/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 1012,
+   "candidate_cells": 18417,
+   "cell_m": 37.5
+  },
+  {
+   "fire": "map20260809-68082",
+   "run": "data/perimeter_batch/map20260809-68082/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 145,
+   "candidate_cells": 6208,
+   "cell_m": 37.5
+  },
+  {
+   "fire": "map20260809-68527",
+   "run": "data/perimeter_batch/map20260809-68527/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 8,
+   "candidate_cells": 13832,
+   "cell_m": 37.5
+  },
+  {
+   "fire": "map20260809-68718",
+   "run": "data/perimeter_batch/map20260809-68718/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 4112,
+   "candidate_cells": 55888,
+   "cell_m": 37.5
+  },
+  {
+   "fire": "map20260809-68722",
+   "run": "data/perimeter_batch/map20260809-68722/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 355,
+   "candidate_cells": 3379,
+   "cell_m": 37.5
+  },
+  {
+   "fire": "map20260809-69004",
+   "run": "data/perimeter_batch/map20260809-69004/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 33162,
+   "candidate_cells": 337500,
+   "cell_m": 37.5
+  },
+  {
+   "fire": "map20260809-69506",
+   "run": "data/perimeter_batch/map20260809-69506/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 6033,
+   "candidate_cells": 406410,
+   "cell_m": 37.5
+  },
+  {
+   "fire": "map20260809-69509",
+   "run": "data/perimeter_batch/map20260809-69509/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 688,
+   "candidate_cells": 19324,
+   "cell_m": 37.5
+  },
+  {
+   "fire": "map20260809-69592",
+   "run": "data/perimeter_batch/map20260809-69592/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 1070,
+   "candidate_cells": 13513,
+   "cell_m": 37.5
+  },
+  {
+   "fire": "map20260809-69872",
+   "run": "data/perimeter_batch/map20260809-69872/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 18139,
+   "candidate_cells": 920293,
+   "cell_m": 37.5
+  },
+  {
+   "fire": "map20260809-69899",
+   "run": "data/perimeter_batch/map20260809-69899/runs/physics3/adj1/outputs",
+   "source": "multiday adj1",
+   "observed_cells": 3645,
+   "candidate_cells": 24455,
+   "cell_m": 37.5
+  }
+ ],
+ "dev": [],
+ "excluded": {
+  "map20260809-5450": "no observed burnable growth in domain at +12 h",
+  "map20260809-61652": "no adj1 run",
+  "map20260809-61854": "no adj1 run",
+  "map20260809-62041": "no adj1 run",
+  "map20260809-62595": "no adj1 run",
+  "map20260809-63372": "no adj1 run",
+  "map20260809-63960": "no observed burnable growth in domain at +12 h",
+  "map20260809-63969": "no adj1 run",
+  "map20260809-65258": "no adj1 run",
+  "map20260809-65397": "no adj1 run",
+  "map20260809-65401": "no observed burnable growth in domain at +12 h",
+  "map20260809-65487": "no adj1 run",
+  "map20260809-65726": "no adj1 run",
+  "map20260809-65727": "no adj1 run",
+  "map20260809-65900": "no adj1 run",
+  "map20260809-66055": "no adj1 run",
+  "map20260809-66203": "no adj1 run",
+  "map20260809-66737": "no adj1 run",
+  "map20260809-67316": "no exact +12 h FEDS perimeter or none at/before issue",
+  "map20260809-67569": "no adj1 run",
+  "map20260809-67610": "no adj1 run",
+  "map20260809-67614": "no adj1 run",
+  "map20260809-67758": "no adj1 run",
+  "map20260809-67766": "no adj1 run",
+  "map20260809-67815": "no adj1 run",
+  "map20260809-67816": "no adj1 run",
+  "map20260809-68052": "no adj1 run",
+  "map20260809-68212": "no adj1 run",
+  "map20260809-68370": "no adj1 run",
+  "map20260809-68539": "no exact +12 h FEDS perimeter or none at/before issue",
+  "map20260809-68716": "no adj1 run",
+  "map20260809-68941": "no adj1 run",
+  "map20260809-69384": "no adj1 run",
+  "map20260809-69581": "no exact +12 h FEDS perimeter or none at/before issue",
+  "map20260809-69860": "no exact +12 h FEDS perimeter or none at/before issue"
+ }
+}

@@ -1,0 +1,1402 @@
+{
+ "rule": {
+  "frozen": "2026-11-24T10:33:10+00:00",
+  "alpha": 3.0,
+  "selected_on": "2026-08-02T12:00 where_skill primary+dev (in-sample)",
+  "n": 30,
+  "fallback_fires": 2,
+  "grid_pooled_iou": {
+   "0.5": 0.10353451372168199,
+   "0.75": 0.12112937815995405,
+   "1.0": 0.130979004038224,
+   "1.5": 0.15057705057318854,
+   "2.0": 0.15547271821488054,
+   "3.0": 0.15798547454169487,
+   "4.0": 0.14859564276606532,
+   "6.0": 0.11682852759708143,
+   "8.0": 0.09382886208876856
+  },
+  "horizon_h": 12,
+  "doc": "Persistence sizing: how much from the fire's own recent FEDS growth, where from ELMFIRE's arrival order.\n\nRule (frozen in data/persist_size/rule.json before any test day is scored):\n  rate = burnable cells in P_k - P_j / hours between them, P_k the latest FEDS perimeter at or before issue and P_j the\n  latest at least 18 h before P_k (fire-observed.json, the perimeters where_skill.truth_start uses), so the window spans a\n  whole day and night (a 12 h window before a 12Z issue is mostly night); N = alpha * rate * 12 h cells.\n  Predicted growth = the N first cells of burnable & ~start ordered by ELMFIRE arrival (reached in 12 h first), then\n  distance to start. Nothing is sized or limited from the truth (unlike where_skill's equal-area domain).\n  No P_j -> fallback to the control (toa in (0, 12 h]), counted.\nArms: control (ELMFIRE as run), persist (alpha), oracle (N = observed growth, the ceiling for this ordering).\nalpha picked on Aug 2 (where_skill primary + dev, in-sample) from ALPHAS by pooled growth IoU; test days scored once.\n\nUsage: persist_size.py select            Aug 2 grid -> rule.json (refuses to overwrite)\n       persist_size.py test               Aug 3-5 + h2h Aug 12-14 with the frozen alpha -> results.{json,md}\n"
+ },
+ "groups": {
+  "Aug 3-5 (multi-day)": {
+   "n": 97,
+   "fallback": 6,
+   "scores": {
+    "control": {
+     "pooled_iou": 0.15259373625234324,
+     "pooled_recall": 0.38821680116342067,
+     "pooled_precision": 0.20090533294227672,
+     "pooled_ratio": 1.9323369642704382,
+     "mean_iou": 0.16055479862567923,
+     "median_ratio": 2.8898531375166887
+    },
+    "oracle": {
+     "pooled_iou": 0.18245403298034876,
+     "pooled_recall": 0.30860232684136985,
+     "pooled_precision": 0.30860232684136985,
+     "pooled_ratio": 1.0,
+     "mean_iou": 0.2056381765659607,
+     "median_ratio": 1.0
+    },
+    "persist": {
+     "pooled_iou": 0.14971570280220645,
+     "pooled_recall": 0.3770103225070575,
+     "pooled_precision": 0.19893059593980042,
+     "pooled_ratio": 1.8951852063075652,
+     "mean_iou": 0.16151317758983963,
+     "median_ratio": 1.7090813093980992
+    }
+   },
+   "diff_mean_iou": [
+    0.0009583789641603721,
+    -0.019636487117679173,
+    0.022749762083963752,
+    46,
+    44
+   ],
+   "fires": [
+    {
+     "fire": "map20260803-61398",
+     "n_obs": 398,
+     "n_base": 904254,
+     "control_pred": 767,
+     "control_hits": 316,
+     "rate_cells_h": 10.233333333333333,
+     "n_order": 904254,
+     "issue": "2026-08-03T12:00"
+    },
+    {
+     "fire": "map20260803-61855",
+     "n_obs": 866,
+     "n_base": 981352,
+     "control_pred": 12591,
+     "control_hits": 865,
+     "rate_cells_h": 0.0,
+     "n_order": 981352,
+     "issue": "2026-08-03T12:00"
+    },
+    {
+     "fire": "map20260803-63369",
+     "n_obs": 6183,
+     "n_base": 1825944,
+     "control_pred": 30802,
+     "control_hits": 4724,
+     "rate_cells_h": 607.8333333333334,
+     "n_order": 1825944,
+     "issue": "2026-08-03T12:00"
+    },
+    {
+     "fire": "map20260803-63374",
+     "n_obs": 12941,
+     "n_base": 1959093,
+     "control_pred": 963,
+     "control_hits": 646,
+     "rate_cells_h": 160.79166666666666,
+     "n_order": 1959093,
+     "issue": "2026-08-03T12:00"
+    },
+    {
+     "fire": "map20260803-63568",
+     "n_obs": 125,
+     "n_base": 555964,
+     "control_pred": 249,
+     "control_hits": 67,
+     "rate_cells_h": 1.6666666666666667,
+     "n_order": 555964,
+     "issue": "2026-08-03T12:00"
+    },
+    {
+     "fire": "map20260803-63588",
+     "n_obs": 443,
+     "n_base": 1018552,
+     "control_pred": 802,
+     "control_hits": 311,
+     "rate_cells_h": 4.416666666666667,
+     "n_order": 1018552,
+     "issue": "2026-08-03T12:00"
+    },
+    {
+     "fire": "map20260803-63683",
+     "n_obs": 5087,
+     "n_base": 1749429,
+     "control_pred": 16954,
+     "control_hits": 2993,
+     "rate_cells_h": 216.95833333333334,
+     "n_order": 1749429,
+     "issue": "2026-08-03T12:00"
+    },
+    {
+     "fire": "map20260803-63715",
+     "n_obs": 505,
+     "n_base": 929459,
+     "control_pred": 2429,
+     "control_hits": 187,
+     "rate_cells_h": 46.833333333333336,
+     "n_order": 929459,
+     "issue": "2026-08-03T12:00"
+    },
+    {
+     "fire": "map20260803-63962",
+     "n_obs": 3933,
+     "n_base": 992301,
+     "control_pred": 1885,
+     "control_hits": 997,
+     "rate_cells_h": 32.30555555555556,
+     "n_order": 992301,
+     "issue": "2026-08-03T12:00"
+    },
+    {
+     "fire": "map20260803-64659",
+     "n_obs": 3226,
+     "n_base": 1200320,
+     "control_pred": 1502,
+     "control_hits": 380,
+     "rate_cells_h": 16.104166666666668,
+     "n_order": 1200320,
+     "issue": "2026-08-03T12:00"
+    },
+    {
+     "fire": "map20260803-65080",
+     "n_obs": 579,
+     "n_base": 1112106,
+     "control_pred": 14149,
+     "control_hits": 575,
+     "rate_cells_h": 134.75,
+     "n_order": 1112106,
+     "issue": "2026-08-03T12:00"
+    },
+    {
+     "fire": "map20260803-65258",
+     "n_obs": 922,
+     "n_base": 1146177,
+     "control_pred": 820,
+     "control_hits": 439,
+     "rate_cells_h": 9.083333333333334,
+     "n_order": 1146177,
+     "issue": "2026-08-03T12:00"
+    },
+    {
+     "fire": "map20260803-65395",
+     "n_obs": 2073,
+     "n_base": 890064,
+     "control_pred": 6363,
+     "control_hits": 585,
+     "rate_cells_h": 111.08333333333333,
+     "n_order": 890064,
+     "issue": "2026-08-03T12:00"
+    },
+    {
+     "fire": "map20260803-65401",
+     "n_obs": 133,
+     "n_base": 922591,
+     "control_pred": 1144,
+     "control_hits": 79,
+     "rate_cells_h": 10.791666666666666,
+     "n_order": 922591,
+     "issue": "2026-08-03T12:00"
+    },
+    {
+     "fire": "map20260803-65486",
+     "n_obs": 10604,
+     "n_base": 618093,
+     "control_pred": 9113,
+     "control_hits": 772,
+     "rate_cells_h": 521.5833333333334,
+     "n_order": 618093,
+     "issue": "2026-08-03T12:00"
+    },
+    {
+     "fire": "map20260803-65489",
+     "n_obs": 18046,
+     "n_base": 975006,
+     "control_pred": 7049,
+     "control_hits": 2758,
+     "rate_cells_h": 202.25,
+     "n_order": 975006,
+     "issue": "2026-08-03T12:00"
+    },
+    {
+     "fire": "map20260803-65995",
+     "n_obs": 236,
+     "n_base": 1035540,
+     "control_pred": 3582,
+     "control_hits": 180,
+     "rate_cells_h": 20.541666666666668,
+     "n_order": 1035540,
+     "issue": "2026-08-03T12:00"
+    },
+    {
+     "fire": "map20260803-66055",
+     "n_obs": 1272,
+     "n_base": 998370,
+     "control_pred": 7598,
+     "control_hits": 1060,
+     "rate_cells_h": 186.875,
+     "n_order": 998370,
+     "issue": "2026-08-03T12:00"
+    },
+    {
+     "fire": "map20260803-66204",
+     "n_obs": 154,
+     "n_base": 1145706,
+     "control_pred": 476,
+     "control_hits": 111,
+     "rate_cells_h": 8.958333333333334,
+     "n_order": 1145706,
+     "issue": "2026-08-03T12:00"
+    },
+    {
+     "fire": "map20260803-66433",
+     "n_obs": 26813,
+     "n_base": 1245724,
+     "control_pred": 21446,
+     "control_hits": 9037,
+     "rate_cells_h": 1250.2916666666667,
+     "n_order": 1245724,
+     "issue": "2026-08-03T12:00"
+    },
+    {
+     "fire": "map20260803-66555",
+     "n_obs": 1870,
+     "n_base": 967059,
+     "control_pred": 21902,
+     "control_hits": 789,
+     "rate_cells_h": 397.4166666666667,
+     "n_order": 967059,
+     "issue": "2026-08-03T12:00"
+    },
+    {
+     "fire": "map20260803-66737",
+     "n_obs": 246,
+     "n_base": 1130470,
+     "control_pred": 1068,
+     "control_hits": 59,
+     "rate_cells_h": 15.5,
+     "n_order": 1130470,
+     "issue": "2026-08-03T12:00"
+    },
+    {
+     "fire": "map20260803-67083",
+     "n_obs": 1,
+     "n_base": 1138255,
+     "control_pred": 839,
+     "control_hits": 0,
+     "rate_cells_h": 3.875,
+     "n_order": 1138255,
+     "issue": "2026-08-03T12:00"
+    },
+    {
+     "fire": "map20260803-67569",
+     "n_obs": 1592,
+     "n_base": 1082432,
+     "control_pred": 2773,
+     "control_hits": 1038,
+     "rate_cells_h": 297.25,
+     "n_order": 1082432,
+     "issue": "2026-08-03T12:00"
+    },
+    {
+     "fire": "map20260803-67572",
+     "n_obs": 111,
+     "n_base": 1110410,
+     "control_pred": 2905,
+     "control_hits": 109,
+     "rate_cells_h": 106.0,
+     "n_order": 1110410,
+     "issue": "2026-08-03T12:00"
+    },
+    {
+     "fire": "map20260803-67614",
+     "n_obs": 1196,
+     "n_base": 1018899,
+     "control_pred": 5340,
+     "control_hits": 717,
+     "rate_cells_h": 70.375,
+     "n_order": 1018899,
+     "issue": "2026-08-03T12:00"
+    },
+    {
+     "fire": "map20260803-67765",
+     "n_obs": 275,
+     "n_base": 1144721,
+     "control_pred": 2575,
+     "control_hits": 252,
+     "rate_cells_h": 13.541666666666666,
+     "n_order": 1144721,
+     "issue": "2026-08-03T12:00"
+    },
+    {
+     "fire": "map20260803-67815",
+     "n_obs": 1807,
+     "n_base": 782853,
+     "control_pred": 2983,
+     "control_hits": 552,
+     "rate_cells_h": 321.5833333333333,
+     "n_order": 782853,
+     "issue": "2026-08-03T12:00"
+    },
+    {
+     "fire": "map20260803-67816",
+     "n_obs": 151,
+     "n_base": 999283,
+     "control_pred": 911,
+     "control_hits": 146,
+     "rate_cells_h": 171.16666666666666,
+     "n_order": 999283,
+     "issue": "2026-08-03T12:00"
+    },
+    {
+     "fire": "map20260803-68052",
+     "n_obs": 1593,
+     "n_base": 891779,
+     "control_pred": 853,
+     "control_hits": 185,
+     "rate_cells_h": null,
+     "n_order": 891779,
+     "issue": "2026-08-03T12:00"
+    },
+    {
+     "fire": "map20260803-68082",
+     "n_obs": 243,
+     "n_base": 1000531,
+     "control_pred": 1785,
+     "control_hits": 194,
+     "rate_cells_h": null,
+     "n_order": 1000531,
+     "issue": "2026-08-03T12:00"
+    },
+    {
+     "fire": "map20260804-61398",
+     "n_obs": 110,
+     "n_base": 903941,
+     "control_pred": 1550,
+     "control_hits": 99,
+     "rate_cells_h": 18.375,
+     "n_order": 903941,
+     "issue": "2026-08-04T12:00"
+    },
+    {
+     "fire": "map20260804-61855",
+     "n_obs": 763,
+     "n_base": 979784,
+     "control_pred": 4989,
+     "control_hits": 655,
+     "rate_cells_h": 62.833333333333336,
+     "n_order": 979784,
+     "issue": "2026-08-04T12:00"
+    },
+    {
+     "fire": "map20260804-63369",
+     "n_obs": 5017,
+     "n_base": 1823423,
+     "control_pred": 30332,
+     "control_hits": 3258,
+     "rate_cells_h": 354.7083333333333,
+     "n_order": 1823423,
+     "issue": "2026-08-04T12:00"
+    },
+    {
+     "fire": "map20260804-63374",
+     "n_obs": 1050,
+     "n_base": 1945727,
+     "control_pred": 979,
+     "control_hits": 502,
+     "rate_cells_h": 550.7083333333334,
+     "n_order": 1945727,
+     "issue": "2026-08-04T12:00"
+    },
+    {
+     "fire": "map20260804-63568",
+     "n_obs": 68,
+     "n_base": 555775,
+     "control_pred": 703,
+     "control_hits": 44,
+     "rate_cells_h": 9.541666666666666,
+     "n_order": 555775,
+     "issue": "2026-08-04T12:00"
+    },
+    {
+     "fire": "map20260804-63588",
+     "n_obs": 1165,
+     "n_base": 1012854,
+     "control_pred": 2935,
+     "control_hits": 1056,
+     "rate_cells_h": 40.125,
+     "n_order": 1012854,
+     "issue": "2026-08-04T12:00"
+    },
+    {
+     "fire": "map20260804-63683",
+     "n_obs": 3173,
+     "n_base": 1744019,
+     "control_pred": 15771,
+     "control_hits": 2340,
+     "rate_cells_h": 283.4166666666667,
+     "n_order": 1744019,
+     "issue": "2026-08-04T12:00"
+    },
+    {
+     "fire": "map20260804-63715",
+     "n_obs": 641,
+     "n_base": 928833,
+     "control_pred": 7216,
+     "control_hits": 511,
+     "rate_cells_h": 24.125,
+     "n_order": 928833,
+     "issue": "2026-08-04T12:00"
+    },
+    {
+     "fire": "map20260804-63962",
+     "n_obs": 650,
+     "n_base": 986077,
+     "control_pred": 5044,
+     "control_hits": 415,
+     "rate_cells_h": 210.45833333333334,
+     "n_order": 986077,
+     "issue": "2026-08-04T12:00"
+    },
+    {
+     "fire": "map20260804-64659",
+     "n_obs": 2708,
+     "n_base": 1276477,
+     "control_pred": 3518,
+     "control_hits": 1981,
+     "rate_cells_h": 201.83333333333334,
+     "n_order": 1276477,
+     "issue": "2026-08-04T12:00"
+    },
+    {
+     "fire": "map20260804-65080",
+     "n_obs": 2607,
+     "n_base": 1110511,
+     "control_pred": 7211,
+     "control_hits": 432,
+     "rate_cells_h": 71.41666666666667,
+     "n_order": 1110511,
+     "issue": "2026-08-04T12:00"
+    },
+    {
+     "fire": "map20260804-65258",
+     "n_obs": 782,
+     "n_base": 1145059,
+     "control_pred": 679,
+     "control_hits": 417,
+     "rate_cells_h": 44.041666666666664,
+     "n_order": 1145059,
+     "issue": "2026-08-04T12:00"
+    },
+    {
+     "fire": "map20260804-65395",
+     "n_obs": 5826,
+     "n_base": 966059,
+     "control_pred": 2828,
+     "control_hits": 822,
+     "rate_cells_h": 356.5,
+     "n_order": 966059,
+     "issue": "2026-08-04T12:00"
+    },
+    {
+     "fire": "map20260804-65401",
+     "n_obs": 499,
+     "n_base": 922462,
+     "control_pred": 2006,
+     "control_hits": 362,
+     "rate_cells_h": 5.375,
+     "n_order": 922462,
+     "issue": "2026-08-04T12:00"
+    },
+    {
+     "fire": "map20260804-65486",
+     "n_obs": 1295,
+     "n_base": 605273,
+     "control_pred": 1836,
+     "control_hits": 206,
+     "rate_cells_h": 533.4583333333334,
+     "n_order": 605273,
+     "issue": "2026-08-04T12:00"
+    },
+    {
+     "fire": "map20260804-65489",
+     "n_obs": 11960,
+     "n_base": 951172,
+     "control_pred": 7066,
+     "control_hits": 1893,
+     "rate_cells_h": 1167.1666666666667,
+     "n_order": 951172,
+     "issue": "2026-08-04T12:00"
+    },
+    {
+     "fire": "map20260804-65718",
+     "n_obs": 779,
+     "n_base": 1111249,
+     "control_pred": 718,
+     "control_hits": 406,
+     "rate_cells_h": 23.0,
+     "n_order": 1111249,
+     "issue": "2026-08-04T12:00"
+    },
+    {
+     "fire": "map20260804-65995",
+     "n_obs": 36,
+     "n_base": 1035298,
+     "control_pred": 1369,
+     "control_hits": 28,
+     "rate_cells_h": 10.125,
+     "n_order": 1035298,
+     "issue": "2026-08-04T12:00"
+    },
+    {
+     "fire": "map20260804-66204",
+     "n_obs": 1869,
+     "n_base": 1145473,
+     "control_pred": 1307,
+     "control_hits": 878,
+     "rate_cells_h": 6.5,
+     "n_order": 1145473,
+     "issue": "2026-08-04T12:00"
+    },
+    {
+     "fire": "map20260804-66433",
+     "n_obs": 9953,
+     "n_base": 1309089,
+     "control_pred": 20704,
+     "control_hits": 5312,
+     "rate_cells_h": 1371.4166666666667,
+     "n_order": 1309089,
+     "issue": "2026-08-04T12:00"
+    },
+    {
+     "fire": "map20260804-66555",
+     "n_obs": 284,
+     "n_base": 964802,
+     "control_pred": 2171,
+     "control_hits": 0,
+     "rate_cells_h": 109.29166666666667,
+     "n_order": 964802,
+     "issue": "2026-08-04T12:00"
+    },
+    {
+     "fire": "map20260804-66737",
+     "n_obs": 212,
+     "n_base": 1130193,
+     "control_pred": 2543,
+     "control_hits": 191,
+     "rate_cells_h": 10.916666666666666,
+     "n_order": 1130193,
+     "issue": "2026-08-04T12:00"
+    },
+    {
+     "fire": "map20260804-67083",
+     "n_obs": 440,
+     "n_base": 1137945,
+     "control_pred": 4797,
+     "control_hits": 346,
+     "rate_cells_h": 11.75,
+     "n_order": 1137945,
+     "issue": "2026-08-04T12:00"
+    },
+    {
+     "fire": "map20260804-67569",
+     "n_obs": 175,
+     "n_base": 1080843,
+     "control_pred": 1587,
+     "control_hits": 143,
+     "rate_cells_h": 66.33333333333333,
+     "n_order": 1080843,
+     "issue": "2026-08-04T12:00"
+    },
+    {
+     "fire": "map20260804-67572",
+     "n_obs": 3570,
+     "n_base": 1110467,
+     "control_pred": 2357,
+     "control_hits": 1088,
+     "rate_cells_h": 15.166666666666666,
+     "n_order": 1110467,
+     "issue": "2026-08-04T12:00"
+    },
+    {
+     "fire": "map20260804-67614",
+     "n_obs": 1397,
+     "n_base": 1018549,
+     "control_pred": 5308,
+     "control_hits": 1062,
+     "rate_cells_h": 78.625,
+     "n_order": 1018549,
+     "issue": "2026-08-04T12:00"
+    },
+    {
+     "fire": "map20260804-67765",
+     "n_obs": 867,
+     "n_base": 1144013,
+     "control_pred": 3885,
+     "control_hits": 694,
+     "rate_cells_h": 39.75,
+     "n_order": 1144013,
+     "issue": "2026-08-04T12:00"
+    },
+    {
+     "fire": "map20260804-68082",
+     "n_obs": 2376,
+     "n_base": 993116,
+     "control_pred": 780,
+     "control_hits": 478,
+     "rate_cells_h": 61.69444444444444,
+     "n_order": 993116,
+     "issue": "2026-08-04T12:00"
+    },
+    {
+     "fire": "map20260804-68370",
+     "n_obs": 8251,
+     "n_base": 1041426,
+     "control_pred": 8431,
+     "control_hits": 3102,
+     "rate_cells_h": null,
+     "n_order": 1041426,
+     "issue": "2026-08-04T12:00"
+    },
+    {
+     "fire": "map20260805-61398",
+     "n_obs": 4430,
+     "n_base": 903794,
+     "control_pred": 2015,
+     "control_hits": 1925,
+     "rate_cells_h": 4.208333333333333,
+     "n_order": 903794,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-61855",
+     "n_obs": 914,
+     "n_base": 978879,
+     "control_pred": 3792,
+     "control_hits": 533,
+     "rate_cells_h": 31.916666666666668,
+     "n_order": 978879,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-62595",
+     "n_obs": 2,
+     "n_base": 594741,
+     "control_pred": 0,
+     "control_hits": 0,
+     "rate_cells_h": null,
+     "n_order": 594741,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-63369",
+     "n_obs": 19478,
+     "n_base": 1819084,
+     "control_pred": 33599,
+     "control_hits": 10112,
+     "rate_cells_h": 292.5,
+     "n_order": 1819084,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-63374",
+     "n_obs": 3127,
+     "n_base": 1944804,
+     "control_pred": 864,
+     "control_hits": 674,
+     "rate_cells_h": 56.083333333333336,
+     "n_order": 1944804,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-63568",
+     "n_obs": 99,
+     "n_base": 555707,
+     "control_pred": 260,
+     "control_hits": 19,
+     "rate_cells_h": 2.8333333333333335,
+     "n_order": 555707,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-63588",
+     "n_obs": 1498,
+     "n_base": 1004675,
+     "control_pred": 4329,
+     "control_hits": 1069,
+     "rate_cells_h": 47.291666666666664,
+     "n_order": 1004675,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-63683",
+     "n_obs": 3524,
+     "n_base": 1741047,
+     "control_pred": 8691,
+     "control_hits": 2473,
+     "rate_cells_h": 145.75,
+     "n_order": 1741047,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-63715",
+     "n_obs": 1520,
+     "n_base": 928466,
+     "control_pred": 7007,
+     "control_hits": 649,
+     "rate_cells_h": 30.416666666666668,
+     "n_order": 928466,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-63960",
+     "n_obs": 526,
+     "n_base": 1135305,
+     "control_pred": 5329,
+     "control_hits": 478,
+     "rate_cells_h": 10.291666666666666,
+     "n_order": 1135305,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-63962",
+     "n_obs": 2622,
+     "n_base": 985044,
+     "control_pred": 4118,
+     "control_hits": 1427,
+     "rate_cells_h": 34.875,
+     "n_order": 985044,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-64659",
+     "n_obs": 1686,
+     "n_base": 1273997,
+     "control_pred": 4375,
+     "control_hits": 1280,
+     "rate_cells_h": 113.75,
+     "n_order": 1273997,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-65080",
+     "n_obs": 1524,
+     "n_base": 1107564,
+     "control_pred": 23957,
+     "control_hits": 1398,
+     "rate_cells_h": 120.5,
+     "n_order": 1107564,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-65258",
+     "n_obs": 711,
+     "n_base": 1144207,
+     "control_pred": 1284,
+     "control_hits": 379,
+     "rate_cells_h": 32.541666666666664,
+     "n_order": 1144207,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-65395",
+     "n_obs": 22686,
+     "n_base": 1003849,
+     "control_pred": 8327,
+     "control_hits": 5177,
+     "rate_cells_h": 300.6666666666667,
+     "n_order": 1003849,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-65401",
+     "n_obs": 354,
+     "n_base": 921609,
+     "control_pred": 1113,
+     "control_hits": 173,
+     "rate_cells_h": 47.0,
+     "n_order": 921609,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-65486",
+     "n_obs": 2502,
+     "n_base": 603498,
+     "control_pred": 1397,
+     "control_hits": 401,
+     "rate_cells_h": 76.625,
+     "n_order": 603498,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-65489",
+     "n_obs": 8578,
+     "n_base": 1010950,
+     "control_pred": 12657,
+     "control_hits": 3038,
+     "rate_cells_h": 537.375,
+     "n_order": 1010950,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-65682",
+     "n_obs": 25,
+     "n_base": 1064264,
+     "control_pred": 1715,
+     "control_hits": 24,
+     "rate_cells_h": 0.0,
+     "n_order": 1064264,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-65718",
+     "n_obs": 1214,
+     "n_base": 1110306,
+     "control_pred": 1207,
+     "control_hits": 420,
+     "rate_cells_h": 33.458333333333336,
+     "n_order": 1110306,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-65995",
+     "n_obs": 322,
+     "n_base": 1035186,
+     "control_pred": 1686,
+     "control_hits": 252,
+     "rate_cells_h": 1.6666666666666667,
+     "n_order": 1035186,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-66204",
+     "n_obs": 1894,
+     "n_base": 1143444,
+     "control_pred": 4039,
+     "control_hits": 1797,
+     "rate_cells_h": 89.91666666666667,
+     "n_order": 1143444,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-66244",
+     "n_obs": 48,
+     "n_base": 1156012,
+     "control_pred": 2130,
+     "control_hits": 38,
+     "rate_cells_h": 1.8194444444444444,
+     "n_order": 1156012,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-66433",
+     "n_obs": 10046,
+     "n_base": 1398659,
+     "control_pred": 20579,
+     "control_hits": 5596,
+     "rate_cells_h": 434.875,
+     "n_order": 1398659,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-66555",
+     "n_obs": 496,
+     "n_base": 964434,
+     "control_pred": 9050,
+     "control_hits": 496,
+     "rate_cells_h": 11.708333333333334,
+     "n_order": 964434,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-67083",
+     "n_obs": 872,
+     "n_base": 1136940,
+     "control_pred": 2809,
+     "control_hits": 645,
+     "rate_cells_h": 53.75,
+     "n_order": 1136940,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-67569",
+     "n_obs": 405,
+     "n_base": 1080701,
+     "control_pred": 1191,
+     "control_hits": 335,
+     "rate_cells_h": 7.333333333333333,
+     "n_order": 1080701,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-67572",
+     "n_obs": 2924,
+     "n_base": 1106741,
+     "control_pred": 3374,
+     "control_hits": 1395,
+     "rate_cells_h": 197.95833333333334,
+     "n_order": 1106741,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-67614",
+     "n_obs": 870,
+     "n_base": 1017195,
+     "control_pred": 7892,
+     "control_hits": 666,
+     "rate_cells_h": 66.70833333333333,
+     "n_order": 1017195,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-67765",
+     "n_obs": 6368,
+     "n_base": 1142594,
+     "control_pred": 3143,
+     "control_hits": 1737,
+     "rate_cells_h": 85.95833333333333,
+     "n_order": 1142594,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-67766",
+     "n_obs": 1,
+     "n_base": 788231,
+     "control_pred": 242,
+     "control_hits": 0,
+     "rate_cells_h": 7.375,
+     "n_order": 788231,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-67885",
+     "n_obs": 914,
+     "n_base": 1131450,
+     "control_pred": 1919,
+     "control_hits": 624,
+     "rate_cells_h": 1.4880952380952381,
+     "n_order": 1131450,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-68082",
+     "n_obs": 2146,
+     "n_base": 989676,
+     "control_pred": 3734,
+     "control_hits": 1204,
+     "rate_cells_h": 164.95833333333334,
+     "n_order": 989676,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-68370",
+     "n_obs": 32,
+     "n_base": 1029644,
+     "control_pred": 8430,
+     "control_hits": 17,
+     "rate_cells_h": 505.9583333333333,
+     "n_order": 1029644,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-68539",
+     "n_obs": 1793,
+     "n_base": 1104354,
+     "control_pred": 4758,
+     "control_hits": 1051,
+     "rate_cells_h": 60.541666666666664,
+     "n_order": 1104354,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-68718",
+     "n_obs": 1287,
+     "n_base": 1124122,
+     "control_pred": 4225,
+     "control_hits": 1026,
+     "rate_cells_h": null,
+     "n_order": 1124122,
+     "issue": "2026-08-05T12:00"
+    },
+    {
+     "fire": "map20260805-68722",
+     "n_obs": 967,
+     "n_base": 1129918,
+     "control_pred": 1646,
+     "control_hits": 543,
+     "rate_cells_h": null,
+     "n_order": 1129918,
+     "issue": "2026-08-05T12:00"
+    }
+   ]
+  },
+  "Aug 12-14 (PyreCast h2h)": {
+   "n": 33,
+   "fallback": 1,
+   "scores": {
+    "control": {
+     "pooled_iou": 0.1432231969670252,
+     "pooled_recall": 0.487105963491885,
+     "pooled_precision": 0.16865773336361572,
+     "pooled_ratio": 2.888132988492822,
+     "mean_iou": 0.1305942184714458,
+     "median_ratio": 3.4240177909562637
+    },
+    "oracle": {
+     "pooled_iou": 0.1958046659644562,
+     "pooled_recall": 0.32748603770756024,
+     "pooled_precision": 0.32748603770756024,
+     "pooled_ratio": 1.0,
+     "mean_iou": 0.17564686854350692,
+     "median_ratio": 1.0
+    },
+    "persist": {
+     "pooled_iou": 0.1549512398996935,
+     "pooled_recall": 0.5211214813148919,
+     "pooled_precision": 0.18067811147643245,
+     "pooled_ratio": 2.8842535327411074,
+     "mean_iou": 0.15207955173582244,
+     "median_ratio": 2.9347826086956523
+    }
+   },
+   "diff_mean_iou": [
+    0.021485333264376644,
+    0.0010207421074804196,
+    0.04290287943431457,
+    21,
+    9
+   ],
+   "fires": [
+    {
+     "fire": "map20260812-61398",
+     "n_obs": 273,
+     "n_base": 895697,
+     "control_pred": 1343,
+     "control_hits": 244,
+     "rate_cells_h": 16.208333333333332,
+     "n_order": 895697,
+     "issue": "2026-08-12T12:00"
+    },
+    {
+     "fire": "map20260812-63588",
+     "n_obs": 841,
+     "n_base": 1006310,
+     "control_pred": 3260,
+     "control_hits": 363,
+     "rate_cells_h": 140.20833333333334,
+     "n_order": 1006310,
+     "issue": "2026-08-12T12:00"
+    },
+    {
+     "fire": "map20260812-63715",
+     "n_obs": 3893,
+     "n_base": 1053298,
+     "control_pred": 5496,
+     "control_hits": 2042,
+     "rate_cells_h": 188.79166666666666,
+     "n_order": 1053298,
+     "issue": "2026-08-12T12:00"
+    },
+    {
+     "fire": "map20260812-65080",
+     "n_obs": 1790,
+     "n_base": 1101930,
+     "control_pred": 8266,
+     "control_hits": 963,
+     "rate_cells_h": 20.75,
+     "n_order": 1101930,
+     "issue": "2026-08-12T12:00"
+    },
+    {
+     "fire": "map20260812-65395",
+     "n_obs": 134,
+     "n_base": 1887223,
+     "control_pred": 632,
+     "control_hits": 0,
+     "rate_cells_h": 11.875,
+     "n_order": 1887223,
+     "issue": "2026-08-12T12:00"
+    },
+    {
+     "fire": "map20260812-65489",
+     "n_obs": 3588,
+     "n_base": 1295679,
+     "control_pred": 7227,
+     "control_hits": 1428,
+     "rate_cells_h": 658.0,
+     "n_order": 1295679,
+     "issue": "2026-08-12T12:00"
+    },
+    {
+     "fire": "map20260812-65718",
+     "n_obs": 258,
+     "n_base": 1105802,
+     "control_pred": 255,
+     "control_hits": 100,
+     "rate_cells_h": 12.375,
+     "n_order": 1105802,
+     "issue": "2026-08-12T12:00"
+    },
+    {
+     "fire": "map20260812-67083",
+     "n_obs": 468,
+     "n_base": 1129544,
+     "control_pred": 3624,
+     "control_hits": 420,
+     "rate_cells_h": 67.875,
+     "n_order": 1129544,
+     "issue": "2026-08-12T12:00"
+    },
+    {
+     "fire": "map20260812-67572",
+     "n_obs": 648,
+     "n_base": 1078812,
+     "control_pred": 6747,
+     "control_hits": 396,
+     "rate_cells_h": 137.0,
+     "n_order": 1078812,
+     "issue": "2026-08-12T12:00"
+    },
+    {
+     "fire": "map20260812-67765",
+     "n_obs": 12593,
+     "n_base": 1263287,
+     "control_pred": 30275,
+     "control_hits": 6536,
+     "rate_cells_h": 1083.7083333333333,
+     "n_order": 1263287,
+     "issue": "2026-08-12T12:00"
+    },
+    {
+     "fire": "map20260812-69592",
+     "n_obs": 3807,
+     "n_base": 1103030,
+     "control_pred": 9258,
+     "control_hits": 3024,
+     "rate_cells_h": 137.25,
+     "n_order": 1103030,
+     "issue": "2026-08-12T12:00"
+    },
+    {
+     "fire": "map20260812-70640",
+     "n_obs": 3666,
+     "n_base": 1121991,
+     "control_pred": 7208,
+     "control_hits": 2079,
+     "rate_cells_h": null,
+     "n_order": 1121991,
+     "issue": "2026-08-12T12:00"
+    },
+    {
+     "fire": "map20260813-61398",
+     "n_obs": 1173,
+     "n_base": 895697,
+     "control_pred": 511,
+     "control_hits": 314,
+     "rate_cells_h": 16.208333333333332,
+     "n_order": 895697,
+     "issue": "2026-08-13T12:00"
+    },
+    {
+     "fire": "map20260813-63588",
+     "n_obs": 28,
+     "n_base": 1008247,
+     "control_pred": 1265,
+     "control_hits": 6,
+     "rate_cells_h": 46.416666666666664,
+     "n_order": 1008247,
+     "issue": "2026-08-13T12:00"
+    },
+    {
+     "fire": "map20260813-63962",
+     "n_obs": 156,
+     "n_base": 955352,
+     "control_pred": 1028,
+     "control_hits": 39,
+     "rate_cells_h": 21.583333333333332,
+     "n_order": 955352,
+     "issue": "2026-08-13T12:00"
+    },
+    {
+     "fire": "map20260813-64659",
+     "n_obs": 1461,
+     "n_base": 1337981,
+     "control_pred": 5579,
+     "control_hits": 1237,
+     "rate_cells_h": 67.06666666666666,
+     "n_order": 1337981,
+     "issue": "2026-08-13T12:00"
+    },
+    {
+     "fire": "map20260813-65489",
+     "n_obs": 8030,
+     "n_base": 1291031,
+     "control_pred": 2552,
+     "control_hits": 544,
+     "rate_cells_h": 199.41666666666666,
+     "n_order": 1291031,
+     "issue": "2026-08-13T12:00"
+    },
+    {
+     "fire": "map20260813-68718",
+     "n_obs": 44,
+     "n_base": 1098434,
+     "control_pred": 9488,
+     "control_hits": 44,
+     "rate_cells_h": 113.70833333333333,
+     "n_order": 1098434,
+     "issue": "2026-08-13T12:00"
+    },
+    {
+     "fire": "map20260813-69004",
+     "n_obs": 138,
+     "n_base": 855105,
+     "control_pred": 2428,
+     "control_hits": 117,
+     "rate_cells_h": 30.708333333333332,
+     "n_order": 855105,
+     "issue": "2026-08-13T12:00"
+    },
+    {
+     "fire": "map20260813-69592",
+     "n_obs": 1038,
+     "n_base": 1099655,
+     "control_pred": 10040,
+     "control_hits": 991,
+     "rate_cells_h": 163.83333333333334,
+     "n_order": 1099655,
+     "issue": "2026-08-13T12:00"
+    },
+    {
+     "fire": "map20260813-70044",
+     "n_obs": 548,
+     "n_base": 1137918,
+     "control_pred": 859,
+     "control_hits": 129,
+     "rate_cells_h": 136.08333333333334,
+     "n_order": 1137918,
+     "issue": "2026-08-13T12:00"
+    },
+    {
+     "fire": "map20260814-61398",
+     "n_obs": 480,
+     "n_base": 894434,
+     "control_pred": 1114,
+     "control_hits": 232,
+     "rate_cells_h": 25.61111111111111,
+     "n_order": 894434,
+     "issue": "2026-08-14T12:00"
+    },
+    {
+     "fire": "map20260814-63369",
+     "n_obs": 601,
+     "n_base": 450955,
+     "control_pred": 1098,
+     "control_hits": 315,
+     "rate_cells_h": 24.833333333333332,
+     "n_order": 450955,
+     "issue": "2026-08-14T12:00"
+    },
+    {
+     "fire": "map20260814-63588",
+     "n_obs": 432,
+     "n_base": 1007523,
+     "control_pred": 347,
+     "control_hits": 188,
+     "rate_cells_h": 28.583333333333332,
+     "n_order": 1007523,
+     "issue": "2026-08-14T12:00"
+    },
+    {
+     "fire": "map20260814-63715",
+     "n_obs": 1487,
+     "n_base": 1048195,
+     "control_pred": 1095,
+     "control_hits": 394,
+     "rate_cells_h": 63.083333333333336,
+     "n_order": 1048195,
+     "issue": "2026-08-14T12:00"
+    },
+    {
+     "fire": "map20260814-63962",
+     "n_obs": 46,
+     "n_base": 955296,
+     "control_pred": 2182,
+     "control_hits": 41,
+     "rate_cells_h": 3.75,
+     "n_order": 955296,
+     "issue": "2026-08-14T12:00"
+    },
+    {
+     "fire": "map20260814-64659",
+     "n_obs": 1302,
+     "n_base": 1333950,
+     "control_pred": 4194,
+     "control_hits": 1101,
+     "rate_cells_h": 130.5,
+     "n_order": 1333950,
+     "issue": "2026-08-14T12:00"
+    },
+    {
+     "fire": "map20260814-65489",
+     "n_obs": 399,
+     "n_base": 1282420,
+     "control_pred": 1350,
+     "control_hits": 97,
+     "rate_cells_h": 366.875,
+     "n_order": 1282420,
+     "issue": "2026-08-14T12:00"
+    },
+    {
+     "fire": "map20260814-66433",
+     "n_obs": 47,
+     "n_base": 1500322,
+     "control_pred": 2753,
+     "control_hits": 46,
+     "rate_cells_h": 11.458333333333334,
+     "n_order": 1500322,
+     "issue": "2026-08-14T12:00"
+    },
+    {
+     "fire": "map20260814-68718",
+     "n_obs": 324,
+     "n_base": 1096935,
+     "control_pred": 10814,
+     "control_hits": 324,
+     "rate_cells_h": 60.541666666666664,
+     "n_order": 1096935,
+     "issue": "2026-08-14T12:00"
+    },
+    {
+     "fire": "map20260814-69004",
+     "n_obs": 108,
+     "n_base": 854972,
+     "control_pred": 725,
+     "control_hits": 0,
+     "rate_cells_h": 5.75,
+     "n_order": 854972,
+     "issue": "2026-08-14T12:00"
+    },
+    {
+     "fire": "map20260814-69592",
+     "n_obs": 2698,
+     "n_base": 1098706,
+     "control_pred": 9238,
+     "control_hits": 1959,
+     "rate_cells_h": 45.875,
+     "n_order": 1098706,
+     "issue": "2026-08-14T12:00"
+    },
+    {
+     "fire": "map20260814-70044",
+     "n_obs": 859,
+     "n_base": 1137184,
+     "control_pred": 1854,
+     "control_hits": 278,
+     "rate_cells_h": 38.666666666666664,
+     "n_order": 1137184,
+     "issue": "2026-08-14T12:00"
+    }
+   ]
+  }
+ }
+}

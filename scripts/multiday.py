@@ -28,13 +28,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 os.chdir(Path(__file__).resolve().parent.parent)
 ISSUES = ['2026-08-02T12:00', '2026-08-03T12:00', '2026-08-04T12:00', '2026-08-05T12:00']
-NEW = ISSUES[1:]
+NEW = os.environ['MULTIDAY_ISSUES'].split(',') if os.environ.get('MULTIDAY_ISSUES') else ISSUES[1:]  # later held-out days
 MD = Path('data/multiday')
 SNAP = Path('earth/public/data/fires/feds/2026/08')
 PB = Path('data/perimeter_batch')
 HOURS = int(os.environ.get('HOURS', '12'))
 TASKS = Path(os.environ.get('TASKS', MD / 'tasks.txt'))      # h2h: data/h2h/tasks_20260813.txt
 CATALOG = Path(os.environ.get('CATALOG', MD / 'catalog.csv'))
+MANIFEST = Path(os.environ.get('MANIFEST', MD / 'manifest.json'))  # later days: own manifest/tasks/catalog, frozen files untouched
 MEMBERS = os.environ.get('MEMBERS')                         # e.g. adj1 = control only
 HRRR_HOURLY, HRRR_SUBH = Path('data/raw/hrrr_hourly'), Path('data/raw/hrrr_subh')
 PYRUN = (os.environ.get('PY') or 'uv run --script').split()
@@ -93,25 +94,27 @@ def cmd_manifest():
                          'place': props.get('place'), 'incident_acres': c.get('size_acres')})
             tasks.append(f"new\t{issue}\t{fire_dir(issue, i)}\t{i}")
         man['issues'][issue] = {'fires_known_at_issue': len(geoms), 'containment_counts': counts, 'fires': keep}
-    # Aug 2: every fire with a forecast (ensembles only; the control/skill for Aug 2 exist already)
-    idx = json.load(open('earth/public/data/forecasts/index.json'))['forecasts']
-    a2 = sorted({str(x['fire_id']) for x in idx if x['issued'].startswith('2026-08-02T12')}, key=int)
-    old = {r['feds_id']: r for r in csv.DictReader(open(PB / 'catalog.csv'))}
-    cont2 = json.load(open('data/containment/aug2_containment.json'))['fires']
-    man['issues'][ISSUES[0]] = {'purpose': 'worst-case ensembles only', 'fires': [
-        {'feds_id': i, 'fire': 'map20260802-' + i, 'containment': cont2.get(i, {}).get('status'),
-         'in_catalog': i in old} for i in a2]}
+    if os.environ.get('MULTIDAY_ISSUES'):
+        a2 = []
+    else:  # Aug 2: every fire with a forecast (ensembles only; the control/skill for Aug 2 exist already)
+        idx = json.load(open('earth/public/data/forecasts/index.json'))['forecasts']
+        a2 = sorted({str(x['fire_id']) for x in idx if x['issued'].startswith('2026-08-02T12')}, key=int)
+        old = {r['feds_id']: r for r in csv.DictReader(open(PB / 'catalog.csv'))}
+        cont2 = json.load(open('data/containment/aug2_containment.json'))['fires']
+        man['issues'][ISSUES[0]] = {'purpose': 'worst-case ensembles only', 'fires': [
+            {'feds_id': i, 'fire': 'map20260802-' + i, 'containment': cont2.get(i, {}).get('status'),
+             'in_catalog': i in old} for i in a2]}
     for i in a2:
         if i in old:
             cat_rows.append({k: old[i][k] for k in ('id', 'west', 'south', 'east', 'north', 'start', 'end', 'feds_id')})
             tasks.append(f"aug2\t{ISSUES[0]}\tmap20260802-{i}\t{i}")
-    with open(MD / 'catalog.csv', 'w', newline='') as f:
+    with open(CATALOG, 'w', newline='') as f:
         w = csv.DictWriter(f, ['id', 'west', 'south', 'east', 'north', 'start', 'end', 'feds_id'])
         w.writeheader(); w.writerows(cat_rows)
-    (MD / 'tasks.txt').write_text('\n'.join(tasks) + '\n')
+    TASKS.write_text('\n'.join(tasks) + '\n')
     man['n_tasks'] = len(tasks)
-    man['tasks_file'] = 'data/multiday/tasks.txt'
-    (MD / 'manifest.json').write_text(json.dumps(man, indent=1) + '\n')
+    man['tasks_file'] = str(TASKS)
+    MANIFEST.write_text(json.dumps(man, indent=1) + '\n')
     log.info('%d tasks: %s', len(tasks), {k: len(v['fires']) for k, v in man['issues'].items()})
 
 
@@ -254,7 +257,7 @@ def cmd_recall(issue):
     import where_skill as W
     from selfcal_adj import load_toa
     import numpy as np
-    man = json.load(open(MD / 'manifest.json'))['issues'][issue]['fires']
+    man = json.load(open(MANIFEST))['issues'][issue]['fires']
     names = list(_members())
     rows = []
     for f in man:

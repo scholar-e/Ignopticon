@@ -1,0 +1,2347 @@
+{
+ "frozen_by": "scripts/multiday.py manifest, before any multi-day or ensemble run",
+ "frozen": "2026-11-25T09:18Z",
+ "rule": "FEDS fires known at issue (latest geometry in snapshots <= issue), matched to WFIGS incidents (containment_aug2.py), kept if uncontained at issue and incident-matched",
+ "members": "scripts/perimeter_batch.py worstcase",
+ "hours": 12,
+ "issues": {
+  "2026-08-08T12:00": {
+   "fires_known_at_issue": 142,
+   "containment_counts": {
+    "unmatched": 65,
+    "uncontained": 66,
+    "contained": 11
+   },
+   "fires": [
+    {
+     "feds_id": "5450",
+     "fire": "map20260808-5450",
+     "incident": "Portage Lakefront",
+     "area_km2": 8.78,
+     "place": "Porter Co., IN",
+     "incident_acres": 1.7
+    },
+    {
+     "feds_id": "61398",
+     "fire": "map20260808-61398",
+     "incident": "Luna",
+     "area_km2": 20.92,
+     "place": "Whatcom Co., WA",
+     "incident_acres": 8553
+    },
+    {
+     "feds_id": "61854",
+     "fire": "map20260808-61854",
+     "incident": "Olive Butte",
+     "area_km2": 18.41,
+     "place": "Grant Co., OR",
+     "incident_acres": 3092
+    },
+    {
+     "feds_id": "61855",
+     "fire": "map20260808-61855",
+     "incident": "Upper Smith",
+     "area_km2": 25.16,
+     "place": "Boundary Co., ID",
+     "incident_acres": 4848
+    },
+    {
+     "feds_id": "62041",
+     "fire": "map20260808-62041",
+     "incident": "Thumb",
+     "area_km2": 141.71,
+     "place": "St. Louis Co., MN",
+     "incident_acres": 25015
+    },
+    {
+     "feds_id": "62595",
+     "fire": "map20260808-62595",
+     "incident": "VISTA",
+     "area_km2": 0.45,
+     "place": "Orange Co., CA",
+     "incident_acres": null
+    },
+    {
+     "feds_id": "63368",
+     "fire": "map20260808-63368",
+     "incident": "THREE QUEENS",
+     "area_km2": 12.14,
+     "place": "Kittitas Co., WA",
+     "incident_acres": 9575
+    },
+    {
+     "feds_id": "63369",
+     "fire": "map20260808-63369",
+     "incident": "LITTLE GIANT",
+     "area_km2": 648.09,
+     "place": "Chelan Co., WA",
+     "incident_acres": 172912
+    },
+    {
+     "feds_id": "63372",
+     "fire": "map20260808-63372",
+     "incident": "Bald Mountain",
+     "area_km2": 273.08,
+     "place": "Harney Co., OR",
+     "incident_acres": 76443
+    },
+    {
+     "feds_id": "63374",
+     "fire": "map20260808-63374",
+     "incident": "0445 CROSSWHITE",
+     "area_km2": 1340.95,
+     "place": "Crook Co., OR",
+     "incident_acres": 342923
+    },
+    {
+     "feds_id": "63568",
+     "fire": "map20260808-63568",
+     "incident": "Kaiser Canyon",
+     "area_km2": 453.68,
+     "place": "Okanogan Co., WA",
+     "incident_acres": 138293
+    },
+    {
+     "feds_id": "63588",
+     "fire": "map20260808-63588",
+     "incident": "Paradise",
+     "area_km2": 22.45,
+     "place": "Columbia Co., WA",
+     "incident_acres": 9656
+    },
+    {
+     "feds_id": "63683",
+     "fire": "map20260808-63683",
+     "incident": "Modrite",
+     "area_km2": 292.1,
+     "place": "Ferry Co., WA",
+     "incident_acres": 57594
+    },
+    {
+     "feds_id": "63715",
+     "fire": "map20260808-63715",
+     "incident": "Hagen",
+     "area_km2": 245.68,
+     "place": "Umatilla Co., OR",
+     "incident_acres": 61380
+    },
+    {
+     "feds_id": "63960",
+     "fire": "map20260808-63960",
+     "incident": "Skillet",
+     "area_km2": 24.14,
+     "place": "Flathead Co., MT",
+     "incident_acres": 3414
+    },
+    {
+     "feds_id": "63962",
+     "fire": "map20260808-63962",
+     "incident": "PTARMIGAN",
+     "area_km2": 120.96,
+     "place": "Okanogan Co., WA",
+     "incident_acres": 25566
+    },
+    {
+     "feds_id": "63969",
+     "fire": "map20260808-63969",
+     "incident": "Burnt Creek",
+     "area_km2": 19.34,
+     "place": "Wallowa Co., OR",
+     "incident_acres": 4169
+    },
+    {
+     "feds_id": "64659",
+     "fire": "map20260808-64659",
+     "incident": "Border 2",
+     "area_km2": 100.89,
+     "place": "",
+     "incident_acres": 9108
+    },
+    {
+     "feds_id": "65080",
+     "fire": "map20260808-65080",
+     "incident": "Cascade",
+     "area_km2": 29.41,
+     "place": "Idaho Co., ID",
+     "incident_acres": 7475
+    },
+    {
+     "feds_id": "65258",
+     "fire": "map20260808-65258",
+     "incident": "Castle",
+     "area_km2": 22.19,
+     "place": "Douglas Co., OR",
+     "incident_acres": 3615
+    },
+    {
+     "feds_id": "65395",
+     "fire": "map20260808-65395",
+     "incident": "BIG GRASS",
+     "area_km2": 1450.69,
+     "place": "Owyhee Co., ID",
+     "incident_acres": 575163.4
+    },
+    {
+     "feds_id": "65397",
+     "fire": "map20260808-65397",
+     "incident": "Jackass Butte",
+     "area_km2": 143.11,
+     "place": "Harney Co., OR",
+     "incident_acres": 24724
+    },
+    {
+     "feds_id": "65401",
+     "fire": "map20260808-65401",
+     "incident": "0587 SHINGLE",
+     "area_km2": 320.19,
+     "place": "Wheeler Co., OR",
+     "incident_acres": 29844
+    },
+    {
+     "feds_id": "65486",
+     "fire": "map20260808-65486",
+     "incident": "Tartar",
+     "area_km2": 690.18,
+     "place": "Baker Co., OR",
+     "incident_acres": 158027
+    },
+    {
+     "feds_id": "65487",
+     "fire": "map20260808-65487",
+     "incident": "Bench",
+     "area_km2": 234.24,
+     "place": "Jefferson Co., OR",
+     "incident_acres": 67071
+    },
+    {
+     "feds_id": "65489",
+     "fire": "map20260808-65489",
+     "incident": "GRASSHOPPER",
+     "area_km2": 274.53,
+     "place": "Wasco Co., OR",
+     "incident_acres": 93972
+    },
+    {
+     "feds_id": "65682",
+     "fire": "map20260808-65682",
+     "incident": "Silvertip",
+     "area_km2": 35.64,
+     "place": "Flathead Co., MT",
+     "incident_acres": 7280
+    },
+    {
+     "feds_id": "65718",
+     "fire": "map20260808-65718",
+     "incident": "HIGH LAVA",
+     "area_km2": 7.27,
+     "place": "Skamania Co., WA",
+     "incident_acres": 2899
+    },
+    {
+     "feds_id": "65726",
+     "fire": "map20260808-65726",
+     "incident": "Coleman Creek",
+     "area_km2": 827.94,
+     "place": "Malheur Co., OR",
+     "incident_acres": 308863
+    },
+    {
+     "feds_id": "65727",
+     "fire": "map20260808-65727",
+     "incident": "Second Flat",
+     "area_km2": 450.01,
+     "place": "Harney Co., OR",
+     "incident_acres": 105854
+    },
+    {
+     "feds_id": "65900",
+     "fire": "map20260808-65900",
+     "incident": "Lumin",
+     "area_km2": 26.18,
+     "place": "Sheridan Co., WY",
+     "incident_acres": 7285
+    },
+    {
+     "feds_id": "65995",
+     "fire": "map20260808-65995",
+     "incident": "Doublesprings",
+     "area_km2": 11.12,
+     "place": "Custer Co., ID",
+     "incident_acres": 1779
+    },
+    {
+     "feds_id": "66055",
+     "fire": "map20260808-66055",
+     "incident": "New Pass",
+     "area_km2": 172.46,
+     "place": "Churchill Co., NV",
+     "incident_acres": 37899
+    },
+    {
+     "feds_id": "66203",
+     "fire": "map20260808-66203",
+     "incident": "Slough Grass",
+     "area_km2": 14.75,
+     "place": "Rosebud Co., MT",
+     "incident_acres": 5643.7
+    },
+    {
+     "feds_id": "66204",
+     "fire": "map20260808-66204",
+     "incident": "Moose",
+     "area_km2": 25.05,
+     "place": "Granite Co., MT",
+     "incident_acres": 6005
+    },
+    {
+     "feds_id": "66244",
+     "fire": "map20260808-66244",
+     "incident": "Little Weitas",
+     "area_km2": 1.39,
+     "place": "Idaho Co., ID",
+     "incident_acres": 872
+    },
+    {
+     "feds_id": "66433",
+     "fire": "map20260808-66433",
+     "incident": "SINLAHEKIN",
+     "area_km2": 567.35,
+     "place": "Okanogan Co., WA",
+     "incident_acres": 166007
+    },
+    {
+     "feds_id": "66510",
+     "fire": "map20260808-66510",
+     "incident": "Widemouth 2",
+     "area_km2": 569.42,
+     "place": "Millard Co., UT",
+     "incident_acres": 129742
+    },
+    {
+     "feds_id": "66555",
+     "fire": "map20260808-66555",
+     "incident": "MOUSE MEADOW",
+     "area_km2": 152.91,
+     "place": "Nye Co., NV",
+     "incident_acres": 52000
+    },
+    {
+     "feds_id": "66737",
+     "fire": "map20260808-66737",
+     "incident": "Rio Blanco",
+     "area_km2": 8.08,
+     "place": "Archuleta Co., CO",
+     "incident_acres": 1388
+    },
+    {
+     "feds_id": "67083",
+     "fire": "map20260808-67083",
+     "incident": "Moose Mountain",
+     "area_km2": 8.43,
+     "place": "Clearwater Co., ID",
+     "incident_acres": 5832
+    },
+    {
+     "feds_id": "67316",
+     "fire": "map20260808-67316",
+     "incident": "MUTUAL AID/RANGE",
+     "area_km2": 3.92,
+     "place": "San Diego Co., CA",
+     "incident_acres": 429
+    },
+    {
+     "feds_id": "67569",
+     "fire": "map20260808-67569",
+     "incident": "Ward",
+     "area_km2": 59.99,
+     "place": "White Pine Co., NV",
+     "incident_acres": 8683
+    },
+    {
+     "feds_id": "67572",
+     "fire": "map20260808-67572",
+     "incident": "Bobcat Lakes",
+     "area_km2": 39.61,
+     "place": "Beaverhead Co., MT",
+     "incident_acres": 10896
+    },
+    {
+     "feds_id": "67610",
+     "fire": "map20260808-67610",
+     "incident": "Big Rock",
+     "area_km2": 16.27,
+     "place": "Jefferson Co., ID",
+     "incident_acres": 2142.12
+    },
+    {
+     "feds_id": "67614",
+     "fire": "map20260808-67614",
+     "incident": "Black Canyon",
+     "area_km2": 16.76,
+     "place": "Emery Co., UT",
+     "incident_acres": 3264
+    },
+    {
+     "feds_id": "67758",
+     "fire": "map20260808-67758",
+     "incident": "OLD TRAILS",
+     "area_km2": 19.48,
+     "place": "Spokane Co., WA",
+     "incident_acres": 3176
+    },
+    {
+     "feds_id": "67765",
+     "fire": "map20260808-67765",
+     "incident": "Sand Creek",
+     "area_km2": 66.69,
+     "place": "Beaverhead Co., MT",
+     "incident_acres": 35520
+    },
+    {
+     "feds_id": "67766",
+     "fire": "map20260808-67766",
+     "incident": "FAIRVIEW",
+     "area_km2": 6.4,
+     "place": "Spokane Co., WA",
+     "incident_acres": 992
+    },
+    {
+     "feds_id": "67815",
+     "fire": "map20260808-67815",
+     "incident": "AUTUMN LANE",
+     "area_km2": 40.68,
+     "place": "Spokane Co., WA",
+     "incident_acres": 5764
+    },
+    {
+     "feds_id": "67816",
+     "fire": "map20260808-67816",
+     "incident": "MITRE ROCK",
+     "area_km2": 25.0,
+     "place": "Stevens Co., WA",
+     "incident_acres": 4518
+    },
+    {
+     "feds_id": "67885",
+     "fire": "map20260808-67885",
+     "incident": "Black Bear",
+     "area_km2": 6.67,
+     "place": "Ravalli Co., MT",
+     "incident_acres": 2126
+    },
+    {
+     "feds_id": "68052",
+     "fire": "map20260808-68052",
+     "incident": "Poppy Rd",
+     "area_km2": 2.56,
+     "place": "Jackson Co., MS",
+     "incident_acres": 60
+    },
+    {
+     "feds_id": "68082",
+     "fire": "map20260808-68082",
+     "incident": "Elk",
+     "area_km2": 28.44,
+     "place": "Hinsdale Co., CO",
+     "incident_acres": 7257
+    },
+    {
+     "feds_id": "68212",
+     "fire": "map20260808-68212",
+     "incident": "B.B",
+     "area_km2": 21.03,
+     "place": "Osage Co., OK",
+     "incident_acres": 2304
+    },
+    {
+     "feds_id": "68370",
+     "fire": "map20260808-68370",
+     "incident": "GANN",
+     "area_km2": 47.44,
+     "place": "Calaveras Co., CA",
+     "incident_acres": 10339
+    },
+    {
+     "feds_id": "68539",
+     "fire": "map20260808-68539",
+     "incident": "Bare",
+     "area_km2": 4.73,
+     "place": "Sublette Co., WY",
+     "incident_acres": 370
+    },
+    {
+     "feds_id": "68716",
+     "fire": "map20260808-68716",
+     "incident": "SAND SPRINGS",
+     "area_km2": 0.29,
+     "place": "Torrance Co., NM",
+     "incident_acres": 15
+    },
+    {
+     "feds_id": "68718",
+     "fire": "map20260808-68718",
+     "incident": "Frijoles",
+     "area_km2": 3.66,
+     "place": "Santa Fe Co., NM",
+     "incident_acres": 15956
+    },
+    {
+     "feds_id": "68722",
+     "fire": "map20260808-68722",
+     "incident": "Grotto",
+     "area_km2": 3.33,
+     "place": "Idaho Co., ID",
+     "incident_acres": 3856
+    },
+    {
+     "feds_id": "68941",
+     "fire": "map20260808-68941",
+     "incident": "BUZZARD",
+     "area_km2": 4.1,
+     "place": "Kern Co., CA",
+     "incident_acres": 902
+    },
+    {
+     "feds_id": "69004",
+     "fire": "map20260808-69004",
+     "incident": "Wrights Spring",
+     "area_km2": 117.45,
+     "place": "Klamath Co., OR",
+     "incident_acres": 55134
+    },
+    {
+     "feds_id": "69384",
+     "fire": "map20260808-69384",
+     "incident": "Georgia 46",
+     "area_km2": 0.14,
+     "place": "Treutlen Co., GA",
+     "incident_acres": 485
+    },
+    {
+     "feds_id": "69506",
+     "fire": "map20260808-69506",
+     "incident": "Rocky Canyon",
+     "area_km2": 4.86,
+     "place": "Morgan Co., UT",
+     "incident_acres": 16464.05
+    },
+    {
+     "feds_id": "69509",
+     "fire": "map20260808-69509",
+     "incident": "MM115 HWY20",
+     "area_km2": 19.44,
+     "place": "Elmore Co., ID",
+     "incident_acres": 5070.4
+    },
+    {
+     "feds_id": "69592",
+     "fire": "map20260808-69592",
+     "incident": "MP18",
+     "area_km2": 3.22,
+     "place": "Humboldt Co., CA",
+     "incident_acres": 7599
+    }
+   ]
+  },
+  "2026-08-09T12:00": {
+   "fires_known_at_issue": 150,
+   "containment_counts": {
+    "unmatched": 68,
+    "uncontained": 72,
+    "contained": 10
+   },
+   "fires": [
+    {
+     "feds_id": "5450",
+     "fire": "map20260809-5450",
+     "incident": "Portage Lakefront",
+     "area_km2": 8.78,
+     "place": "Porter Co., IN",
+     "incident_acres": 1.7
+    },
+    {
+     "feds_id": "61398",
+     "fire": "map20260809-61398",
+     "incident": "Luna",
+     "area_km2": 24.04,
+     "place": "Whatcom Co., WA",
+     "incident_acres": 8553
+    },
+    {
+     "feds_id": "61652",
+     "fire": "map20260809-61652",
+     "incident": "Olive Butte",
+     "area_km2": 9.03,
+     "place": "Grant Co., OR",
+     "incident_acres": 3092
+    },
+    {
+     "feds_id": "61854",
+     "fire": "map20260809-61854",
+     "incident": "Olive Butte",
+     "area_km2": 18.41,
+     "place": "Grant Co., OR",
+     "incident_acres": 3092
+    },
+    {
+     "feds_id": "61855",
+     "fire": "map20260809-61855",
+     "incident": "Upper Smith",
+     "area_km2": 25.63,
+     "place": "Boundary Co., ID",
+     "incident_acres": 4848
+    },
+    {
+     "feds_id": "62041",
+     "fire": "map20260809-62041",
+     "incident": "Thumb",
+     "area_km2": 141.71,
+     "place": "St. Louis Co., MN",
+     "incident_acres": 25015
+    },
+    {
+     "feds_id": "62595",
+     "fire": "map20260809-62595",
+     "incident": "VISTA",
+     "area_km2": 0.45,
+     "place": "Orange Co., CA",
+     "incident_acres": null
+    },
+    {
+     "feds_id": "63368",
+     "fire": "map20260809-63368",
+     "incident": "THREE QUEENS",
+     "area_km2": 18.43,
+     "place": "Kittitas Co., WA",
+     "incident_acres": 9575
+    },
+    {
+     "feds_id": "63369",
+     "fire": "map20260809-63369",
+     "incident": "LITTLE GIANT",
+     "area_km2": 726.86,
+     "place": "Chelan Co., WA",
+     "incident_acres": 172912
+    },
+    {
+     "feds_id": "63372",
+     "fire": "map20260809-63372",
+     "incident": "Bald Mountain",
+     "area_km2": 273.08,
+     "place": "Harney Co., OR",
+     "incident_acres": 76443
+    },
+    {
+     "feds_id": "63374",
+     "fire": "map20260809-63374",
+     "incident": "0445 CROSSWHITE",
+     "area_km2": 1346.49,
+     "place": "Crook Co., OR",
+     "incident_acres": 342923
+    },
+    {
+     "feds_id": "63568",
+     "fire": "map20260809-63568",
+     "incident": "Kaiser Canyon",
+     "area_km2": 453.68,
+     "place": "Okanogan Co., WA",
+     "incident_acres": 138293
+    },
+    {
+     "feds_id": "63588",
+     "fire": "map20260809-63588",
+     "incident": "Paradise",
+     "area_km2": 23.42,
+     "place": "Columbia Co., WA",
+     "incident_acres": 9656
+    },
+    {
+     "feds_id": "63683",
+     "fire": "map20260809-63683",
+     "incident": "Modrite",
+     "area_km2": 294.21,
+     "place": "Ferry Co., WA",
+     "incident_acres": 57594
+    },
+    {
+     "feds_id": "63715",
+     "fire": "map20260809-63715",
+     "incident": "Hagen",
+     "area_km2": 261.22,
+     "place": "Umatilla Co., OR",
+     "incident_acres": 61380
+    },
+    {
+     "feds_id": "63960",
+     "fire": "map20260809-63960",
+     "incident": "Skillet",
+     "area_km2": 24.14,
+     "place": "Flathead Co., MT",
+     "incident_acres": 3414
+    },
+    {
+     "feds_id": "63962",
+     "fire": "map20260809-63962",
+     "incident": "PTARMIGAN",
+     "area_km2": 130.73,
+     "place": "Okanogan Co., WA",
+     "incident_acres": 25566
+    },
+    {
+     "feds_id": "63969",
+     "fire": "map20260809-63969",
+     "incident": "Burnt Creek",
+     "area_km2": 19.34,
+     "place": "Wallowa Co., OR",
+     "incident_acres": 4169
+    },
+    {
+     "feds_id": "64659",
+     "fire": "map20260809-64659",
+     "incident": "Border 2",
+     "area_km2": 107.91,
+     "place": "",
+     "incident_acres": 9108
+    },
+    {
+     "feds_id": "65080",
+     "fire": "map20260809-65080",
+     "incident": "Cascade",
+     "area_km2": 29.63,
+     "place": "Idaho Co., ID",
+     "incident_acres": 7475
+    },
+    {
+     "feds_id": "65258",
+     "fire": "map20260809-65258",
+     "incident": "Castle",
+     "area_km2": 22.19,
+     "place": "Douglas Co., OR",
+     "incident_acres": 3615
+    },
+    {
+     "feds_id": "65395",
+     "fire": "map20260809-65395",
+     "incident": "BIG GRASS",
+     "area_km2": 1495.55,
+     "place": "Owyhee Co., ID",
+     "incident_acres": 575163.4
+    },
+    {
+     "feds_id": "65397",
+     "fire": "map20260809-65397",
+     "incident": "Jackass Butte",
+     "area_km2": 143.11,
+     "place": "Harney Co., OR",
+     "incident_acres": 24724
+    },
+    {
+     "feds_id": "65401",
+     "fire": "map20260809-65401",
+     "incident": "0587 SHINGLE",
+     "area_km2": 320.19,
+     "place": "Wheeler Co., OR",
+     "incident_acres": 29844
+    },
+    {
+     "feds_id": "65486",
+     "fire": "map20260809-65486",
+     "incident": "Tartar",
+     "area_km2": 690.18,
+     "place": "Baker Co., OR",
+     "incident_acres": 158027
+    },
+    {
+     "feds_id": "65487",
+     "fire": "map20260809-65487",
+     "incident": "Bench",
+     "area_km2": 234.24,
+     "place": "Jefferson Co., OR",
+     "incident_acres": 67071
+    },
+    {
+     "feds_id": "65489",
+     "fire": "map20260809-65489",
+     "incident": "GRASSHOPPER",
+     "area_km2": 288.35,
+     "place": "Wasco Co., OR",
+     "incident_acres": 93972
+    },
+    {
+     "feds_id": "65682",
+     "fire": "map20260809-65682",
+     "incident": "Silvertip",
+     "area_km2": 36.41,
+     "place": "Flathead Co., MT",
+     "incident_acres": 7280
+    },
+    {
+     "feds_id": "65718",
+     "fire": "map20260809-65718",
+     "incident": "HIGH LAVA",
+     "area_km2": 7.59,
+     "place": "Skamania Co., WA",
+     "incident_acres": 2899
+    },
+    {
+     "feds_id": "65726",
+     "fire": "map20260809-65726",
+     "incident": "Coleman Creek",
+     "area_km2": 827.94,
+     "place": "Malheur Co., OR",
+     "incident_acres": 308863
+    },
+    {
+     "feds_id": "65727",
+     "fire": "map20260809-65727",
+     "incident": "Second Flat",
+     "area_km2": 450.01,
+     "place": "Harney Co., OR",
+     "incident_acres": 105854
+    },
+    {
+     "feds_id": "65900",
+     "fire": "map20260809-65900",
+     "incident": "Lumin",
+     "area_km2": 26.18,
+     "place": "Sheridan Co., WY",
+     "incident_acres": 7285
+    },
+    {
+     "feds_id": "65995",
+     "fire": "map20260809-65995",
+     "incident": "Doublesprings",
+     "area_km2": 11.17,
+     "place": "Custer Co., ID",
+     "incident_acres": 1779
+    },
+    {
+     "feds_id": "66055",
+     "fire": "map20260809-66055",
+     "incident": "New Pass",
+     "area_km2": 172.46,
+     "place": "Churchill Co., NV",
+     "incident_acres": 37899
+    },
+    {
+     "feds_id": "66203",
+     "fire": "map20260809-66203",
+     "incident": "Slough Grass",
+     "area_km2": 14.75,
+     "place": "Rosebud Co., MT",
+     "incident_acres": 5643.7
+    },
+    {
+     "feds_id": "66204",
+     "fire": "map20260809-66204",
+     "incident": "Moose",
+     "area_km2": 26.77,
+     "place": "Granite Co., MT",
+     "incident_acres": 6005
+    },
+    {
+     "feds_id": "66244",
+     "fire": "map20260809-66244",
+     "incident": "Little Weitas",
+     "area_km2": 1.62,
+     "place": "Idaho Co., ID",
+     "incident_acres": 872
+    },
+    {
+     "feds_id": "66433",
+     "fire": "map20260809-66433",
+     "incident": "SINLAHEKIN",
+     "area_km2": 586.49,
+     "place": "Okanogan Co., WA",
+     "incident_acres": 166007
+    },
+    {
+     "feds_id": "66510",
+     "fire": "map20260809-66510",
+     "incident": "Widemouth 2",
+     "area_km2": 588.2,
+     "place": "Millard Co., UT",
+     "incident_acres": 129742
+    },
+    {
+     "feds_id": "66555",
+     "fire": "map20260809-66555",
+     "incident": "MOUSE MEADOW",
+     "area_km2": 153.37,
+     "place": "Nye Co., NV",
+     "incident_acres": 52000
+    },
+    {
+     "feds_id": "66737",
+     "fire": "map20260809-66737",
+     "incident": "Rio Blanco",
+     "area_km2": 8.08,
+     "place": "Archuleta Co., CO",
+     "incident_acres": 1388
+    },
+    {
+     "feds_id": "67083",
+     "fire": "map20260809-67083",
+     "incident": "Moose Mountain",
+     "area_km2": 10.42,
+     "place": "Clearwater Co., ID",
+     "incident_acres": 5832
+    },
+    {
+     "feds_id": "67316",
+     "fire": "map20260809-67316",
+     "incident": "MUTUAL AID/RANGE",
+     "area_km2": 4.57,
+     "place": "San Diego Co., CA",
+     "incident_acres": 429
+    },
+    {
+     "feds_id": "67569",
+     "fire": "map20260809-67569",
+     "incident": "Ward",
+     "area_km2": 59.99,
+     "place": "White Pine Co., NV",
+     "incident_acres": 8683
+    },
+    {
+     "feds_id": "67572",
+     "fire": "map20260809-67572",
+     "incident": "Bobcat Lakes",
+     "area_km2": 44.71,
+     "place": "Beaverhead Co., MT",
+     "incident_acres": 10896
+    },
+    {
+     "feds_id": "67610",
+     "fire": "map20260809-67610",
+     "incident": "Big Rock",
+     "area_km2": 16.27,
+     "place": "Jefferson Co., ID",
+     "incident_acres": 2142.12
+    },
+    {
+     "feds_id": "67614",
+     "fire": "map20260809-67614",
+     "incident": "Black Canyon",
+     "area_km2": 17.05,
+     "place": "Sanpete Co., UT",
+     "incident_acres": 3264
+    },
+    {
+     "feds_id": "67758",
+     "fire": "map20260809-67758",
+     "incident": "OLD TRAILS",
+     "area_km2": 19.48,
+     "place": "Spokane Co., WA",
+     "incident_acres": 3176
+    },
+    {
+     "feds_id": "67765",
+     "fire": "map20260809-67765",
+     "incident": "Sand Creek",
+     "area_km2": 84.12,
+     "place": "Beaverhead Co., MT",
+     "incident_acres": 35520
+    },
+    {
+     "feds_id": "67766",
+     "fire": "map20260809-67766",
+     "incident": "FAIRVIEW",
+     "area_km2": 6.4,
+     "place": "Spokane Co., WA",
+     "incident_acres": 992
+    },
+    {
+     "feds_id": "67815",
+     "fire": "map20260809-67815",
+     "incident": "AUTUMN LANE",
+     "area_km2": 40.68,
+     "place": "Spokane Co., WA",
+     "incident_acres": 5764
+    },
+    {
+     "feds_id": "67816",
+     "fire": "map20260809-67816",
+     "incident": "MITRE ROCK",
+     "area_km2": 25.0,
+     "place": "Stevens Co., WA",
+     "incident_acres": 4518
+    },
+    {
+     "feds_id": "67885",
+     "fire": "map20260809-67885",
+     "incident": "Black Bear",
+     "area_km2": 10.04,
+     "place": "Ravalli Co., MT",
+     "incident_acres": 2126
+    },
+    {
+     "feds_id": "68052",
+     "fire": "map20260809-68052",
+     "incident": "Poppy Rd",
+     "area_km2": 2.56,
+     "place": "Jackson Co., MS",
+     "incident_acres": 60
+    },
+    {
+     "feds_id": "68082",
+     "fire": "map20260809-68082",
+     "incident": "Elk",
+     "area_km2": 29.29,
+     "place": "Hinsdale Co., CO",
+     "incident_acres": 7257
+    },
+    {
+     "feds_id": "68212",
+     "fire": "map20260809-68212",
+     "incident": "B.B",
+     "area_km2": 21.03,
+     "place": "Osage Co., OK",
+     "incident_acres": 2304
+    },
+    {
+     "feds_id": "68370",
+     "fire": "map20260809-68370",
+     "incident": "GANN",
+     "area_km2": 47.44,
+     "place": "Calaveras Co., CA",
+     "incident_acres": 10339
+    },
+    {
+     "feds_id": "68527",
+     "fire": "map20260809-68527",
+     "incident": "EOD",
+     "area_km2": 42.34,
+     "place": "Comanche Co., OK",
+     "incident_acres": 380
+    },
+    {
+     "feds_id": "68539",
+     "fire": "map20260809-68539",
+     "incident": "Bare",
+     "area_km2": 4.77,
+     "place": "Sublette Co., WY",
+     "incident_acres": 370
+    },
+    {
+     "feds_id": "68716",
+     "fire": "map20260809-68716",
+     "incident": "SAND SPRINGS",
+     "area_km2": 0.29,
+     "place": "Torrance Co., NM",
+     "incident_acres": 15
+    },
+    {
+     "feds_id": "68718",
+     "fire": "map20260809-68718",
+     "incident": "Frijoles",
+     "area_km2": 12.76,
+     "place": "Santa Fe Co., NM",
+     "incident_acres": 15956
+    },
+    {
+     "feds_id": "68722",
+     "fire": "map20260809-68722",
+     "incident": "Grotto",
+     "area_km2": 3.48,
+     "place": "Idaho Co., ID",
+     "incident_acres": 3856
+    },
+    {
+     "feds_id": "68941",
+     "fire": "map20260809-68941",
+     "incident": "BUZZARD",
+     "area_km2": 4.1,
+     "place": "Kern Co., CA",
+     "incident_acres": 902
+    },
+    {
+     "feds_id": "69004",
+     "fire": "map20260809-69004",
+     "incident": "Wrights Spring",
+     "area_km2": 195.43,
+     "place": "Klamath Co., OR",
+     "incident_acres": 55134
+    },
+    {
+     "feds_id": "69384",
+     "fire": "map20260809-69384",
+     "incident": "Georgia 46",
+     "area_km2": 0.14,
+     "place": "Treutlen Co., GA",
+     "incident_acres": 485
+    },
+    {
+     "feds_id": "69506",
+     "fire": "map20260809-69506",
+     "incident": "Rocky Canyon",
+     "area_km2": 20.65,
+     "place": "Morgan Co., UT",
+     "incident_acres": 16464.05
+    },
+    {
+     "feds_id": "69509",
+     "fire": "map20260809-69509",
+     "incident": "MM115 HWY20",
+     "area_km2": 21.12,
+     "place": "Elmore Co., ID",
+     "incident_acres": 5070.4
+    },
+    {
+     "feds_id": "69581",
+     "fire": "map20260809-69581",
+     "incident": "LYONS FERRY",
+     "area_km2": 47.85,
+     "place": "Franklin Co., WA",
+     "incident_acres": 33749
+    },
+    {
+     "feds_id": "69592",
+     "fire": "map20260809-69592",
+     "incident": "MP18",
+     "area_km2": 7.79,
+     "place": "Humboldt Co., CA",
+     "incident_acres": 7599
+    },
+    {
+     "feds_id": "69860",
+     "fire": "map20260809-69860",
+     "incident": "South Line",
+     "area_km2": 9.8,
+     "place": "Cameron Par., LA",
+     "incident_acres": 5500
+    },
+    {
+     "feds_id": "69872",
+     "fire": "map20260809-69872",
+     "incident": "Bug",
+     "area_km2": 10.81,
+     "place": "Washoe Co., NV",
+     "incident_acres": 93733
+    },
+    {
+     "feds_id": "69899",
+     "fire": "map20260809-69899",
+     "incident": "TIMBER",
+     "area_km2": 2.99,
+     "place": "Monterey Co., CA",
+     "incident_acres": 25350
+    }
+   ]
+  },
+  "2026-08-10T12:00": {
+   "fires_known_at_issue": 156,
+   "containment_counts": {
+    "unmatched": 69,
+    "uncontained": 74,
+    "contained": 13
+   },
+   "fires": [
+    {
+     "feds_id": "5450",
+     "fire": "map20260810-5450",
+     "incident": "Portage Lakefront",
+     "area_km2": 8.78,
+     "place": "Porter Co., IN",
+     "incident_acres": 1.7
+    },
+    {
+     "feds_id": "61398",
+     "fire": "map20260810-61398",
+     "incident": "Luna",
+     "area_km2": 24.89,
+     "place": "Whatcom Co., WA",
+     "incident_acres": 8553
+    },
+    {
+     "feds_id": "61652",
+     "fire": "map20260810-61652",
+     "incident": "Olive Butte",
+     "area_km2": 9.03,
+     "place": "Grant Co., OR",
+     "incident_acres": 3092
+    },
+    {
+     "feds_id": "61854",
+     "fire": "map20260810-61854",
+     "incident": "Olive Butte",
+     "area_km2": 18.41,
+     "place": "Grant Co., OR",
+     "incident_acres": 3092
+    },
+    {
+     "feds_id": "61855",
+     "fire": "map20260810-61855",
+     "incident": "Upper Smith",
+     "area_km2": 25.63,
+     "place": "Boundary Co., ID",
+     "incident_acres": 4848
+    },
+    {
+     "feds_id": "62041",
+     "fire": "map20260810-62041",
+     "incident": "Thumb",
+     "area_km2": 141.77,
+     "place": "St. Louis Co., MN",
+     "incident_acres": 25015
+    },
+    {
+     "feds_id": "62595",
+     "fire": "map20260810-62595",
+     "incident": "VISTA",
+     "area_km2": 0.47,
+     "place": "Orange Co., CA",
+     "incident_acres": null
+    },
+    {
+     "feds_id": "63368",
+     "fire": "map20260810-63368",
+     "incident": "THREE QUEENS",
+     "area_km2": 21.88,
+     "place": "Kittitas Co., WA",
+     "incident_acres": 9575
+    },
+    {
+     "feds_id": "63369",
+     "fire": "map20260810-63369",
+     "incident": "LITTLE GIANT",
+     "area_km2": 735.07,
+     "place": "Chelan Co., WA",
+     "incident_acres": 172912
+    },
+    {
+     "feds_id": "63372",
+     "fire": "map20260810-63372",
+     "incident": "Bald Mountain",
+     "area_km2": 273.08,
+     "place": "Harney Co., OR",
+     "incident_acres": 76443
+    },
+    {
+     "feds_id": "63374",
+     "fire": "map20260810-63374",
+     "incident": "0445 CROSSWHITE",
+     "area_km2": 1370.78,
+     "place": "Crook Co., OR",
+     "incident_acres": 342923
+    },
+    {
+     "feds_id": "63568",
+     "fire": "map20260810-63568",
+     "incident": "Kaiser Canyon",
+     "area_km2": 453.68,
+     "place": "Okanogan Co., WA",
+     "incident_acres": 138293
+    },
+    {
+     "feds_id": "63588",
+     "fire": "map20260810-63588",
+     "incident": "Paradise",
+     "area_km2": 25.92,
+     "place": "Columbia Co., WA",
+     "incident_acres": 9656
+    },
+    {
+     "feds_id": "63683",
+     "fire": "map20260810-63683",
+     "incident": "Modrite",
+     "area_km2": 296.79,
+     "place": "Ferry Co., WA",
+     "incident_acres": 57594
+    },
+    {
+     "feds_id": "63715",
+     "fire": "map20260810-63715",
+     "incident": "Hagen",
+     "area_km2": 270.81,
+     "place": "Umatilla Co., OR",
+     "incident_acres": 61380
+    },
+    {
+     "feds_id": "63960",
+     "fire": "map20260810-63960",
+     "incident": "Skillet",
+     "area_km2": 24.35,
+     "place": "Flathead Co., MT",
+     "incident_acres": 3414
+    },
+    {
+     "feds_id": "63962",
+     "fire": "map20260810-63962",
+     "incident": "PTARMIGAN",
+     "area_km2": 132.16,
+     "place": "Okanogan Co., WA",
+     "incident_acres": 25566
+    },
+    {
+     "feds_id": "63969",
+     "fire": "map20260810-63969",
+     "incident": "Burnt Creek",
+     "area_km2": 19.38,
+     "place": "Wallowa Co., OR",
+     "incident_acres": 4169
+    },
+    {
+     "feds_id": "64659",
+     "fire": "map20260810-64659",
+     "incident": "Border 2",
+     "area_km2": 110.62,
+     "place": "",
+     "incident_acres": 9108
+    },
+    {
+     "feds_id": "65080",
+     "fire": "map20260810-65080",
+     "incident": "Cascade",
+     "area_km2": 30.35,
+     "place": "Idaho Co., ID",
+     "incident_acres": 7475
+    },
+    {
+     "feds_id": "65258",
+     "fire": "map20260810-65258",
+     "incident": "Castle",
+     "area_km2": 22.19,
+     "place": "Douglas Co., OR",
+     "incident_acres": 3615
+    },
+    {
+     "feds_id": "65395",
+     "fire": "map20260810-65395",
+     "incident": "BIG GRASS",
+     "area_km2": 1533.51,
+     "place": "Owyhee Co., ID",
+     "incident_acres": 575163.4
+    },
+    {
+     "feds_id": "65397",
+     "fire": "map20260810-65397",
+     "incident": "Jackass Butte",
+     "area_km2": 143.11,
+     "place": "Harney Co., OR",
+     "incident_acres": 24724
+    },
+    {
+     "feds_id": "65401",
+     "fire": "map20260810-65401",
+     "incident": "0587 SHINGLE",
+     "area_km2": 320.19,
+     "place": "Wheeler Co., OR",
+     "incident_acres": 29844
+    },
+    {
+     "feds_id": "65486",
+     "fire": "map20260810-65486",
+     "incident": "Tartar",
+     "area_km2": 690.18,
+     "place": "Baker Co., OR",
+     "incident_acres": 158027
+    },
+    {
+     "feds_id": "65487",
+     "fire": "map20260810-65487",
+     "incident": "Bench",
+     "area_km2": 234.24,
+     "place": "Jefferson Co., OR",
+     "incident_acres": 67071
+    },
+    {
+     "feds_id": "65489",
+     "fire": "map20260810-65489",
+     "incident": "GRASSHOPPER",
+     "area_km2": 313.0,
+     "place": "Wasco Co., OR",
+     "incident_acres": 93972
+    },
+    {
+     "feds_id": "65682",
+     "fire": "map20260810-65682",
+     "incident": "Silvertip",
+     "area_km2": 36.41,
+     "place": "Flathead Co., MT",
+     "incident_acres": 7280
+    },
+    {
+     "feds_id": "65718",
+     "fire": "map20260810-65718",
+     "incident": "HIGH LAVA",
+     "area_km2": 7.63,
+     "place": "Skamania Co., WA",
+     "incident_acres": 2899
+    },
+    {
+     "feds_id": "65726",
+     "fire": "map20260810-65726",
+     "incident": "Coleman Creek",
+     "area_km2": 827.94,
+     "place": "Malheur Co., OR",
+     "incident_acres": 308863
+    },
+    {
+     "feds_id": "65727",
+     "fire": "map20260810-65727",
+     "incident": "Second Flat",
+     "area_km2": 450.01,
+     "place": "Harney Co., OR",
+     "incident_acres": 105854
+    },
+    {
+     "feds_id": "65900",
+     "fire": "map20260810-65900",
+     "incident": "Lumin",
+     "area_km2": 26.18,
+     "place": "Sheridan Co., WY",
+     "incident_acres": 7285
+    },
+    {
+     "feds_id": "65995",
+     "fire": "map20260810-65995",
+     "incident": "Doublesprings",
+     "area_km2": 11.5,
+     "place": "Custer Co., ID",
+     "incident_acres": 1779
+    },
+    {
+     "feds_id": "66055",
+     "fire": "map20260810-66055",
+     "incident": "New Pass",
+     "area_km2": 172.46,
+     "place": "Churchill Co., NV",
+     "incident_acres": 37899
+    },
+    {
+     "feds_id": "66204",
+     "fire": "map20260810-66204",
+     "incident": "Moose",
+     "area_km2": 28.97,
+     "place": "Granite Co., MT",
+     "incident_acres": 6005
+    },
+    {
+     "feds_id": "66244",
+     "fire": "map20260810-66244",
+     "incident": "Little Weitas",
+     "area_km2": 1.91,
+     "place": "Idaho Co., ID",
+     "incident_acres": 872
+    },
+    {
+     "feds_id": "66433",
+     "fire": "map20260810-66433",
+     "incident": "SINLAHEKIN",
+     "area_km2": 600.82,
+     "place": "Okanogan Co., WA",
+     "incident_acres": 166007
+    },
+    {
+     "feds_id": "66510",
+     "fire": "map20260810-66510",
+     "incident": "Widemouth 2",
+     "area_km2": 596.77,
+     "place": "Millard Co., UT",
+     "incident_acres": 129742
+    },
+    {
+     "feds_id": "66555",
+     "fire": "map20260810-66555",
+     "incident": "MOUSE MEADOW",
+     "area_km2": 153.59,
+     "place": "Nye Co., NV",
+     "incident_acres": 52000
+    },
+    {
+     "feds_id": "66737",
+     "fire": "map20260810-66737",
+     "incident": "Rio Blanco",
+     "area_km2": 8.08,
+     "place": "Archuleta Co., CO",
+     "incident_acres": 1388
+    },
+    {
+     "feds_id": "67083",
+     "fire": "map20260810-67083",
+     "incident": "Moose Mountain",
+     "area_km2": 11.5,
+     "place": "Clearwater Co., ID",
+     "incident_acres": 5832
+    },
+    {
+     "feds_id": "67316",
+     "fire": "map20260810-67316",
+     "incident": "MUTUAL AID/RANGE",
+     "area_km2": 4.57,
+     "place": "San Diego Co., CA",
+     "incident_acres": 429
+    },
+    {
+     "feds_id": "67569",
+     "fire": "map20260810-67569",
+     "incident": "Ward",
+     "area_km2": 59.99,
+     "place": "White Pine Co., NV",
+     "incident_acres": 8683
+    },
+    {
+     "feds_id": "67572",
+     "fire": "map20260810-67572",
+     "incident": "Bobcat Lakes",
+     "area_km2": 48.03,
+     "place": "Beaverhead Co., MT",
+     "incident_acres": 10896
+    },
+    {
+     "feds_id": "67610",
+     "fire": "map20260810-67610",
+     "incident": "Big Rock",
+     "area_km2": 16.27,
+     "place": "Jefferson Co., ID",
+     "incident_acres": 2142.12
+    },
+    {
+     "feds_id": "67614",
+     "fire": "map20260810-67614",
+     "incident": "Black Canyon",
+     "area_km2": 19.5,
+     "place": "Emery Co., UT",
+     "incident_acres": 3264
+    },
+    {
+     "feds_id": "67758",
+     "fire": "map20260810-67758",
+     "incident": "OLD TRAILS",
+     "area_km2": 19.48,
+     "place": "Spokane Co., WA",
+     "incident_acres": 3176
+    },
+    {
+     "feds_id": "67765",
+     "fire": "map20260810-67765",
+     "incident": "Sand Creek",
+     "area_km2": 99.0,
+     "place": "Beaverhead Co., MT",
+     "incident_acres": 35520
+    },
+    {
+     "feds_id": "67766",
+     "fire": "map20260810-67766",
+     "incident": "FAIRVIEW",
+     "area_km2": 6.4,
+     "place": "Spokane Co., WA",
+     "incident_acres": 992
+    },
+    {
+     "feds_id": "67815",
+     "fire": "map20260810-67815",
+     "incident": "AUTUMN LANE",
+     "area_km2": 40.68,
+     "place": "Spokane Co., WA",
+     "incident_acres": 5764
+    },
+    {
+     "feds_id": "67816",
+     "fire": "map20260810-67816",
+     "incident": "MITRE ROCK",
+     "area_km2": 25.0,
+     "place": "Stevens Co., WA",
+     "incident_acres": 4518
+    },
+    {
+     "feds_id": "67885",
+     "fire": "map20260810-67885",
+     "incident": "Black Bear",
+     "area_km2": 11.53,
+     "place": "Ravalli Co., MT",
+     "incident_acres": 2126
+    },
+    {
+     "feds_id": "68052",
+     "fire": "map20260810-68052",
+     "incident": "Poppy Rd",
+     "area_km2": 2.56,
+     "place": "Jackson Co., MS",
+     "incident_acres": 60
+    },
+    {
+     "feds_id": "68082",
+     "fire": "map20260810-68082",
+     "incident": "Elk",
+     "area_km2": 29.57,
+     "place": "Hinsdale Co., CO",
+     "incident_acres": 7257
+    },
+    {
+     "feds_id": "68212",
+     "fire": "map20260810-68212",
+     "incident": "B.B",
+     "area_km2": 21.03,
+     "place": "Osage Co., OK",
+     "incident_acres": 2304
+    },
+    {
+     "feds_id": "68370",
+     "fire": "map20260810-68370",
+     "incident": "GANN",
+     "area_km2": 47.44,
+     "place": "Calaveras Co., CA",
+     "incident_acres": 10339
+    },
+    {
+     "feds_id": "68527",
+     "fire": "map20260810-68527",
+     "incident": "EOD",
+     "area_km2": 42.34,
+     "place": "Comanche Co., OK",
+     "incident_acres": 380
+    },
+    {
+     "feds_id": "68539",
+     "fire": "map20260810-68539",
+     "incident": "Bare",
+     "area_km2": 4.77,
+     "place": "Sublette Co., WY",
+     "incident_acres": 370
+    },
+    {
+     "feds_id": "68716",
+     "fire": "map20260810-68716",
+     "incident": "SAND SPRINGS",
+     "area_km2": 0.29,
+     "place": "Torrance Co., NM",
+     "incident_acres": 15
+    },
+    {
+     "feds_id": "68718",
+     "fire": "map20260810-68718",
+     "incident": "Frijoles",
+     "area_km2": 19.77,
+     "place": "Santa Fe Co., NM",
+     "incident_acres": 15956
+    },
+    {
+     "feds_id": "68722",
+     "fire": "map20260810-68722",
+     "incident": "Grotto",
+     "area_km2": 3.93,
+     "place": "Idaho Co., ID",
+     "incident_acres": 3856
+    },
+    {
+     "feds_id": "68941",
+     "fire": "map20260810-68941",
+     "incident": "BUZZARD",
+     "area_km2": 4.1,
+     "place": "Kern Co., CA",
+     "incident_acres": 902
+    },
+    {
+     "feds_id": "69004",
+     "fire": "map20260810-69004",
+     "incident": "Wrights Spring",
+     "area_km2": 246.19,
+     "place": "Klamath Co., OR",
+     "incident_acres": 55134
+    },
+    {
+     "feds_id": "69384",
+     "fire": "map20260810-69384",
+     "incident": "Georgia 46",
+     "area_km2": 2.97,
+     "place": "Emanuel Co., GA",
+     "incident_acres": 485
+    },
+    {
+     "feds_id": "69506",
+     "fire": "map20260810-69506",
+     "incident": "Rocky Canyon",
+     "area_km2": 32.93,
+     "place": "Summit Co., UT",
+     "incident_acres": 16464.05
+    },
+    {
+     "feds_id": "69509",
+     "fire": "map20260810-69509",
+     "incident": "MM115 HWY20",
+     "area_km2": 21.81,
+     "place": "Elmore Co., ID",
+     "incident_acres": 5070.4
+    },
+    {
+     "feds_id": "69581",
+     "fire": "map20260810-69581",
+     "incident": "LYONS FERRY",
+     "area_km2": 47.85,
+     "place": "Franklin Co., WA",
+     "incident_acres": 33749
+    },
+    {
+     "feds_id": "69592",
+     "fire": "map20260810-69592",
+     "incident": "MP18",
+     "area_km2": 9.57,
+     "place": "Humboldt Co., CA",
+     "incident_acres": 7599
+    },
+    {
+     "feds_id": "69872",
+     "fire": "map20260810-69872",
+     "incident": "Bug",
+     "area_km2": 36.96,
+     "place": "Washoe Co., NV",
+     "incident_acres": 93733
+    },
+    {
+     "feds_id": "69899",
+     "fire": "map20260810-69899",
+     "incident": "TIMBER",
+     "area_km2": 10.42,
+     "place": "Monterey Co., CA",
+     "incident_acres": 25350
+    },
+    {
+     "feds_id": "70044",
+     "fire": "map20260810-70044",
+     "incident": "AUSTIN",
+     "area_km2": 5.89,
+     "place": "Clackamas Co., OR",
+     "incident_acres": 12888
+    },
+    {
+     "feds_id": "70065",
+     "fire": "map20260810-70065",
+     "incident": "WEISER KNOLL",
+     "area_km2": 28.15,
+     "place": "Fremont Co., WY",
+     "incident_acres": 15817
+    },
+    {
+     "feds_id": "70095",
+     "fire": "map20260810-70095",
+     "incident": "Bologna",
+     "area_km2": 11.69,
+     "place": "Grant Co., OR",
+     "incident_acres": 4436
+    },
+    {
+     "feds_id": "70202",
+     "fire": "map20260810-70202",
+     "incident": "Ester Mill Rd",
+     "area_km2": 0.52,
+     "place": "Leake Co., MS",
+     "incident_acres": 12
+    }
+   ]
+  },
+  "2026-08-11T12:00": {
+   "fires_known_at_issue": 164,
+   "containment_counts": {
+    "unmatched": 74,
+    "uncontained": 75,
+    "contained": 15
+   },
+   "fires": [
+    {
+     "feds_id": "5450",
+     "fire": "map20260811-5450",
+     "incident": "Portage Lakefront",
+     "area_km2": 8.78,
+     "place": "Porter Co., IN",
+     "incident_acres": 1.7
+    },
+    {
+     "feds_id": "61398",
+     "fire": "map20260811-61398",
+     "incident": "Luna",
+     "area_km2": 26.21,
+     "place": "Whatcom Co., WA",
+     "incident_acres": 8553
+    },
+    {
+     "feds_id": "61652",
+     "fire": "map20260811-61652",
+     "incident": "Olive Butte",
+     "area_km2": 9.03,
+     "place": "Grant Co., OR",
+     "incident_acres": 3092
+    },
+    {
+     "feds_id": "61854",
+     "fire": "map20260811-61854",
+     "incident": "Olive Butte",
+     "area_km2": 18.41,
+     "place": "Grant Co., OR",
+     "incident_acres": 3092
+    },
+    {
+     "feds_id": "61855",
+     "fire": "map20260811-61855",
+     "incident": "Upper Smith",
+     "area_km2": 25.63,
+     "place": "Boundary Co., ID",
+     "incident_acres": 4848
+    },
+    {
+     "feds_id": "62041",
+     "fire": "map20260811-62041",
+     "incident": "Thumb",
+     "area_km2": 142.61,
+     "place": "St. Louis Co., MN",
+     "incident_acres": 25015
+    },
+    {
+     "feds_id": "62595",
+     "fire": "map20260811-62595",
+     "incident": "VISTA",
+     "area_km2": 0.47,
+     "place": "Orange Co., CA",
+     "incident_acres": null
+    },
+    {
+     "feds_id": "63368",
+     "fire": "map20260811-63368",
+     "incident": "THREE QUEENS",
+     "area_km2": 24.34,
+     "place": "Kittitas Co., WA",
+     "incident_acres": 9575
+    },
+    {
+     "feds_id": "63369",
+     "fire": "map20260811-63369",
+     "incident": "LITTLE GIANT",
+     "area_km2": 747.65,
+     "place": "Chelan Co., WA",
+     "incident_acres": 172912
+    },
+    {
+     "feds_id": "63372",
+     "fire": "map20260811-63372",
+     "incident": "Bald Mountain",
+     "area_km2": 273.08,
+     "place": "Harney Co., OR",
+     "incident_acres": 76443
+    },
+    {
+     "feds_id": "63374",
+     "fire": "map20260811-63374",
+     "incident": "0445 CROSSWHITE",
+     "area_km2": 1372.69,
+     "place": "Crook Co., OR",
+     "incident_acres": 342923
+    },
+    {
+     "feds_id": "63568",
+     "fire": "map20260811-63568",
+     "incident": "Kaiser Canyon",
+     "area_km2": 453.68,
+     "place": "Okanogan Co., WA",
+     "incident_acres": 138293
+    },
+    {
+     "feds_id": "63588",
+     "fire": "map20260811-63588",
+     "incident": "Paradise",
+     "area_km2": 26.49,
+     "place": "Columbia Co., WA",
+     "incident_acres": 9656
+    },
+    {
+     "feds_id": "63683",
+     "fire": "map20260811-63683",
+     "incident": "Modrite",
+     "area_km2": 296.79,
+     "place": "Ferry Co., WA",
+     "incident_acres": 57594
+    },
+    {
+     "feds_id": "63715",
+     "fire": "map20260811-63715",
+     "incident": "Hagen",
+     "area_km2": 274.06,
+     "place": "Umatilla Co., OR",
+     "incident_acres": 61380
+    },
+    {
+     "feds_id": "63960",
+     "fire": "map20260811-63960",
+     "incident": "Skillet",
+     "area_km2": 24.36,
+     "place": "Flathead Co., MT",
+     "incident_acres": 3414
+    },
+    {
+     "feds_id": "63962",
+     "fire": "map20260811-63962",
+     "incident": "PTARMIGAN",
+     "area_km2": 133.49,
+     "place": "Okanogan Co., WA",
+     "incident_acres": 25566
+    },
+    {
+     "feds_id": "63969",
+     "fire": "map20260811-63969",
+     "incident": "Burnt Creek",
+     "area_km2": 19.38,
+     "place": "Wallowa Co., OR",
+     "incident_acres": 4169
+    },
+    {
+     "feds_id": "64659",
+     "fire": "map20260811-64659",
+     "incident": "Border 2",
+     "area_km2": 112.77,
+     "place": "",
+     "incident_acres": 9108
+    },
+    {
+     "feds_id": "65080",
+     "fire": "map20260811-65080",
+     "incident": "Cascade",
+     "area_km2": 30.93,
+     "place": "Idaho Co., ID",
+     "incident_acres": 7475
+    },
+    {
+     "feds_id": "65258",
+     "fire": "map20260811-65258",
+     "incident": "Castle",
+     "area_km2": 22.19,
+     "place": "Douglas Co., OR",
+     "incident_acres": 3615
+    },
+    {
+     "feds_id": "65395",
+     "fire": "map20260811-65395",
+     "incident": "BIG GRASS",
+     "area_km2": 1547.93,
+     "place": "Owyhee Co., ID",
+     "incident_acres": 575163.4
+    },
+    {
+     "feds_id": "65397",
+     "fire": "map20260811-65397",
+     "incident": "Jackass Butte",
+     "area_km2": 143.11,
+     "place": "Harney Co., OR",
+     "incident_acres": 24724
+    },
+    {
+     "feds_id": "65401",
+     "fire": "map20260811-65401",
+     "incident": "0587 SHINGLE",
+     "area_km2": 320.19,
+     "place": "Wheeler Co., OR",
+     "incident_acres": 29844
+    },
+    {
+     "feds_id": "65486",
+     "fire": "map20260811-65486",
+     "incident": "Tartar",
+     "area_km2": 690.18,
+     "place": "Baker Co., OR",
+     "incident_acres": 158027
+    },
+    {
+     "feds_id": "65487",
+     "fire": "map20260811-65487",
+     "incident": "Bench",
+     "area_km2": 234.24,
+     "place": "Jefferson Co., OR",
+     "incident_acres": 67071
+    },
+    {
+     "feds_id": "65489",
+     "fire": "map20260811-65489",
+     "incident": "GRASSHOPPER",
+     "area_km2": 374.1,
+     "place": "Wasco Co., OR",
+     "incident_acres": 93972
+    },
+    {
+     "feds_id": "65682",
+     "fire": "map20260811-65682",
+     "incident": "Silvertip",
+     "area_km2": 36.43,
+     "place": "Flathead Co., MT",
+     "incident_acres": 7280
+    },
+    {
+     "feds_id": "65718",
+     "fire": "map20260811-65718",
+     "incident": "HIGH LAVA",
+     "area_km2": 7.67,
+     "place": "Skamania Co., WA",
+     "incident_acres": 2899
+    },
+    {
+     "feds_id": "65726",
+     "fire": "map20260811-65726",
+     "incident": "Coleman Creek",
+     "area_km2": 827.94,
+     "place": "Malheur Co., OR",
+     "incident_acres": 308863
+    },
+    {
+     "feds_id": "65727",
+     "fire": "map20260811-65727",
+     "incident": "Second Flat",
+     "area_km2": 450.01,
+     "place": "Harney Co., OR",
+     "incident_acres": 105854
+    },
+    {
+     "feds_id": "65900",
+     "fire": "map20260811-65900",
+     "incident": "Lumin",
+     "area_km2": 26.18,
+     "place": "Sheridan Co., WY",
+     "incident_acres": 7285
+    },
+    {
+     "feds_id": "65995",
+     "fire": "map20260811-65995",
+     "incident": "Doublesprings",
+     "area_km2": 11.54,
+     "place": "Custer Co., ID",
+     "incident_acres": 1779
+    },
+    {
+     "feds_id": "66055",
+     "fire": "map20260811-66055",
+     "incident": "New Pass",
+     "area_km2": 172.46,
+     "place": "Churchill Co., NV",
+     "incident_acres": 37899
+    },
+    {
+     "feds_id": "66204",
+     "fire": "map20260811-66204",
+     "incident": "Moose",
+     "area_km2": 32.76,
+     "place": "Granite Co., MT",
+     "incident_acres": 6005
+    },
+    {
+     "feds_id": "66244",
+     "fire": "map20260811-66244",
+     "incident": "Little Weitas",
+     "area_km2": 1.99,
+     "place": "Idaho Co., ID",
+     "incident_acres": 872
+    },
+    {
+     "feds_id": "66433",
+     "fire": "map20260811-66433",
+     "incident": "SINLAHEKIN",
+     "area_km2": 608.8,
+     "place": "Okanogan Co., WA",
+     "incident_acres": 166007
+    },
+    {
+     "feds_id": "66510",
+     "fire": "map20260811-66510",
+     "incident": "Widemouth 2",
+     "area_km2": 600.0,
+     "place": "Millard Co., UT",
+     "incident_acres": 129742
+    },
+    {
+     "feds_id": "66555",
+     "fire": "map20260811-66555",
+     "incident": "MOUSE MEADOW",
+     "area_km2": 153.59,
+     "place": "Nye Co., NV",
+     "incident_acres": 52000
+    },
+    {
+     "feds_id": "66737",
+     "fire": "map20260811-66737",
+     "incident": "Rio Blanco",
+     "area_km2": 8.08,
+     "place": "Archuleta Co., CO",
+     "incident_acres": 1388
+    },
+    {
+     "feds_id": "67083",
+     "fire": "map20260811-67083",
+     "incident": "Moose Mountain",
+     "area_km2": 14.44,
+     "place": "Clearwater Co., ID",
+     "incident_acres": 5832
+    },
+    {
+     "feds_id": "67316",
+     "fire": "map20260811-67316",
+     "incident": "MUTUAL AID/RANGE",
+     "area_km2": 4.57,
+     "place": "San Diego Co., CA",
+     "incident_acres": 429
+    },
+    {
+     "feds_id": "67569",
+     "fire": "map20260811-67569",
+     "incident": "Ward",
+     "area_km2": 59.99,
+     "place": "White Pine Co., NV",
+     "incident_acres": 8683
+    },
+    {
+     "feds_id": "67572",
+     "fire": "map20260811-67572",
+     "incident": "Bobcat Lakes",
+     "area_km2": 51.25,
+     "place": "Beaverhead Co., MT",
+     "incident_acres": 10896
+    },
+    {
+     "feds_id": "67610",
+     "fire": "map20260811-67610",
+     "incident": "Big Rock",
+     "area_km2": 16.27,
+     "place": "Jefferson Co., ID",
+     "incident_acres": 2142.12
+    },
+    {
+     "feds_id": "67614",
+     "fire": "map20260811-67614",
+     "incident": "Black Canyon",
+     "area_km2": 19.85,
+     "place": "Emery Co., UT",
+     "incident_acres": 3264
+    },
+    {
+     "feds_id": "67758",
+     "fire": "map20260811-67758",
+     "incident": "OLD TRAILS",
+     "area_km2": 19.48,
+     "place": "Spokane Co., WA",
+     "incident_acres": 3176
+    },
+    {
+     "feds_id": "67765",
+     "fire": "map20260811-67765",
+     "incident": "Sand Creek",
+     "area_km2": 127.41,
+     "place": "Beaverhead Co., MT",
+     "incident_acres": 35520
+    },
+    {
+     "feds_id": "67766",
+     "fire": "map20260811-67766",
+     "incident": "FAIRVIEW",
+     "area_km2": 6.4,
+     "place": "Spokane Co., WA",
+     "incident_acres": 992
+    },
+    {
+     "feds_id": "67815",
+     "fire": "map20260811-67815",
+     "incident": "AUTUMN LANE",
+     "area_km2": 40.68,
+     "place": "Spokane Co., WA",
+     "incident_acres": 5764
+    },
+    {
+     "feds_id": "67885",
+     "fire": "map20260811-67885",
+     "incident": "Black Bear",
+     "area_km2": 12.13,
+     "place": "Ravalli Co., MT",
+     "incident_acres": 2126
+    },
+    {
+     "feds_id": "68052",
+     "fire": "map20260811-68052",
+     "incident": "Poppy Rd",
+     "area_km2": 2.56,
+     "place": "Jackson Co., MS",
+     "incident_acres": 60
+    },
+    {
+     "feds_id": "68082",
+     "fire": "map20260811-68082",
+     "incident": "Elk",
+     "area_km2": 29.75,
+     "place": "Hinsdale Co., CO",
+     "incident_acres": 7257
+    },
+    {
+     "feds_id": "68212",
+     "fire": "map20260811-68212",
+     "incident": "B.B",
+     "area_km2": 21.03,
+     "place": "Osage Co., OK",
+     "incident_acres": 2304
+    },
+    {
+     "feds_id": "68370",
+     "fire": "map20260811-68370",
+     "incident": "GANN",
+     "area_km2": 47.44,
+     "place": "Calaveras Co., CA",
+     "incident_acres": 10339
+    },
+    {
+     "feds_id": "68527",
+     "fire": "map20260811-68527",
+     "incident": "EOD",
+     "area_km2": 42.34,
+     "place": "Comanche Co., OK",
+     "incident_acres": 380
+    },
+    {
+     "feds_id": "68539",
+     "fire": "map20260811-68539",
+     "incident": "Bare",
+     "area_km2": 4.77,
+     "place": "Sublette Co., WY",
+     "incident_acres": 370
+    },
+    {
+     "feds_id": "68716",
+     "fire": "map20260811-68716",
+     "incident": "SAND SPRINGS",
+     "area_km2": 0.29,
+     "place": "Torrance Co., NM",
+     "incident_acres": 15
+    },
+    {
+     "feds_id": "68718",
+     "fire": "map20260811-68718",
+     "incident": "Frijoles",
+     "area_km2": 32.18,
+     "place": "Santa Fe Co., NM",
+     "incident_acres": 15956
+    },
+    {
+     "feds_id": "68722",
+     "fire": "map20260811-68722",
+     "incident": "Grotto",
+     "area_km2": 4.48,
+     "place": "Idaho Co., ID",
+     "incident_acres": 3856
+    },
+    {
+     "feds_id": "68941",
+     "fire": "map20260811-68941",
+     "incident": "BUZZARD",
+     "area_km2": 4.1,
+     "place": "Kern Co., CA",
+     "incident_acres": 902
+    },
+    {
+     "feds_id": "69004",
+     "fire": "map20260811-69004",
+     "incident": "Wrights Spring",
+     "area_km2": 253.91,
+     "place": "Klamath Co., OR",
+     "incident_acres": 55134
+    },
+    {
+     "feds_id": "69384",
+     "fire": "map20260811-69384",
+     "incident": "Georgia 46",
+     "area_km2": 6.56,
+     "place": "Emanuel Co., GA",
+     "incident_acres": 485
+    },
+    {
+     "feds_id": "69506",
+     "fire": "map20260811-69506",
+     "incident": "Rocky Canyon",
+     "area_km2": 32.93,
+     "place": "Summit Co., UT",
+     "incident_acres": 16464.05
+    },
+    {
+     "feds_id": "69509",
+     "fire": "map20260811-69509",
+     "incident": "MM115 HWY20",
+     "area_km2": 21.81,
+     "place": "Elmore Co., ID",
+     "incident_acres": 5070.4
+    },
+    {
+     "feds_id": "69581",
+     "fire": "map20260811-69581",
+     "incident": "LYONS FERRY",
+     "area_km2": 47.85,
+     "place": "Franklin Co., WA",
+     "incident_acres": 33749
+    },
+    {
+     "feds_id": "69592",
+     "fire": "map20260811-69592",
+     "incident": "MP18",
+     "area_km2": 12.93,
+     "place": "Humboldt Co., CA",
+     "incident_acres": 7599
+    },
+    {
+     "feds_id": "69872",
+     "fire": "map20260811-69872",
+     "incident": "Bug",
+     "area_km2": 94.28,
+     "place": "Washoe Co., NV",
+     "incident_acres": 93733
+    },
+    {
+     "feds_id": "69899",
+     "fire": "map20260811-69899",
+     "incident": "TIMBER",
+     "area_km2": 16.86,
+     "place": "Monterey Co., CA",
+     "incident_acres": 25350
+    },
+    {
+     "feds_id": "70044",
+     "fire": "map20260811-70044",
+     "incident": "AUSTIN",
+     "area_km2": 8.12,
+     "place": "Clackamas Co., OR",
+     "incident_acres": 12888
+    },
+    {
+     "feds_id": "70065",
+     "fire": "map20260811-70065",
+     "incident": "WEISER KNOLL",
+     "area_km2": 28.15,
+     "place": "Fremont Co., WY",
+     "incident_acres": 15817
+    },
+    {
+     "feds_id": "70095",
+     "fire": "map20260811-70095",
+     "incident": "Bologna",
+     "area_km2": 11.69,
+     "place": "Grant Co., OR",
+     "incident_acres": 4436
+    },
+    {
+     "feds_id": "70202",
+     "fire": "map20260811-70202",
+     "incident": "Ester Mill Rd",
+     "area_km2": 0.52,
+     "place": "Leake Co., MS",
+     "incident_acres": 12
+    },
+    {
+     "feds_id": "70204",
+     "fire": "map20260811-70204",
+     "incident": "Bufford Creek",
+     "area_km2": 11.19,
+     "place": "Stephens Co., TX",
+     "incident_acres": 3249
+    },
+    {
+     "feds_id": "70286",
+     "fire": "map20260811-70286",
+     "incident": "Stallion",
+     "area_km2": 79.66,
+     "place": "Washoe Co., NV",
+     "incident_acres": 40691
+    }
+   ]
+  }
+ },
+ "n_tasks": 287,
+ "tasks_file": "data/multiday/tasks_0811.txt"
+}
