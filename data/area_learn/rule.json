@@ -1,0 +1,36 @@
+{
+ "frozen": "2026-12-15T23:31:55+00:00",
+ "kind": "abs",
+ "feats": [
+  "log_size",
+  "log_rate",
+  "has_rate",
+  "log_nplain",
+  "log_nreach",
+  "log_meanreach",
+  "log_ndom",
+  "log_hot1",
+  "share_hot1",
+  "grow_med",
+  "log_exp"
+ ],
+ "ridge": 1.0,
+ "cell_model": "data/cell_rank/model.txt",
+ "persist_rule": "data/persist_size/rule.json",
+ "trained_on": "Aug 2-14 12Z fire-days (cell OOF probabilities for log_exp)",
+ "n": 371,
+ "cv": {
+  "kind": "abs",
+  "rmse": {
+   "abs": 1.396056640726579,
+   "ratio": 1.3978170969303545
+  },
+  "diff_aug2_11": [
+   0.01389815713348012,
+   0.0016544051262816818,
+   0.02649312205516635
+  ]
+ },
+ "test_needs": "features for the issues (cell_rank.py features), frozen cell model, this model.json",
+ "doc": "Learned growth AREA: how many cells to take from the learned cell order (cell_rank.py) for the next 12 h.\n\nPer fire-day, truth-free features available at issue: log size, log recent rate (+ has_rate flag), log n_plain (adj1 reach),\nlog cells any member reaches, log mean member reach (sum of frac_reach), log n_dom, log hot cells within 1 km, share of the domain\nwithin 1 km of hot cells, median distance to recent growth, log expected area (sum of the cell model's probabilities over the\ndomain). Model: ridge (alpha 1, standardised, NaN -> train mean) on TARGET = log(n_obs+1) ('abs') or its ratio to n_plain ('ratio'),\nchosen up front by out-of-fold RMSE on the log target. N = clip(exp(pred) - 1, 1, n_cand).\n\nEverything is out of fold: cell scores AND area model use cell_rank's fold scheme (5 folds grouped by fire id, permutation seed 0).\n\n  area_learn.py cv             OOF on Aug 2-11 (+ Aug 12-14 if features exist) -> data/area_learn/results_cv.md\n  area_learn.py freeze         refuses to overwrite; model.json + rule.json (trained on all development days)\n  area_learn.py test ISSUE...  frozen area model + frozen cell model (data/cell_rank/model.txt) on issues whose features exist\n"
+}
