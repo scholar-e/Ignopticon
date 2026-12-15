@@ -17,7 +17,8 @@ const DEMO_DAY = "2026-08-14T18:00Z";
 // 2026-08-14 12Z, uncontained at issue (WFIGS). Our widest margin over PyreCast in the head-to-head (MODELLING_LOG entry 38,
 // data/h2h/results_pooled_20260812_20260813_20260814.md): +12 h rank recall at equal area 0.60 vs PyreCast p50 0.17 (buffer 0.14);
 // at each model's own threshold ours found 85% of the observed growth, PyreCast p50 10%. One chosen fire-day, the best of 33,
-// not typical (ours better on 25). Exported with scripts/h2h_demo_state.py + forecast_to_geojson.py; no worst-case bounds for it.
+// not typical (ours better on 25). Since entry 46 the map shows the learned cell order (scripts/best_guess_export.py aug14): on this
+// fire rank recall 0.70, found 100% of the growth at its own area (data/h2h/results_pooled_learned_*.md); no worst-case bounds for it.
 const DEMO_FIRE = 64659;
 const demoOpen = !params.get("fire") && (!params.get("t") || params.get("t") === DEMO_DAY);
 const state = {
