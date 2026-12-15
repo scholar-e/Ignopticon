@@ -52,11 +52,13 @@ def edt_km(mask, res):
     return distance_transform_edt(~mask, sampling=res) / 1000 if mask.any() else None
 
 
-def features(fire, base, issue):
-    P = wc.load(fire, str(base))
+def features(fire, base, issue, truth=True, keep_order=False):
+    """truth=False: no +12 h perimeter needed (operational export), labels all False. keep_order: also return the
+    current order o, n_dom and the grid (for learned_mask)."""
+    P = wc.load(fire, str(base), truth=truth)
     if P is None:
         return None
-    O = wc.observed(P) & P['burnable']
+    O = (wc.observed(P) if truth else np.zeros(P['toa'].shape, bool)) & P['burnable']
     shape, res, tf, crs = P['toa'].shape, P['res'], P['tf'], P['crs']
     toas = []
     for d in P['used']:
@@ -123,7 +125,25 @@ def features(fire, base, issue):
     meta = dict(issue=issue[:10], fire=fire, group=fire.split('-')[-1], cls=c, size_km2=P['size_km2'], cell=P['cell'],
                 A_km2=A, n_dom=n_dom, n_cand=len(o), n_obs=int(Ob[o].sum()), n_plain=int(adj1.sum()),
                 plain_hits=int((adj1 & Ob[o]).sum()), members=len(P['used']), rate_cells_h=rate)
+    if keep_order:
+        return meta, X, o, n_dom, P
     return meta, X, Ob[dom], Ob[rest]
+
+
+def learned_mask(fire, base, issue, model=None, n_cells=None):
+    """best-guess growth mask (bool grid, start excluded) from the frozen model: the first n_cells (default: the adj1 12 h
+    reach count, i.e. the area ELMFIRE gives) of the learned order. Returns (mask, meta, P) or None. No truth used."""
+    if model is None:
+        import lightgbm as lgb
+        model = lgb.Booster(model_file=str(OUT / 'model.txt'))
+    r = features(fire, base, issue, truth=False, keep_order=True)
+    if r is None:
+        return None
+    meta, X, o, n_dom, P = r
+    order = np.concatenate([o[:n_dom][np.argsort(-model.predict(X), kind='stable')], o[n_dom:]])
+    n = meta['n_plain'] if n_cells is None else int(n_cells)
+    mask = np.zeros(P['toa'].size, bool); mask[order[:n]] = True
+    return mask.reshape(P['toa'].shape), meta, P
 
 
 def cmd_features(issues):
