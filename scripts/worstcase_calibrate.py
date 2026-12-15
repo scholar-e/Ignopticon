@@ -319,6 +319,13 @@ def cmd_export():
         ctl = gb.control_dir(fire)
         P = load(str(fire), str(ROOT / ctl), truth=False)
         c, p, A = area_for(P['size_km2'], cal)
+        A0 = A
+        # entry 42/44: recent-growth term, A' = max(A, k x rate x 12 h) (k frozen in data/worstcase_tail/rule.json)
+        import persist_size
+        persist_size.set_issue('2026-08-02T12:00')
+        rate = persist_size.rate_cells_h(fire, P['toa'].shape, P['tf'], P['crs'], P['burnable'])
+        if rate is not None:
+            A = max(A, json.loads((ROOT / 'data/worstcase_tail/rule.json').read_text())['k'] * rate * 12 * P['cell'])
         sel = pick(P, p['w'], A)
         flat = np.full(P['toa'].size, -1.0)
         flat[P['start'].ravel()] = 0.0
@@ -340,13 +347,14 @@ def cmd_export():
         snap = gb.snapshot_place(f['fire_id'])
         cmd = ['uv', 'run', '--script', 'scripts/forecast_to_geojson.py', str(run), str(gb.fire_file(fire, 'fire-state.tif')),
                '2026-08-02T12:00', str(f['fire_id']), f['name'], model, str(tmp), '3,6,12'] + (['--perimeter', str(snap)] if snap else [])
-        subprocess.run(cmd, check=True, cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.run(cmd, check=True, cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                       env=dict(os.environ, FORECAST_SMOOTH_M='120'))  # display smoothing as smooth_bounds.py
         dst = ROOT / gb.OUTDIR / str(f['fire_id']) / '2026-08-02T1200-upper.json'
         doc = json.loads((tmp / str(f['fire_id']) / '2026-08-02T1200.json').read_text())
-        doc['bound'] = {'case': 'upper', 'method': 'size-calibrated blend (worstcase_calibrate.py)', 'size_class': c,
+        doc['bound'] = {'case': 'upper', 'method': 'size-calibrated blend, area max(entry 35, k x recent FEDS growth rate x 12 h) (worstcase_calibrate.py)', 'size_class': c,
                         'target_capture': cal['target'], 'w': p['w'], 'm': p['m'], 'fire_size_km2': P['size_km2'],
                         'growth_scale_km2': cal['a'] * P['size_km2'] ** cal['b'], 'area_km2': A, 'cells_selected': int(len(sel)),
-                        'footprint_members': P['used'], 'old_area_km2': oldidx[f['fire_id']]['upper_area_km2']}
+                        'footprint_members': [os.path.relpath(u, ROOT) for u in P['used']], 'entry35_area_km2': A0, 'old_area_km2': oldidx[f['fire_id']]['upper_area_km2']}
         dst.write_text(json.dumps(doc, separators=(',', ':'), ensure_ascii=False))
         e = dict(oldidx[f['fire_id']])
         e.update(upper_area_km2=A, size_class=c, w=p['w'], m=p['m'], fire_size_km2=P['size_km2'], n_members=len(P['used']),
