@@ -1,0 +1,32 @@
+{
+ "frozen": "2026-12-16T06:58:52+00:00",
+ "family": "geo",
+ "order": "lrn",
+ "const": [
+  8.83790055252664
+ ],
+ "target_pooled_capture": 0.8569233364173722,
+ "a_prime_in_sample": {
+  "pooled": 0.8569233364173722,
+  "mean_fd": 0.9468067129894675,
+  "ge80": 0.8975741239892183,
+  "big": 0.8158590672155845,
+  "surprise": 0.7398455712218246,
+  "area_pooled": 20.591025447040934,
+  "area_median": 34.816326530612244
+ },
+ "fit_on": "Aug 2-14 fire-days (in-sample)",
+ "n": 371,
+ "in_sample": {
+  "pooled": 0.8569233364173722,
+  "mean_fd": 0.8830596152481704,
+  "ge80": 0.816711590296496,
+  "big": 0.8280757796701659,
+  "surprise": 0.7851342802423024,
+  "area_pooled": 9.62802027032055,
+  "area_median": 11.71080602302923
+ },
+ "n_geo": "sqrt(n_persist x n_learnedArea), data/area_learn/blend.json",
+ "floor": "A_entry35(size) = round(A_km2/cell) of cell_rank meta",
+ "test": "worstcase_v2.py test ISSUE... once on Aug 15-30 (frozen cell model.txt, frozen area model)"
+}
