@@ -108,11 +108,7 @@ def build_oof():
         fds += C.load_all([i])
     scores, fold = A.oof_cell(fds)
     kind = json.loads((S.ROOT / 'data/area_learn/cv_summary.json').read_text())['kind']
-    F = np.array([A.area_feats(fd, p) for fd, p in zip(fds, scores)]); M = [fd['meta'] for fd in fds]
-    grp = np.array([fold[m['group']] for m in M]); y = np.array([A.target(m, kind) for m in M]); pr = np.zeros(len(y))
-    for k in range(5):
-        pr[grp == k] = A.ridge_pred(A.ridge_fit(F[grp != k], y[grp != k]), F[grp == k])
-    lA = [A.to_n(p, m, kind, len(fd['y_dom']) + len(fd['y_rest'])) for p, m, fd in zip(pr, M, fds)]
+    lA = A.oof_area(fds, scores, fold, kind)
     return table(fds, scores, lA)
 
 

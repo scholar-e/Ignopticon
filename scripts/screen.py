@@ -30,13 +30,7 @@ def t1():
     for issues in A.SETS.values():
         fds += C.load_all(issues)
     scores, fold = A.oof_cell(fds)
-    F = np.array([A.area_feats(fd, p) for fd, p in zip(fds, scores)])
-    grp = np.array([fold[fd['meta']['group']] for fd in fds]); M = [fd['meta'] for fd in fds]
-    y = np.array([A.target(m, kind) for m in M]); pr = np.zeros(len(y))
-    for k in range(5):
-        pr[grp == k] = A.ridge_pred(A.ridge_fit(F[grp != k], y[grp != k]), F[grp == k])
-    caps = [len(fd['y_dom']) + len(fd['y_rest']) for fd in fds]
-    lA = [A.to_n(p, m, kind, c) for p, m, c in zip(pr, M, caps)]
+    M = [fd['meta'] for fd in fds]; lA = A.oof_area(fds, scores, fold, kind)
     pn = [A.persist_n(m, alpha) for m in M]
     ns = dict(plainA=[m['n_plain'] for m in M], learnedArea=lA, persist=pn,
               geo=[max(1, round(np.sqrt(a * b))) for a, b in zip(pn, lA)],
@@ -167,4 +161,5 @@ def t4():
     (OUT / 'results_t4.md').write_text('\n'.join(md) + '\n'); print('\n'.join(md))
 
 
-{'t1': t1, 't2': t2, 't3': t3, 't4': t4}[sys.argv[1]]()
+if __name__ == '__main__':
+    {'t1': t1, 't2': t2, 't3': t3, 't4': t4}[sys.argv[1]]()

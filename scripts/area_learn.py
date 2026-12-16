@@ -78,14 +78,23 @@ def folds_for(fds):
     return {g: i % 5 for i, g in enumerate(np.random.default_rng(0).permutation(groups))}
 
 
-def oof_cell(fds):
-    fold = folds_for(fds); scores = [None] * len(fds)
+def oof_cell(fds, cols=None):
+    fold = folds_for(fds); scores = [None] * len(fds); ix = [C.FEATS.index(c) for c in (cols or C.FEATS)]
     for k in range(5):
-        model = C.train([fd for fd in fds if fold[fd['meta']['group']] != k])
+        model = C.train([fd for fd in fds if fold[fd['meta']['group']] != k], cols)
         for i, fd in enumerate(fds):
             if fold[fd['meta']['group']] == k:
-                scores[i] = model.predict(fd['X'])
+                scores[i] = model.predict(fd['X'][:, ix])
     return scores, fold
+
+
+def oof_area(fds, scores, fold, kind):
+    """out-of-fold learnedArea n per fire-day (ridge on area_feats, same folds as the cell scores)."""
+    F = np.array([area_feats(fd, p) for fd, p in zip(fds, scores)]); M = [fd['meta'] for fd in fds]
+    grp = np.array([fold[m['group']] for m in M]); y = np.array([target(m, kind) for m in M]); pr = np.zeros(len(y))
+    for k in range(5):
+        pr[grp == k] = ridge_pred(ridge_fit(F[grp != k], y[grp != k]), F[grp == k])
+    return [to_n(p, m, kind, len(fd['y_dom']) + len(fd['y_rest'])) for p, m, fd in zip(pr, M, fds)]
 
 
 def arms(fds, scores, ns):

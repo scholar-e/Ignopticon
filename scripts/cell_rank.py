@@ -187,11 +187,13 @@ def sample(fd, seed):
     return fd['X'][idx], y[idx], w / w.sum()
 
 
-def train(fds):
+def train(fds, cols=None):
+    """cols: optional feature subset (screen.py t4 / ensemble_ablation.py); predict with X[:, [FEATS.index(c) for c in cols]]."""
     import lightgbm as lgb
+    ix = [FEATS.index(c) for c in (cols or FEATS)]
     parts = [sample(fd, zlib.crc32(fd['meta']['fire'].encode())) for fd in fds]
-    X = np.concatenate([p[0] for p in parts]); y = np.concatenate([p[1] for p in parts]); w = np.concatenate([p[2] for p in parts])
-    ds = lgb.Dataset(X, y, weight=w * len(parts), feature_name=FEATS, categorical_feature=['fbfm40'], free_raw_data=False)
+    X = np.concatenate([p[0] for p in parts])[:, ix]; y = np.concatenate([p[1] for p in parts]); w = np.concatenate([p[2] for p in parts])
+    ds = lgb.Dataset(X, y, weight=w * len(parts), feature_name=[FEATS[i] for i in ix], categorical_feature=['fbfm40'], free_raw_data=False)
     return lgb.train(PARAMS, ds, ROUNDS)
 
 
