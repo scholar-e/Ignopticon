@@ -106,14 +106,15 @@ def persist_n(m, alpha):
 
 
 def report(d, title, out, extra=()):
-    names = ['plainA', 'learnedArea', 'persist', 'oracle']
+    names = [a for a in ['plainA', 'learnedArea', 'persist', 'geo', 'oracle'] if f'{a}_iou' in d]
     t = pd.DataFrame({a: dict(mean_IoU=d[f'{a}_iou'].mean(),
                               pooled_IoU=d[f'{a}_hits'].sum() / (d[f'{a}_n'].sum() + d.n_obs.sum() - d[f'{a}_hits'].sum()),
                               area_ratio_pooled=d[f'{a}_n'].sum() / d.n_obs.sum(),
                               area_ratio_median=(d[f'{a}_n'] / d.n_obs).median()) for a in names}).T
     md = [title, '', 'All arms use the learned cell order; n = cells taken. plainA n = adj1 12 h reach; persist = entry-39 alpha x '
           'recent rate x 12 h (fallback n_plain); oracle n = observed growth. Area ratio = n / observed growth.', '', t.round(3).to_markdown(), '']
-    for a, b in [('learnedArea', 'plainA'), ('persist', 'plainA'), ('learnedArea', 'persist')]:
+    pairs = [('learnedArea', 'plainA'), ('persist', 'plainA'), ('learnedArea', 'persist')] + ([('geo', 'plainA'), ('geo', 'persist')] if 'geo' in names else [])
+    for a, b in pairs:
         r = S.boot(d[f'{a}_iou'], d[f'{b}_iou'])
         md.append(f'- mean IoU {a} - {b}: {r[0]:+.3f} [{r[1]:+.3f}, {r[2]:+.3f}], better {r[3]}, worse {r[4]} (n = {len(d)})')
     md += list(extra)
@@ -197,8 +198,9 @@ def cmd_test(issues):
     fds = C.load_all(issues); scores = [cell.predict(fd['X']) for fd in fds]
     caps = [len(fd['y_dom']) + len(fd['y_rest']) for fd in fds]; mm = [fd['meta'] for fd in fds]
     pr = [ridge_pred(M, area_feats(fd, s)[None])[0] for fd, s in zip(fds, scores)]
-    d = arms(fds, scores, dict(plainA=[m['n_plain'] for m in mm], learnedArea=[to_n(p, m, kind, c) for p, m, c in zip(pr, mm, caps)],
-                               persist=[persist_n(m, alpha) for m in mm], oracle=[m['n_obs'] for m in mm]))
+    la, pe = [to_n(p, m, kind, c) for p, m, c in zip(pr, mm, caps)], [persist_n(m, alpha) for m in mm]
+    geo = [max(1, round((a * b) ** 0.5)) for a, b in zip(la, pe)]  # frozen blend, data/area_learn/blend.json (entry 48)
+    d = arms(fds, scores, dict(plainA=[m['n_plain'] for m in mm], learnedArea=la, persist=pe, geo=geo, oracle=[m['n_obs'] for m in mm]))
     tag = '_'.join(sorted({i[:10].replace('-', '') for i in issues}))
     d.to_csv(OUT / f'rows_{tag}.csv', index=False)
     report(d, f'# Learned area, frozen {rule["frozen"]}, issues {tag}, n = {len(d)} fire-days', f'results_{tag}.md')

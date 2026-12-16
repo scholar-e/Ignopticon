@@ -44,7 +44,7 @@ def set_issue(issue):
 def fires_for(issue):
     """(fire, outputs dir) pairs: where_skill's frozen manifest for Aug 2-5, the scored h2h fires for Aug 12-14."""
     d = issue[:10].replace('-', '')
-    if issue[:10] >= '2026-08-12':  # h2h days; Aug 10-11 are multiday
+    if '2026-08-12' <= issue[:10] <= '2026-08-14':  # h2h days; Aug 3-11 and 15-30 use where_skill manifests
         r = json.loads((ROOT / f'data/h2h/results_{d}.json').read_text())
         return [(f['fire'], ROOT / f'data/perimeter_batch/{f["fire"]}/runs/physics3/adj1/outputs')
                 for f in r['fires'] if f['status'] == 'ok']
