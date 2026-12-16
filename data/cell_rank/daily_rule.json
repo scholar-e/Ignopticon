@@ -1,0 +1,11 @@
+{
+ "frozen": "2026-12-15",
+ "rule": "For issue day D, train the cell_rank LightGBM (recipe of data/cell_rank/model.txt: FEATS, domain, labels, per-fire-day sampling and weights, ROUNDS=300) on ALL labelled uncontained fire-days with issue day < D, including earlier days of the same fire. Never D or later.",
+ "params": "cell_rank.PARAMS (lr 0.05, 31 leaves, min_data_in_leaf 200, feature_fraction 0.8, bagging 0.8/1, l2 1, seed 0, num_threads 4) plus deterministic=True, force_row_wise=True",
+ "train_start": "2026-08-02",
+ "train_end": "day before D (cached features in data/cell_rank/feat/)",
+ "commands": "uv run --script scripts/cell_rank.py features ISSUE... ; uv run --script scripts/cell_rank.py daily ISSUE... ; uv run --script scripts/cell_rank.py test-daily ISSUE...  (ISSUE like 2026-08-15T12:00)",
+ "arms": "frozen data/cell_rank/model.txt vs daily model, IoU at plainA n, mean and pooled, paired bootstrap 95% by fire-day",
+ "models_dir": "data/cell_rank/daily/model_YYYYMMDD.txt",
+ "dev_check": "Aug 8-14, n=173: mean IoU daily - frozen +0.002 [-0.000,+0.005]; pooled +0.002 [-0.002,+0.007]"
+}

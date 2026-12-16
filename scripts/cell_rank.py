@@ -303,6 +303,54 @@ def cmd_test():
               f'n = {len(d)} fire-days', 'results_0811.md')
 
 
+DAILY = OUT / 'daily'
+DPARAMS = dict(PARAMS, deterministic=True, force_row_wise=True)  # same recipe; only removes run-to-run nondeterminism
+
+
+def prior_issues(issue):
+    """every cached issue day strictly before issue's day (a day-D model never sees day D or later)."""
+    day = issue[:10].replace('-', '')
+    return [f'{d.name[:4]}-{d.name[4:6]}-{d.name[6:]}T12:00' for d in sorted(FEAT.iterdir()) if d.name < day]
+
+
+def cmd_daily(issues):
+    import lightgbm as lgb
+    DAILY.mkdir(exist_ok=True)
+    for issue in issues:
+        fds = load_all(prior_issues(issue))
+        assert all(fd['meta']['issue'][:10] < issue[:10] for fd in fds), 'training data from the issue day or later'
+        parts = [sample(fd, zlib.crc32(fd['meta']['fire'].encode())) for fd in fds]
+        X = np.concatenate([p[0] for p in parts]); y = np.concatenate([p[1] for p in parts]); w = np.concatenate([p[2] for p in parts])
+        ds = lgb.Dataset(X, y, weight=w * len(parts), feature_name=FEATS, categorical_feature=['fbfm40'], free_raw_data=False)
+        lgb.train(DPARAMS, ds, ROUNDS).save_model(str(DAILY / f'model_{issue[:10].replace("-", "")}.txt'))
+        log.info('daily model %s trained on %d fire-days', issue[:10], len(fds))
+
+
+def cmd_test_daily(issues, title='Frozen model.txt vs daily-retrained model'):
+    import lightgbm as lgb
+    frozen = lgb.Booster(model_file=str(OUT / 'model.txt'))
+    fds, sc_f, sc_d = [], [], []
+    for issue in issues:
+        f = load_all([issue]); m = lgb.Booster(model_file=str(DAILY / f'model_{issue[:10].replace("-", "")}.txt'))
+        fds += f; sc_f += [frozen.predict(fd['X']) for fd in f]; sc_d += [m.predict(fd['X']) for fd in f]
+    df, dd = evaluate(fds, sc_f), evaluate(fds, sc_d)
+    d = df.copy(); d['daily_hits'] = dd.lrn_plainA_hits; d['daily_iou'] = dd.lrn_plainA_iou
+    d.to_csv(OUT / f'rows_daily_{issues[0][5:10].replace("-", "")}_{issues[-1][5:10].replace("-", "")}.csv', index=False)
+    n, nobs = d.plainA_n.values, d.n_obs.values; rng = np.random.default_rng(0); idx = rng.integers(0, len(d), (2000, len(d)))
+    pooled = lambda h, i: h[i].sum() / (n[i].sum() + nobs[i].sum() - h[i].sum())
+    hf, hd = d.lrn_plainA_hits.values, d.daily_hits.values
+    pb = np.array([pooled(hd, i) - pooled(hf, i) for i in idx])
+    b = S.boot(d.daily_iou, d.lrn_plainA_iou)
+    md = [f'# {title}, n = {len(d)} fire-days, issues {issues[0][:10]}..{issues[-1][:10]}, IoU at plainA n', '',
+          f'- current order (entry 35) mean IoU {d.cur_plainA_iou.mean():.3f}',
+          f'- frozen model.txt: mean {d.lrn_plainA_iou.mean():.3f}, pooled {pooled(hf, np.arange(len(d))):.3f}',
+          f'- daily model: mean {d.daily_iou.mean():.3f}, pooled {pooled(hd, np.arange(len(d))):.3f}',
+          f'- mean IoU daily - frozen: {b[0]:+.3f} [{b[1]:+.3f}, {b[2]:+.3f}], better {b[3]}, worse {b[4]}',
+          f'- pooled IoU daily - frozen: {np.mean(pb):+.3f} [{np.percentile(pb, 2.5):+.3f}, {np.percentile(pb, 97.5):+.3f}]']
+    print('\n'.join(md)); (OUT / f'results_daily_{issues[0][5:10].replace("-", "")}_{issues[-1][5:10].replace("-", "")}.md').write_text('\n'.join(md) + '\n')
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
-    {'features': lambda: cmd_features(a[1:]), 'cv': cmd_cv, 'freeze': cmd_freeze, 'test': cmd_test}[a[0]]()
+    {'features': lambda: cmd_features(a[1:]), 'cv': cmd_cv, 'freeze': cmd_freeze, 'test': cmd_test,
+     'daily': lambda: cmd_daily(a[1:]), 'test-daily': lambda: cmd_test_daily(a[1:])}[a[0]]()
