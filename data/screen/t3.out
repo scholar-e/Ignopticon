@@ -1,0 +1,51 @@
+2026-08-03 allOther_exFire 111
+2026-08-03 before_exFire 10
+2026-08-03 before_sameFire 30
+2026-08-04 allOther_exFire 106
+2026-08-04 before_exFire 16
+2026-08-04 before_sameFire 61
+2026-08-05 allOther_exFire 63
+2026-08-05 before_exFire 18
+2026-08-05 before_sameFire 90
+2026-08-06 allOther_exFire 59
+2026-08-06 before_exFire 27
+2026-08-06 before_sameFire 127
+2026-08-07 allOther_exFire 53
+2026-08-07 before_exFire 26
+2026-08-07 before_sameFire 162
+2026-08-08 allOther_exFire 82
+2026-08-08 before_exFire 58
+2026-08-08 before_sameFire 198
+2026-08-09 allOther_exFire 64
+2026-08-09 before_exFire 53
+2026-08-09 before_sameFire 233
+2026-08-10 allOther_exFire 69
+2026-08-10 before_exFire 66
+2026-08-10 before_sameFire 270
+2026-08-11 allOther_exFire 88
+2026-08-11 before_exFire 87
+2026-08-11 before_sameFire 305
+2026-08-12 allOther_exFire 251
+2026-08-12 before_exFire 239
+2026-08-12 before_sameFire 338
+2026-08-13 allOther_exFire 283
+2026-08-13 before_exFire 280
+2026-08-13 before_sameFire 350
+2026-08-14 allOther_exFire 251
+2026-08-14 before_exFire 251
+2026-08-14 before_sameFire 359
+## Test 3: leave-one-day-out for the cell order, mean IoU at plainA n (Aug 3-14 held-out days, development; Aug 2 has no earlier day)
+
+allOther_exFire = train on every other dev day, minus fires present on the held-out day; before_exFire = train only on earlier days, same fire exclusion; before_sameFire = earlier days, same fires allowed (what a real deployment has). Frozen model.txt (Aug 2-7) shown for reference only on days after Aug 7 is NOT in-sample.
+
+|          |   allOther_exFire |   before_exFire |   before_sameFire |
+|:---------|------------------:|----------------:|------------------:|
+| mean IoU |             0.159 |           0.153 |             0.169 |
+
+n = 341 fire-days
+
+- allOther_exFire - before_exFire: +0.006 [+0.002, +0.011] (better 139, worse 118)
+- allOther_exFire - before_sameFire: -0.011 [-0.015, -0.006] (better 116, worse 153)
+- before_sameFire - before_exFire: +0.017 [+0.012, +0.022] (better 163, worse 108)
+- Aug 3-7 (n=168) allOther_exFire - before_exFire: +0.014 [+0.006, +0.022] (better 79, worse 60)
+- Aug 8-14 (n=173) allOther_exFire - before_exFire: -0.001 [-0.003, +0.002] (better 60, worse 58)

@@ -1,0 +1,4 @@
+{"rule": "n = round(sqrt(n_persist * n_learnedArea))",
+ "n_persist": "entry 39 rule (data/persist_size/rule.json), fallback n_plain when no recent-growth rate",
+ "n_learnedArea": "frozen data/area_learn/model.json (entry 47)",
+ "frozen": "2026-12-15, before any Aug 15-30 result was read (entry 48)"}
