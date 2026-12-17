@@ -289,8 +289,8 @@ function fcRowsHtml(d) {
   const fc = d.forecast, row = (k, v) => `<li><span>${k}</span><b>${v}</b></li>`, rows = [];
   const h = fc.hours[fc.hours.length - 1], t = fcStops(fc).at(-1).acres;
   const ac = (u) => num(Math.round(u.bound.area_km2 * 247.105));
-  if (d.forecast_upper) rows.push(row(`Next ${h} h, forecast`, `+${num(t)} ac likely<br><span class="muted">+${ac(d.forecast_upper)} ac worst case, wide` +
-    (d.forecast_upper_tight ? `<br>+${ac(d.forecast_upper_tight)} ac worst case, tight` : "") + `</span>`));
+  if (d.forecast_upper) rows.push(row(`Next ${h} h, forecast`, `+${num(t)} ac likely<br><span class="muted">+${ac(d.forecast_upper)} ac worst case (by size)` +
+    (d.forecast_upper_tight ? `<br>+${ac(d.forecast_upper_tight)} ac worst case (by growth)` : "") + `</span>`));
   else rows.push(row(`Next ${h} h, forecast`, `+${num(t)} ac`));
   const o = (d.observed_after || []).find((x) => x.hours === h), now = d.history[d.history.length - 1].acres;
   if (o) rows.push(row(`Next ${h} h, actual`, `${o.acres >= now ? "+" : "−"}${num(Math.abs(o.acres - now))} ac`));
