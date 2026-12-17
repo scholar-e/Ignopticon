@@ -800,7 +800,8 @@ function boundsFor(id, forecast) {
         return f.fire_id === id && new Date(f.issued).getTime() === new Date(forecast.issued).getTime();
     })[0];
     var lower = entry && readJson(path.join(BOUNDS, entry.path_lower)), upper = entry && readJson(path.join(BOUNDS, entry.path_upper));
-    return lower && upper ? {lower: lower, upper: upper} : null;
+    var tight = entry && entry.path_upper_tight && readJson(path.join(BOUNDS, entry.path_upper_tight));
+    return lower && upper ? {lower: lower, upper: upper, upper_tight: tight || null} : null;
 }
 
 /** @returns {Object} the fire's containment at the forecast's issue time from WFIGS dates (data/containment/*_containment.json,
@@ -825,7 +826,7 @@ var apiFire = apiHandler(function(req, res, at, time) {
         time: at.time, snapshot: at.snapshot, fire: withoutPrivate(fire), previous: fire._previous,
         history: historyOf(index, id, 0, at._i),
         // With bounds, forecast is the most likely (lower) case; the unconstrained physics run moves to forecast_physics.
-        forecast: bounds ? bounds.lower : forecast, forecast_upper: bounds ? bounds.upper : null,
+        forecast: bounds ? bounds.lower : forecast, forecast_upper: bounds ? bounds.upper : null, forecast_upper_tight: bounds ? bounds.upper_tight : null,
         forecast_physics: bounds ? forecast : null, observed_after: forecast ? observedAfter(index, id, forecast, at._i) : [],
         containment: containmentFor(id, forecast, at),
         access_route: readJson(path.join(DATA, "fires", "access-routes", at.snapshot.slice(0, 10), id + ".geojson")),

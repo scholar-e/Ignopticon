@@ -26,7 +26,7 @@ const state = {
   base: BASEMAPS.includes(params.get("base")) ? params.get("base") : "satellite", labels: params.get("labels") !== "off",
   filter: "", sort: ["closest", "size", "growth", "newest", "name"].includes(params.get("sort")) ? params.get("sort") : "closest",
   mode: "progression", step: 0, fc: null, compare: false,  // fc: forecast hour shown, or null (off)
-  layers: {current: true, previous: true, forecast: true, worst: true, physics: false, hotspots: false, interior: false, detached: false, activity: false},
+  layers: {current: true, previous: true, forecast: true, worst: true, worstt: true, physics: false, hotspots: false, interior: false, detached: false, activity: false},
   arm: params.get("arm") || "harm-all",  // which next-day prediction model (data/samples/predictions)
   wind: params.get("wind") || "surface",  // wind particle height (wind.js): off, surface, or hPa
 };
@@ -288,7 +288,9 @@ function sumHtml(f, d, g) {
 function fcRowsHtml(d) {
   const fc = d.forecast, row = (k, v) => `<li><span>${k}</span><b>${v}</b></li>`, rows = [];
   const h = fc.hours[fc.hours.length - 1], t = fcStops(fc).at(-1).acres;
-  if (d.forecast_upper) rows.push(row(`Next ${h} h, forecast`, `+${num(t)} ac likely<br><span class="muted">+${num(Math.round(d.forecast_upper.bound.area_km2 * 247.105))} ac worst case</span>`));
+  const ac = (u) => num(Math.round(u.bound.area_km2 * 247.105));
+  if (d.forecast_upper) rows.push(row(`Next ${h} h, forecast`, `+${num(t)} ac likely<br><span class="muted">+${ac(d.forecast_upper)} ac worst case, wide` +
+    (d.forecast_upper_tight ? `<br>+${ac(d.forecast_upper_tight)} ac worst case, tight` : "") + `</span>`));
   else rows.push(row(`Next ${h} h, forecast`, `+${num(t)} ac`));
   const o = (d.observed_after || []).find((x) => x.hours === h), now = d.history[d.history.length - 1].acres;
   if (o) rows.push(row(`Next ${h} h, actual`, `${o.acres >= now ? "+" : "−"}${num(Math.abs(o.acres - now))} ac`));
@@ -403,7 +405,7 @@ function style() {
     sources: {"base-low": baseSource(state.base, 8), base: baseSource(state.base), naip: naipSource,
       labels: {type: "geojson", data: new URL("../data/labels/na-labels.json", import.meta.url).href, attribution: "Natural Earth"},
       borders: {type: "geojson", data: new URL("../data/labels/na-borders.json", import.meta.url).href},
-      fires: geo(), points: geo(), hist: geo(), fc: geo(), fcu: geo(), fcp: geo(), heads: geo(), hot: geo(), obs: geo(), access: geo()},
+      fires: geo(), points: geo(), hist: geo(), fc: geo(), fcu: geo(), fcut: geo(), fcp: geo(), heads: geo(), hot: geo(), obs: geo(), access: geo()},
     layers: [
       // Sentinel-2 has no gaps, so the fallback would only take request slots from the real tiles.
       L("base-low", "raster", "base-low", {}, {visibility: lowVisible(state.base) ? "visible" : "none"}),
@@ -415,9 +417,11 @@ function style() {
       L("fc-fill", "fill", "fc", {"fill-color": byRank(BANDS), "fill-opacity": ["case", front, byRank(BAND_OPACITY), 0.15]}),
       L("fc-hatch", "fill", "fc", {"fill-pattern": "hatch", "fill-opacity": ["case", front, 1, 0.35]}),
       L("fcu-fill", "fill", "fcu", {"fill-color": BANDS[0], "fill-opacity": 0.08}),
+      L("fcut-fill", "fill", "fcut", {"fill-color": "#FFC857", "fill-opacity": 0.1}),
       ...cased("hist", "hist", 2.5, 4.5, {"line-color": pastColor, "line-dasharray": [3, 1.5]}),
       ...cased("fc", "fc", 2, 4.5, {"line-color": byRank(BANDS), "line-opacity": ["case", front, 1, 0.5]}),
       L("fcu-line", "line", "fcu", {"line-color": "#FFB3E8", "line-width": 2, "line-dasharray": [4, 2]}),
+      L("fcut-line", "line", "fcut", {"line-color": "#FFC857", "line-width": 2.5, "line-dasharray": [1, 1.5]}),
       L("fcp-line", "line", "fcp", {"line-color": "#B8C0CC", "line-width": 2, "line-dasharray": [1, 2]}),
       ...cased("fires", "fires", 2, 4, {"line-color": RED}),
       ...cased("sel", "fires", 3.5, 7, {"line-color": RED}),
@@ -484,6 +488,7 @@ function setDetail(d) {
   map.getSource("fc").setData(collection(fcFeatures));
   const extents = (f) => collection(f ? f.features.filter((x) => x.properties.kind === "extent" && x.geometry).map((x) => ft(x.geometry, x.properties)) : []);
   map.getSource("fcu").setData(extents(d.forecast_upper));
+  map.getSource("fcut").setData(extents(d.forecast_upper_tight));
   map.getSource("fcp").setData(extents(d.forecast_physics));
   const heads = [];
   // One label per band, on the outer edge of its largest piece (labelling every piece is noise).
@@ -500,7 +505,7 @@ function setDetail(d) {
   applyView();
 }
 function clearDetail() {
-  for (const s of ["hist", "fc", "fcu", "fcp", "heads", "hot", "obs", "access"]) map.getSource(s).setData(EMPTY);
+  for (const s of ["hist", "fc", "fcu", "fcut", "fcp", "heads", "hot", "obs", "access"]) map.getSource(s).setData(EMPTY);
 }
 
 // What the map shows. Observed strip: one past perimeter, Now (the current one), or Show all (every perimeter).
@@ -526,7 +531,7 @@ function applyView() {
   map.setPaintProperty("fc-fill", "fill-opacity", ["case", front, BAND_OPACITY[r], 0.15]);
   filter(["fc-case", "fc-line"], ["all", kind("extent"), atHour]);
   filter(["fc-label"], ["all", kind("label"), atHour]);
-  filter(["fcu-fill", "fcu-line", "fcp-line"], ["all", kind("extent"), atHour]);
+  filter(["fcu-fill", "fcu-line", "fcut-fill", "fcut-line", "fcp-line"], ["all", kind("extent"), atHour]);
   filter(["fire-label"], ["!=", ["get", "id"], sel]);
   filter(["obs-case", "obs-line", "obs-label"], atHour);
   vis(["fires-fill", "fires-case", "fires-line", "points", "fire-label"], L.current);
@@ -534,6 +539,7 @@ function applyView() {
   vis(["hist-case", "hist-line", "hist-label"], L.previous);
   vis(["fc-fill", "fc-hatch", "fc-case", "fc-line", "fc-label"], L.forecast);
   vis(["fcu-fill", "fcu-line"], L.worst && L.forecast && !!(d && d.forecast_upper));
+  vis(["fcut-fill", "fcut-line"], L.worstt && L.forecast && !!(d && d.forecast_upper_tight));
   vis(["fcp-line"], L.physics && !!(d && d.forecast_physics));
   vis(["hot"], L.hotspots && !past);
   vis(["obs-case", "obs-line", "obs-label"], state.compare && h >= 0);

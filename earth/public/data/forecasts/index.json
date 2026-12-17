@@ -270,7 +270,7 @@
    "fire_id": 64659,
    "name": "Border 2",
    "issued": "2026-08-14T12:00:00Z",
-   "model": "ELMFIRE physics + learned cell order: most likely growth, area = the ELMFIRE adj1 12 h reach, cells chosen by a model trained on past fire-days (scripts/cell_rank.py)",
+   "model": "ELMFIRE physics + learned cell order: most likely growth, area = geo blend of recent-growth and learned sizes, cells in the learned order retrained daily on earlier days (scripts/cell_rank.py, area_learn.py)",
    "path": "64659/2026-08-14T1200.json"
   },
   {

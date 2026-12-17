@@ -196,6 +196,7 @@ body:not(.selected) .fires .list:empty{display:none}
 .sw-b1{background-color:#C75AF5}
 .sw-b2{background-color:#9464FF}
 .sw-worst{background:rgba(255,69,198,.12);border:2px dashed #ff9be0}
+.sw-worstt{background:rgba(255,200,87,.12);border:2px dotted #ffc857}
 .sw-phys{background:none;border:2px dotted #9aa4b2}
 .sw-faint{background:#bb5cf533;border:1px dashed #ce75ef}
 .sw-hot{width:12px;height:12px;margin:0 8px;border-radius:50%;background:#fff;border:1px solid var(--case)}

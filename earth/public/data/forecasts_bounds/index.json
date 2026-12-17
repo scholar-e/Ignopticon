@@ -4,7 +4,7 @@
    "fire_id": 11887,
    "name": "Butler Co., OH",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 0.028124999999999997,
+   "lower_area_km2": 0.073125,
    "upper_area_km2": 21.771637650047403,
    "predicted_cells_t0": 0.0,
    "cluster_found": false,
@@ -16,13 +16,17 @@
    "w": 1.0,
    "m": 25.0037,
    "fire_size_km2": 10.37109375,
-   "old_upper_area_km2": 21.771637650047403
+   "old_upper_area_km2": 21.771637650047403,
+   "path_upper_tight": "11887/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 0.6271875,
+   "n_geo": 52,
+   "n_tight": 446
   },
   {
    "fire_id": 18872,
    "name": "Berkeley Co., SC",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 0.26296875,
+   "lower_area_km2": 0.045,
    "upper_area_km2": 7.97223238043974,
    "predicted_cells_t0": 0.0,
    "cluster_found": false,
@@ -34,13 +38,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 3.20765625,
-   "old_upper_area_km2": 7.97223238043974
+   "old_upper_area_km2": 7.97223238043974,
+   "path_upper_tight": "18872/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 0.3853125,
+   "n_geo": 32,
+   "n_tight": 274
   },
   {
    "fire_id": 19,
    "name": "Lake Co., IN",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 0.0084375,
+   "lower_area_km2": 0.0478125,
    "upper_area_km2": 29.732959442412024,
    "predicted_cells_t0": 0.0,
    "cluster_found": false,
@@ -52,13 +60,17 @@
    "w": 1.0,
    "m": 25.0037,
    "fire_size_km2": 16.22953125,
-   "old_upper_area_km2": 29.732959442412024
+   "old_upper_area_km2": 29.732959442412024,
+   "path_upper_tight": "19/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 0.40921874999999996,
+   "n_geo": 34,
+   "n_tight": 291
   },
   {
    "fire_id": 20036,
    "name": "Box Elder Co., UT",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 34.53609375,
+   "lower_area_km2": 8.514843749999999,
    "upper_area_km2": 32.313947557886365,
    "predicted_cells_t0": 0.0,
    "cluster_found": false,
@@ -70,13 +82,17 @@
    "w": 1.0,
    "m": 25.0037,
    "fire_size_km2": 15.911718749999999,
-   "old_upper_area_km2": 32.313947557886365
+   "old_upper_area_km2": 32.313947557886365,
+   "path_upper_tight": "20036/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 72.99421875,
+   "n_geo": 6055,
+   "n_tight": 51907
   },
   {
    "fire_id": 2143,
    "name": "Cuyahoga Co., OH",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 0.0,
+   "lower_area_km2": 0.00140625,
    "upper_area_km2": 13.65208969803249,
    "predicted_cells_t0": 0.0,
    "cluster_found": false,
@@ -88,13 +104,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 6.94828125,
-   "old_upper_area_km2": 13.65208969803249
+   "old_upper_area_km2": 13.65208969803249,
+   "path_upper_tight": "2143/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 0.012656249999999999,
+   "n_geo": 1,
+   "n_tight": 9
   },
   {
    "fire_id": 31094,
    "name": "Divide Co., ND",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 0.759375,
+   "lower_area_km2": 0.0365625,
    "upper_area_km2": 13.412731260452246,
    "predicted_cells_t0": 0.0,
    "cluster_found": false,
@@ -106,13 +126,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 6.77390625,
-   "old_upper_area_km2": 13.412731260452246
+   "old_upper_area_km2": 13.412731260452246,
+   "path_upper_tight": "31094/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 0.31359375,
+   "n_geo": 26,
+   "n_tight": 223
   },
   {
    "fire_id": 331,
    "name": "Galveston Co., TX",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 0.4359375,
+   "lower_area_km2": 0.0028125,
    "upper_area_km2": 24.409092874939343,
    "predicted_cells_t0": 0.0,
    "cluster_found": false,
@@ -124,7 +148,11 @@
    "w": 1.0,
    "m": 25.0037,
    "fire_size_km2": 12.223125,
-   "old_upper_area_km2": 24.409092874939343
+   "old_upper_area_km2": 24.409092874939343,
+   "path_upper_tight": "331/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 0.02390625,
+   "n_geo": 2,
+   "n_tight": 17
   },
   {
    "fire_id": 340,
@@ -142,13 +170,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 6.54890625,
-   "old_upper_area_km2": 13.101092890896147
+   "old_upper_area_km2": 13.101092890896147,
+   "path_upper_tight": "340/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 0.0,
+   "n_geo": 0,
+   "n_tight": 0
   },
   {
    "fire_id": 48632,
    "name": "Riverside Co., CA",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 2.9953125,
+   "lower_area_km2": 2.07140625,
    "upper_area_km2": 12.127694533576097,
    "predicted_cells_t0": 0.0,
    "cluster_found": false,
@@ -160,13 +192,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 5.86125,
-   "old_upper_area_km2": 12.127694533576097
+   "old_upper_area_km2": 12.127694533576097,
+   "path_upper_tight": "48632/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 17.75671875,
+   "n_geo": 1473,
+   "n_tight": 12627
   },
   {
    "fire_id": 49109,
    "name": "Nueces Co., TX",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 0.0,
+   "lower_area_km2": 0.012656249999999999,
    "upper_area_km2": 10.123099246842767,
    "predicted_cells_t0": 0.0,
    "cluster_found": false,
@@ -178,13 +214,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 4.5210937499999995,
-   "old_upper_area_km2": 10.123099246842767
+   "old_upper_area_km2": 10.123099246842767,
+   "path_upper_tight": "49109/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 0.10828125,
+   "n_geo": 9,
+   "n_tight": 77
   },
   {
    "fire_id": 51849,
    "name": "Rogers Co., OK",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 0.7959375,
+   "lower_area_km2": 0.00421875,
    "upper_area_km2": 3.2812555040083753,
    "predicted_cells_t0": 0.7563057587176245,
    "cluster_found": true,
@@ -196,13 +236,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 0.89578125,
-   "old_upper_area_km2": 3.2812555040083753
+   "old_upper_area_km2": 3.2812555040083753,
+   "path_upper_tight": "51849/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 0.0365625,
+   "n_geo": 3,
+   "n_tight": 26
   },
   {
    "fire_id": 52611,
    "name": "McKenzie Co., ND",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 9.25875,
+   "lower_area_km2": 0.18984375,
    "upper_area_km2": 7.874677161132271,
    "predicted_cells_t0": 0.0,
    "cluster_found": false,
@@ -214,13 +258,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 3.15140625,
-   "old_upper_area_km2": 7.874677161132271
+   "old_upper_area_km2": 7.874677161132271,
+   "path_upper_tight": "52611/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 1.62703125,
+   "n_geo": 135,
+   "n_tight": 1157
   },
   {
    "fire_id": 53095,
    "name": "Lowndes Co., MS",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 0.09421874999999999,
+   "lower_area_km2": 0.16171875,
    "upper_area_km2": 9.579793591085117,
    "predicted_cells_t0": 0.0,
    "cluster_found": false,
@@ -232,13 +280,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 4.1765625,
-   "old_upper_area_km2": 9.579793591085117
+   "old_upper_area_km2": 9.579793591085117,
+   "path_upper_tight": "53095/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 1.3865625,
+   "n_geo": 115,
+   "n_tight": 986
   },
   {
    "fire_id": 53363,
    "name": "Mobile Co., AL",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 0.039375,
+   "lower_area_km2": 0.09984375,
    "upper_area_km2": 9.38361827678344,
    "predicted_cells_t0": 0.0,
    "cluster_found": false,
@@ -250,13 +302,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 4.0542187499999995,
-   "old_upper_area_km2": 9.38361827678344
+   "old_upper_area_km2": 9.38361827678344,
+   "path_upper_tight": "53363/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 0.8564062499999999,
+   "n_geo": 71,
+   "n_tight": 609
   },
   {
    "fire_id": 53763,
    "name": "Reagan Co., TX",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 0.0,
+   "lower_area_km2": 0.00140625,
    "upper_area_km2": 11.997791097938123,
    "predicted_cells_t0": 0.0,
    "cluster_found": false,
@@ -268,13 +324,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 5.77125,
-   "old_upper_area_km2": 11.997791097938123
+   "old_upper_area_km2": 11.997791097938123,
+   "path_upper_tight": "53763/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 0.012656249999999999,
+   "n_geo": 1,
+   "n_tight": 9
   },
   {
    "fire_id": 5450,
    "name": "Porter Co., IN",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 0.16171875,
+   "lower_area_km2": 0.2278125,
    "upper_area_km2": 16.081511958592102,
    "predicted_cells_t0": 0.0,
    "cluster_found": false,
@@ -286,13 +346,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 8.791875,
-   "old_upper_area_km2": 16.081511958592102
+   "old_upper_area_km2": 16.081511958592102,
+   "path_upper_tight": "5450/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 1.9532812499999999,
+   "n_geo": 162,
+   "n_tight": 1389
   },
   {
    "fire_id": 57204,
    "name": "Upton Co., TX",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 0.0,
+   "lower_area_km2": 0.00140625,
    "upper_area_km2": 16.589990446537247,
    "predicted_cells_t0": 0.0,
    "cluster_found": false,
@@ -304,13 +368,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 9.1940625,
-   "old_upper_area_km2": 16.589990446537247
+   "old_upper_area_km2": 16.589990446537247,
+   "path_upper_tight": "57204/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 0.012656249999999999,
+   "n_geo": 1,
+   "n_tight": 9
   },
   {
    "fire_id": 57585,
    "name": "Ascension Par., LA",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 0.0,
+   "lower_area_km2": 0.00140625,
    "upper_area_km2": 7.009793022614453,
    "predicted_cells_t0": 0.849548825537276,
    "cluster_found": true,
@@ -322,13 +390,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 2.66625,
-   "old_upper_area_km2": 7.009793022614453
+   "old_upper_area_km2": 7.009793022614453,
+   "path_upper_tight": "57585/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 0.012656249999999999,
+   "n_geo": 1,
+   "n_tight": 9
   },
   {
    "fire_id": 58056,
    "name": "San Patricio Co., TX",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 0.21796875,
+   "lower_area_km2": 0.03515625,
    "upper_area_km2": 5.96899645197057,
    "predicted_cells_t0": 0.0,
    "cluster_found": false,
@@ -340,13 +412,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 2.11640625,
-   "old_upper_area_km2": 5.96899645197057
+   "old_upper_area_km2": 5.96899645197057,
+   "path_upper_tight": "58056/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 0.30093749999999997,
+   "n_geo": 25,
+   "n_tight": 214
   },
   {
    "fire_id": 60791,
    "name": "Jefferson Co., TX",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 0.0,
+   "lower_area_km2": 0.00140625,
    "upper_area_km2": 6.745150081500721,
    "predicted_cells_t0": 0.0,
    "cluster_found": false,
@@ -358,13 +434,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 2.5228125,
-   "old_upper_area_km2": 6.745150081500721
+   "old_upper_area_km2": 6.745150081500721,
+   "path_upper_tight": "60791/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 0.012656249999999999,
+   "n_geo": 1,
+   "n_tight": 9
   },
   {
    "fire_id": 61855,
    "name": "Boundary Co., ID",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 2.94328125,
+   "lower_area_km2": 0.00984375,
    "upper_area_km2": 27.887814308864424,
    "predicted_cells_t0": 0.2618103635419138,
    "cluster_found": true,
@@ -376,13 +456,17 @@
    "w": 1.0,
    "m": 25.0037,
    "fire_size_km2": 14.802187499999999,
-   "old_upper_area_km2": 27.887814308864424
+   "old_upper_area_km2": 27.887814308864424,
+   "path_upper_tight": "61855/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 0.08437499999999999,
+   "n_geo": 7,
+   "n_tight": 60
   },
   {
    "fire_id": 62041,
    "name": "St. Louis Co., MN",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 7.6851562499999995,
+   "lower_area_km2": 2.87015625,
    "upper_area_km2": 189.6488366940281,
    "predicted_cells_t0": 0.5434212692928952,
    "cluster_found": true,
@@ -394,13 +478,17 @@
    "w": 1.0,
    "m": 36.4145,
    "fire_size_km2": 135.51890625,
-   "old_upper_area_km2": 189.6488366940281
+   "old_upper_area_km2": 189.6488366940281,
+   "path_upper_tight": "62041/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 24.603749999999998,
+   "n_geo": 2041,
+   "n_tight": 17496
   },
   {
    "fire_id": 62590,
    "name": "Lassen Co., CA",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 1.64390625,
+   "lower_area_km2": 0.0984375,
    "upper_area_km2": 33.629445827741215,
    "predicted_cells_t0": 0.0,
    "cluster_found": false,
@@ -412,13 +500,17 @@
    "w": 1.0,
    "m": 25.0037,
    "fire_size_km2": 19.37109375,
-   "old_upper_area_km2": 33.629445827741215
+   "old_upper_area_km2": 33.629445827741215,
+   "path_upper_tight": "62590/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 0.84375,
+   "n_geo": 70,
+   "n_tight": 600
   },
   {
    "fire_id": 62944,
    "name": "Howard Co., TX",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 0.18,
+   "lower_area_km2": 0.16171875,
    "upper_area_km2": 2.1327518869993565,
    "predicted_cells_t0": 0.0,
    "cluster_found": false,
@@ -430,13 +522,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 0.48234374999999996,
-   "old_upper_area_km2": 2.1327518869993565
+   "old_upper_area_km2": 2.1327518869993565,
+   "path_upper_tight": "62944/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 1.3865625,
+   "n_geo": 115,
+   "n_tight": 986
   },
   {
    "fire_id": 63215,
    "name": "Ward Co., TX",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 0.6342187499999999,
+   "lower_area_km2": 0.714375,
    "upper_area_km2": 4.089238750313998,
    "predicted_cells_t0": 0.0,
    "cluster_found": false,
@@ -448,13 +544,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 1.2290625,
-   "old_upper_area_km2": 4.089238750313998
+   "old_upper_area_km2": 4.089238750313998,
+   "path_upper_tight": "63215/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 6.12421875,
+   "n_geo": 508,
+   "n_tight": 4355
   },
   {
    "fire_id": 63363,
    "name": "Brazoria Co., TX",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 0.0,
+   "lower_area_km2": 0.00140625,
    "upper_area_km2": 9.338267417118162,
    "predicted_cells_t0": 0.0,
    "cluster_found": false,
@@ -466,13 +566,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 4.02609375,
-   "old_upper_area_km2": 9.338267417118162
+   "old_upper_area_km2": 9.338267417118162,
+   "path_upper_tight": "63363/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 0.012656249999999999,
+   "n_geo": 1,
+   "n_tight": 9
   },
   {
    "fire_id": 63369,
    "name": "Chelan Co., WA",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 30.705468749999998,
+   "lower_area_km2": 63.752343749999994,
    "upper_area_km2": 439.5823744460332,
    "predicted_cells_t0": 0.10367358677947391,
    "cluster_found": true,
@@ -484,13 +588,17 @@
    "w": 1.0,
    "m": 36.4145,
    "fire_size_km2": 364.07390625,
-   "old_upper_area_km2": 439.5823744460332
+   "old_upper_area_km2": 439.5823744460332,
+   "path_upper_tight": "63369/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 546.5165625,
+   "n_geo": 45335,
+   "n_tight": 388634
   },
   {
    "fire_id": 63372,
    "name": "Harney Co., OR",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 138.5971875,
+   "lower_area_km2": 0.5934375,
    "upper_area_km2": 309.2452732657984,
    "predicted_cells_t0": 0.18554733201784826,
    "cluster_found": true,
@@ -502,13 +610,17 @@
    "w": 1.0,
    "m": 36.4145,
    "fire_size_km2": 273.60984375,
-   "old_upper_area_km2": 309.2452732657984
+   "old_upper_area_km2": 309.2452732657984,
+   "path_upper_tight": "63372/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 5.0878125,
+   "n_geo": 422,
+   "n_tight": 3618
   },
   {
    "fire_id": 63374,
    "name": "Crook Co., OR",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 10.305,
+   "lower_area_km2": 20.188125,
    "upper_area_km2": 854.4621346842555,
    "predicted_cells_t0": 0.37230759730813723,
    "cluster_found": true,
@@ -520,13 +632,17 @@
    "w": 1.0,
    "m": 36.4145,
    "fire_size_km2": 1178.60625,
-   "old_upper_area_km2": 854.4621346842555
+   "old_upper_area_km2": 854.4621346842555,
+   "path_upper_tight": "63374/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 173.06437499999998,
+   "n_geo": 3589,
+   "n_tight": 30767
   },
   {
    "fire_id": 63568,
    "name": "Okanogan Co., WA",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 6.8175,
+   "lower_area_km2": 2.34,
    "upper_area_km2": 437.40716035968455,
    "predicted_cells_t0": 0.27605150299648784,
    "cluster_found": true,
@@ -538,13 +654,17 @@
    "w": 1.0,
    "m": 36.4145,
    "fire_size_km2": 450.30375,
-   "old_upper_area_km2": 437.40716035968455
+   "old_upper_area_km2": 437.40716035968455,
+   "path_upper_tight": "63568/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 20.05875,
+   "n_geo": 416,
+   "n_tight": 3566
   },
   {
    "fire_id": 63588,
    "name": "Columbia Co., WA",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 1.20796875,
+   "lower_area_km2": 0.838125,
    "upper_area_km2": 16.29748266894754,
    "predicted_cells_t0": 0.38402274447393847,
    "cluster_found": true,
@@ -556,13 +676,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 8.962031249999999,
-   "old_upper_area_km2": 16.29748266894754
+   "old_upper_area_km2": 16.29748266894754,
+   "path_upper_tight": "63588/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 7.18453125,
+   "n_geo": 596,
+   "n_tight": 5109
   },
   {
    "fire_id": 63683,
    "name": "Ferry Co., WA",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 19.344375,
+   "lower_area_km2": 31.6575,
    "upper_area_km2": 299.1333952335787,
    "predicted_cells_t0": 0.32563723847049714,
    "cluster_found": true,
@@ -574,13 +698,17 @@
    "w": 1.0,
    "m": 36.4145,
    "fire_size_km2": 260.84671875,
-   "old_upper_area_km2": 299.1333952335787
+   "old_upper_area_km2": 299.1333952335787,
+   "path_upper_tight": "63683/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 271.38374999999996,
+   "n_geo": 22512,
+   "n_tight": 192984
   },
   {
    "fire_id": 63715,
    "name": "Umatilla Co., OR",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 8.4290625,
+   "lower_area_km2": 6.15515625,
    "upper_area_km2": 265.8282222884721,
    "predicted_cells_t0": 0.18573739509918297,
    "cluster_found": true,
@@ -592,13 +720,17 @@
    "w": 1.0,
    "m": 36.4145,
    "fire_size_km2": 220.15265624999998,
-   "old_upper_area_km2": 265.8282222884721
+   "old_upper_area_km2": 265.8282222884721,
+   "path_upper_tight": "63715/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 52.7653125,
+   "n_geo": 4377,
+   "n_tight": 37522
   },
   {
    "fire_id": 63960,
    "name": "Flathead Co., MT",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 23.07375,
+   "lower_area_km2": 6.165,
    "upper_area_km2": 36.91934606573234,
    "predicted_cells_t0": 0.5036231817609395,
    "cluster_found": true,
@@ -610,13 +742,17 @@
    "w": 1.0,
    "m": 25.0037,
    "fire_size_km2": 22.151249999999997,
-   "old_upper_area_km2": 36.91934606573234
+   "old_upper_area_km2": 36.91934606573234,
+   "path_upper_tight": "63960/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 52.849687499999995,
+   "n_geo": 4384,
+   "n_tight": 37582
   },
   {
    "fire_id": 63962,
    "name": "Okanogan Co., WA",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 2.7675,
+   "lower_area_km2": 7.6274999999999995,
    "upper_area_km2": 95.370706648974,
    "predicted_cells_t0": 0.2935534156013147,
    "cluster_found": true,
@@ -628,13 +764,17 @@
    "w": 1.0,
    "m": 25.0037,
    "fire_size_km2": 86.62359375,
-   "old_upper_area_km2": 95.370706648974
+   "old_upper_area_km2": 95.370706648974,
+   "path_upper_tight": "63962/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 65.38640625,
+   "n_geo": 5424,
+   "n_tight": 46497
   },
   {
    "fire_id": 63969,
    "name": "Wallowa Co., OR",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 4.895156249999999,
+   "lower_area_km2": 0.0084375,
    "upper_area_km2": 33.08724160862482,
    "predicted_cells_t0": 0.5264516445910777,
    "cluster_found": true,
@@ -646,13 +786,17 @@
    "w": 1.0,
    "m": 25.0037,
    "fire_size_km2": 18.923906249999998,
-   "old_upper_area_km2": 33.08724160862482
+   "old_upper_area_km2": 33.08724160862482,
+   "path_upper_tight": "63969/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 0.07171875,
+   "n_geo": 6,
+   "n_tight": 51
   },
   {
    "fire_id": 64600,
    "name": "Pecos Co., TX",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 0.80296875,
+   "lower_area_km2": 0.67359375,
    "upper_area_km2": 2.045418577675326,
    "predicted_cells_t0": 0.0,
    "cluster_found": false,
@@ -664,13 +808,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 0.45421875,
-   "old_upper_area_km2": 2.045418577675326
+   "old_upper_area_km2": 2.045418577675326,
+   "path_upper_tight": "64600/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 5.774062499999999,
+   "n_geo": 479,
+   "n_tight": 4106
   },
   {
    "fire_id": 64816,
    "name": "Glasscock Co., TX",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 3.3567187499999998,
+   "lower_area_km2": 2.42859375,
    "upper_area_km2": 7.287856629272032,
    "predicted_cells_t0": 0.0,
    "cluster_found": false,
@@ -682,13 +830,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 2.81953125,
-   "old_upper_area_km2": 7.287856629272032
+   "old_upper_area_km2": 7.287856629272032,
+   "path_upper_tight": "64816/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 20.81953125,
+   "n_geo": 1727,
+   "n_tight": 14805
   },
   {
    "fire_id": 65080,
    "name": "Idaho Co., ID",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 18.03796875,
+   "lower_area_km2": 4.87125,
    "upper_area_km2": 24.862622187133155,
    "predicted_cells_t0": 0.28988632243314527,
    "cluster_found": true,
@@ -700,13 +852,17 @@
    "w": 1.0,
    "m": 25.0037,
    "fire_size_km2": 12.55078125,
-   "old_upper_area_km2": 24.862622187133155
+   "old_upper_area_km2": 24.862622187133155,
+   "path_upper_tight": "65080/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 41.758593749999996,
+   "n_geo": 3464,
+   "n_tight": 29695
   },
   {
    "fire_id": 65258,
    "name": "Douglas Co., OR",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 0.9365625,
+   "lower_area_km2": 1.051875,
    "upper_area_km2": 29.99422773446465,
    "predicted_cells_t0": 0.230223225184027,
    "cluster_found": true,
@@ -718,13 +874,17 @@
    "w": 1.0,
    "m": 25.0037,
    "fire_size_km2": 16.43484375,
-   "old_upper_area_km2": 29.99422773446465
+   "old_upper_area_km2": 29.99422773446465,
+   "path_upper_tight": "65258/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 9.016874999999999,
+   "n_geo": 748,
+   "n_tight": 6412
   },
   {
    "fire_id": 65395,
    "name": "Malheur Co., OR",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 101.75625,
+   "lower_area_km2": 106.453125,
    "upper_area_km2": 728.3456626456307,
    "predicted_cells_t0": 0.28310777000470805,
    "cluster_found": true,
@@ -736,13 +896,17 @@
    "w": 1.0,
    "m": 36.4145,
    "fire_size_km2": 936.9393749999999,
-   "old_upper_area_km2": 728.3456626456307
+   "old_upper_area_km2": 728.3456626456307,
+   "path_upper_tight": "65395/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 912.571875,
+   "n_geo": 18925,
+   "n_tight": 162235
   },
   {
    "fire_id": 65401,
    "name": "Wheeler Co., OR",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 4.78828125,
+   "lower_area_km2": 5.9821875,
    "upper_area_km2": 342.51617448607385,
    "predicted_cells_t0": 0.17084006123225032,
    "cluster_found": true,
@@ -754,13 +918,17 @@
    "w": 1.0,
    "m": 36.4145,
    "fire_size_km2": 316.88296875,
-   "old_upper_area_km2": 342.51617448607385
+   "old_upper_area_km2": 342.51617448607385,
+   "path_upper_tight": "65401/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 51.281718749999996,
+   "n_geo": 4254,
+   "n_tight": 36467
   },
   {
    "fire_id": 65486,
    "name": "Baker Co., OR",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 144.309375,
+   "lower_area_km2": 163.76624999999999,
    "upper_area_km2": 596.7633847678952,
    "predicted_cells_t0": 0.16855453145845642,
    "cluster_found": true,
@@ -772,13 +940,17 @@
    "w": 1.0,
    "m": 36.4145,
    "fire_size_km2": 505.02937499999996,
-   "old_upper_area_km2": 596.7633847678952
+   "old_upper_area_km2": 596.7633847678952,
+   "path_upper_tight": "65486/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 1403.8875,
+   "n_geo": 29114,
+   "n_tight": 249580
   },
   {
    "fire_id": 65489,
    "name": "Wasco Co., OR",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 8.18578125,
+   "lower_area_km2": 6.95390625,
    "upper_area_km2": 205.28313744966997,
    "predicted_cells_t0": 0.20010030707032253,
    "cluster_found": true,
@@ -790,13 +962,17 @@
    "w": 1.0,
    "m": 36.4145,
    "fire_size_km2": 151.85671875,
-   "old_upper_area_km2": 205.28313744966997
+   "old_upper_area_km2": 205.28313744966997,
+   "path_upper_tight": "65489/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 59.61234375,
+   "n_geo": 4945,
+   "n_tight": 42391
   },
   {
    "fire_id": 65680,
    "name": "Missoula Co., MT",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 0.7509374999999999,
+   "lower_area_km2": 0.20671874999999998,
    "upper_area_km2": 15.759670715899224,
    "predicted_cells_t0": 0.21586308739633137,
    "cluster_found": true,
@@ -808,13 +984,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 8.540156249999999,
-   "old_upper_area_km2": 15.759670715899224
+   "old_upper_area_km2": 15.759670715899224,
+   "path_upper_tight": "65680/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 1.7718749999999999,
+   "n_geo": 147,
+   "n_tight": 1260
   },
   {
    "fire_id": 65682,
    "name": "Flathead Co., MT",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 5.3409375,
+   "lower_area_km2": 4.332656249999999,
    "upper_area_km2": 50.39414945634858,
    "predicted_cells_t0": 0.303974841826369,
    "cluster_found": true,
@@ -826,13 +1006,17 @@
    "w": 1.0,
    "m": 25.0037,
    "fire_size_km2": 34.63875,
-   "old_upper_area_km2": 50.39414945634858
+   "old_upper_area_km2": 50.39414945634858,
+   "path_upper_tight": "65682/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 37.141875,
+   "n_geo": 3081,
+   "n_tight": 26412
   },
   {
    "fire_id": 65718,
    "name": "Skamania Co., WA",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 0.08578125,
+   "lower_area_km2": 0.0478125,
    "upper_area_km2": 1.663459533983357,
    "predicted_cells_t0": 0.0,
    "cluster_found": false,
@@ -844,13 +1028,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 0.33749999999999997,
-   "old_upper_area_km2": 1.663459533983357
+   "old_upper_area_km2": 1.663459533983357,
+   "path_upper_tight": "65718/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 0.40921874999999996,
+   "n_geo": 34,
+   "n_tight": 291
   },
   {
    "fire_id": 65726,
    "name": "Malheur Co., OR",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 12.014999999999999,
+   "lower_area_km2": 11.840625,
    "upper_area_km2": 667.2682073358795,
    "predicted_cells_t0": 0.7232843397818047,
    "cluster_found": true,
@@ -862,13 +1050,17 @@
    "w": 1.0,
    "m": 36.4145,
    "fire_size_km2": 826.14375,
-   "old_upper_area_km2": 667.2682073358795
+   "old_upper_area_km2": 667.2682073358795,
+   "path_upper_tight": "65726/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 101.503125,
+   "n_geo": 2105,
+   "n_tight": 18045
   },
   {
    "fire_id": 65727,
    "name": "Harney Co., OR",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 0.60046875,
+   "lower_area_km2": 0.1490625,
    "upper_area_km2": 437.75218119606467,
    "predicted_cells_t0": 0.16918914495968082,
    "cluster_found": true,
@@ -880,13 +1072,17 @@
    "w": 1.0,
    "m": 36.4145,
    "fire_size_km2": 450.81421875,
-   "old_upper_area_km2": 437.75218119606467
+   "old_upper_area_km2": 437.75218119606467,
+   "path_upper_tight": "65727/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 1.27828125,
+   "n_geo": 106,
+   "n_tight": 909
   },
   {
    "fire_id": 65995,
    "name": "Custer Co., ID",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 10.94765625,
+   "lower_area_km2": 2.2668749999999998,
    "upper_area_km2": 11.69911745727599,
    "predicted_cells_t0": 1.2839013492890134,
    "cluster_found": true,
@@ -898,13 +1094,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 5.5659374999999995,
-   "old_upper_area_km2": 11.69911745727599
+   "old_upper_area_km2": 11.69911745727599,
+   "path_upper_tight": "65995/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 19.43296875,
+   "n_geo": 1612,
+   "n_tight": 13819
   },
   {
    "fire_id": 66055,
    "name": "Churchill Co., NV",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 16.6809375,
+   "lower_area_km2": 3.92203125,
    "upper_area_km2": 213.2335972765488,
    "predicted_cells_t0": 0.1504996745004385,
    "cluster_found": true,
@@ -916,13 +1116,17 @@
    "w": 1.0,
    "m": 36.4145,
    "fire_size_km2": 160.37859375,
-   "old_upper_area_km2": 213.2335972765488
+   "old_upper_area_km2": 213.2335972765488,
+   "path_upper_tight": "66055/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 33.62203125,
+   "n_geo": 2789,
+   "n_tight": 23909
   },
   {
    "fire_id": 66204,
    "name": "Granite Co., MT",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 6.723281249999999,
+   "lower_area_km2": 1.434375,
    "upper_area_km2": 9.767552649650126,
    "predicted_cells_t0": 0.3861568291833797,
    "cluster_found": true,
@@ -934,13 +1138,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 4.2946875,
-   "old_upper_area_km2": 9.767552649650126
+   "old_upper_area_km2": 9.767552649650126,
+   "path_upper_tight": "66204/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 12.296249999999999,
+   "n_geo": 1020,
+   "n_tight": 8744
   },
   {
    "fire_id": 66244,
    "name": "Idaho Co., ID",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 1.62703125,
+   "lower_area_km2": 1.11796875,
    "upper_area_km2": 2.5843097605816876,
    "predicted_cells_t0": 0.2619531285485617,
    "cluster_found": true,
@@ -952,13 +1160,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 0.635625,
-   "old_upper_area_km2": 2.5843097605816876
+   "old_upper_area_km2": 2.5843097605816876,
+   "path_upper_tight": "66244/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 9.58359375,
+   "n_geo": 795,
+   "n_tight": 6815
   },
   {
    "fire_id": 66433,
    "name": "Okanogan Co., WA",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 82.64109375,
+   "lower_area_km2": 123.7134375,
    "upper_area_km2": 515.4272600288837,
    "predicted_cells_t0": 0.49275759315429035,
    "cluster_found": true,
@@ -970,13 +1182,17 @@
    "w": 1.0,
    "m": 36.4145,
    "fire_size_km2": 368.251875,
-   "old_upper_area_km2": 515.4272600288837
+   "old_upper_area_km2": 515.4272600288837,
+   "path_upper_tight": "66433/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 1060.53328125,
+   "n_geo": 87974,
+   "n_tight": 754157
   },
   {
    "fire_id": 66510,
    "name": "Widemouth 2",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 85.72640625,
+   "lower_area_km2": 89.23359375,
    "upper_area_km2": 590.7665739534299,
    "predicted_cells_t0": 0.4682053492625154,
    "cluster_found": true,
@@ -988,13 +1204,17 @@
    "w": 1.0,
    "m": 36.4145,
    "fire_size_km2": 296.69484374999996,
-   "old_upper_area_km2": 590.7665739534299
+   "old_upper_area_km2": 590.7665739534299,
+   "path_upper_tight": "66510/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 764.9549999999999,
+   "n_geo": 63455,
+   "n_tight": 543968
   },
   {
    "fire_id": 66555,
    "name": "Nye Co., NV",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 19.088437499999998,
+   "lower_area_km2": 13.888124999999999,
    "upper_area_km2": 182.69283021213388,
    "predicted_cells_t0": 0.23380686887464155,
    "cluster_found": true,
@@ -1006,13 +1226,17 @@
    "w": 1.0,
    "m": 36.4145,
    "fire_size_km2": 128.43421874999999,
-   "old_upper_area_km2": 182.69283021213388
+   "old_upper_area_km2": 182.69283021213388,
+   "path_upper_tight": "66555/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 119.0559375,
+   "n_geo": 9876,
+   "n_tight": 84662
   },
   {
    "fire_id": 66737,
    "name": "Archuleta Co., CO",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 2.05171875,
+   "lower_area_km2": 0.35859375,
    "upper_area_km2": 13.253416513614432,
    "predicted_cells_t0": 0.2644306150295966,
    "cluster_found": true,
@@ -1024,13 +1248,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 6.65859375,
-   "old_upper_area_km2": 13.253416513614432
+   "old_upper_area_km2": 13.253416513614432,
+   "path_upper_tight": "66737/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 3.0740624999999997,
+   "n_geo": 255,
+   "n_tight": 2186
   },
   {
    "fire_id": 66834,
    "name": "Midland Co., TX",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 0.8521875,
+   "lower_area_km2": 1.18265625,
    "upper_area_km2": 4.624573031006091,
    "predicted_cells_t0": 0.0,
    "cluster_found": false,
@@ -1042,13 +1270,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 1.4667187499999998,
-   "old_upper_area_km2": 4.624573031006091
+   "old_upper_area_km2": 4.624573031006091,
+   "path_upper_tight": "66834/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 10.13765625,
+   "n_geo": 841,
+   "n_tight": 7209
   },
   {
    "fire_id": 67083,
    "name": "Clearwater Co., ID",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 4.99359375,
+   "lower_area_km2": 1.50328125,
    "upper_area_km2": 7.494018522831537,
    "predicted_cells_t0": 0.2619531285485617,
    "cluster_found": true,
@@ -1060,7 +1292,11 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 2.9348437499999998,
-   "old_upper_area_km2": 7.494018522831537
+   "old_upper_area_km2": 7.494018522831537,
+   "path_upper_tight": "67083/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 12.886875,
+   "n_geo": 1069,
+   "n_tight": 9164
   },
   {
    "fire_id": 67149,
@@ -1078,13 +1314,17 @@
    "w": 1.0,
    "m": 25.0037,
    "fire_size_km2": 16.15359375,
-   "old_upper_area_km2": 29.636071759954927
+   "old_upper_area_km2": 29.636071759954927,
+   "path_upper_tight": "67149/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 0.0,
+   "n_geo": 0,
+   "n_tight": 0
   },
   {
    "fire_id": 67447,
    "name": "Hinds Co., MS",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 0.3684375,
+   "lower_area_km2": 0.15046874999999998,
    "upper_area_km2": 1.9877697748617804,
    "predicted_cells_t0": 0.8968530507473587,
    "cluster_found": true,
@@ -1096,13 +1336,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 0.4359375,
-   "old_upper_area_km2": 1.9877697748617804
+   "old_upper_area_km2": 1.9877697748617804,
+   "path_upper_tight": "67447/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 1.28953125,
+   "n_geo": 107,
+   "n_tight": 917
   },
   {
    "fire_id": 67569,
    "name": "White Pine Co., NV",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 11.84203125,
+   "lower_area_km2": 12.099375,
    "upper_area_km2": 78.75496823049994,
    "predicted_cells_t0": 0.4989421936390555,
    "cluster_found": true,
@@ -1114,13 +1358,17 @@
    "w": 1.0,
    "m": 25.0037,
    "fire_size_km2": 47.040468749999995,
-   "old_upper_area_km2": 78.75496823049994
+   "old_upper_area_km2": 78.75496823049994,
+   "path_upper_tight": "67569/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 103.72218749999999,
+   "n_geo": 8604,
+   "n_tight": 73758
   },
   {
    "fire_id": 67572,
    "name": "Beaverhead Co., MT",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 3.0037499999999997,
+   "lower_area_km2": 2.716875,
    "upper_area_km2": 16.987022676272073,
    "predicted_cells_t0": 0.9181992272365815,
    "cluster_found": true,
@@ -1132,13 +1380,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 9.511875,
-   "old_upper_area_km2": 16.987022676272073
+   "old_upper_area_km2": 16.987022676272073,
+   "path_upper_tight": "67572/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 23.2903125,
+   "n_geo": 1932,
+   "n_tight": 16562
   },
   {
    "fire_id": 67610,
    "name": "Jefferson Co., ID",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 3.46921875,
+   "lower_area_km2": 1.3190625,
    "upper_area_km2": 29.711440779750244,
    "predicted_cells_t0": 2.1726090736811603,
    "cluster_found": true,
@@ -1150,13 +1402,17 @@
    "w": 1.0,
    "m": 25.0037,
    "fire_size_km2": 16.21265625,
-   "old_upper_area_km2": 29.711440779750244
+   "old_upper_area_km2": 29.711440779750244,
+   "path_upper_tight": "67610/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 11.307656249999999,
+   "n_geo": 938,
+   "n_tight": 8041
   },
   {
    "fire_id": 67614,
    "name": "Emery Co., UT",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 2.84625,
+   "lower_area_km2": 2.02640625,
    "upper_area_km2": 11.03273091691266,
    "predicted_cells_t0": 0.6710620911940172,
    "cluster_found": true,
@@ -1168,13 +1424,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 4.8346875,
-   "old_upper_area_km2": 11.03273091691266
+   "old_upper_area_km2": 11.03273091691266,
+   "path_upper_tight": "67614/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 17.37140625,
+   "n_geo": 1441,
+   "n_tight": 12353
   },
   {
    "fire_id": 67616,
    "name": "Malheur Co., OR",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 20.24296875,
+   "lower_area_km2": 5.3774999999999995,
    "upper_area_km2": 50.254531833070686,
    "predicted_cells_t0": 0.7232843397818047,
    "cluster_found": true,
@@ -1186,13 +1446,17 @@
    "w": 1.0,
    "m": 25.0037,
    "fire_size_km2": 34.5009375,
-   "old_upper_area_km2": 50.254531833070686
+   "old_upper_area_km2": 50.254531833070686,
+   "path_upper_tight": "67616/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 46.09828125,
+   "n_geo": 3824,
+   "n_tight": 32781
   },
   {
    "fire_id": 67758,
    "name": "Spokane Co., WA",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 3.30046875,
+   "lower_area_km2": 2.3428125,
    "upper_area_km2": 33.87202410571388,
    "predicted_cells_t0": 1.2751194601638756,
    "cluster_found": true,
@@ -1204,13 +1468,17 @@
    "w": 1.0,
    "m": 25.0037,
    "fire_size_km2": 19.5721875,
-   "old_upper_area_km2": 33.87202410571388
+   "old_upper_area_km2": 33.87202410571388,
+   "path_upper_tight": "67758/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 20.084062499999998,
+   "n_geo": 1666,
+   "n_tight": 14282
   },
   {
    "fire_id": 67765,
    "name": "Beaverhead Co., MT",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 3.1907812499999997,
+   "lower_area_km2": 2.46796875,
    "upper_area_km2": 14.515222593579288,
    "predicted_cells_t0": 0.9181992272365815,
    "cluster_found": true,
@@ -1222,13 +1490,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 7.588125,
-   "old_upper_area_km2": 14.515222593579288
+   "old_upper_area_km2": 14.515222593579288,
+   "path_upper_tight": "67765/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 21.15703125,
+   "n_geo": 1755,
+   "n_tight": 15045
   },
   {
    "fire_id": 67766,
    "name": "Spokane Co., WA",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 2.84625,
+   "lower_area_km2": 2.2078124999999997,
    "upper_area_km2": 12.855529937967797,
    "predicted_cells_t0": 1.2751194601638756,
    "cluster_found": true,
@@ -1240,13 +1512,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 5.70796875,
-   "old_upper_area_km2": 12.855529937967797
+   "old_upper_area_km2": 12.855529937967797,
+   "path_upper_tight": "67766/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 18.92671875,
+   "n_geo": 1570,
+   "n_tight": 13459
   },
   {
    "fire_id": 67815,
    "name": "Stevens Co., WA",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 6.45609375,
+   "lower_area_km2": 7.3335937499999995,
    "upper_area_km2": 41.14022452097112,
    "predicted_cells_t0": 1.2751194601638756,
    "cluster_found": true,
@@ -1258,13 +1534,17 @@
    "w": 1.0,
    "m": 25.0037,
    "fire_size_km2": 25.87921875,
-   "old_upper_area_km2": 41.14022452097112
+   "old_upper_area_km2": 41.14022452097112,
+   "path_upper_tight": "67815/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 62.8678125,
+   "n_geo": 5215,
+   "n_tight": 44706
   },
   {
    "fire_id": 67816,
    "name": "Stevens Co., WA",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 7.29140625,
+   "lower_area_km2": 7.481249999999999,
    "upper_area_km2": 32.86789894345916,
    "predicted_cells_t0": 0.32563723847049714,
    "cluster_found": true,
@@ -1276,13 +1556,17 @@
    "w": 1.0,
    "m": 25.0037,
    "fire_size_km2": 18.74390625,
-   "old_upper_area_km2": 32.86789894345916
+   "old_upper_area_km2": 32.86789894345916,
+   "path_upper_tight": "67816/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 64.1334375,
+   "n_geo": 5320,
+   "n_tight": 45606
   },
   {
    "fire_id": 67885,
    "name": "Ravalli Co., MT",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 1.7746875,
+   "lower_area_km2": 1.22484375,
    "upper_area_km2": 0.6116637165283403,
    "predicted_cells_t0": 0.3861568291833797,
    "cluster_found": true,
@@ -1294,13 +1578,17 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 0.08015625,
-   "old_upper_area_km2": 0.6116637165283403
+   "old_upper_area_km2": 0.6116637165283403,
+   "path_upper_tight": "67885/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 10.50046875,
+   "n_geo": 871,
+   "n_tight": 7467
   },
   {
    "fire_id": 800,
    "name": "Lake Co., IN",
    "issued": "2026-08-02T12:00:00Z",
-   "lower_area_km2": 0.00140625,
+   "lower_area_km2": 0.014062499999999999,
    "upper_area_km2": 16.694037545431296,
    "predicted_cells_t0": 0.0,
    "cluster_found": false,
@@ -1312,11 +1600,15 @@
    "w": 1.0,
    "m": 20.719,
    "fire_size_km2": 9.27703125,
-   "old_upper_area_km2": 16.694037545431296
+   "old_upper_area_km2": 16.694037545431296,
+   "path_upper_tight": "800/2026-08-02T1200-upper_tight.json",
+   "upper_tight_area_km2": 0.12093749999999999,
+   "n_geo": 10,
+   "n_tight": 86
   }
  ],
  "k_km2_per_cell": 45.73606557377049,
- "note": "lower = area-constrained growth model; upper = size-calibrated worst case (entry 31)",
+ "note": "lower = learned cell order at the geo-blend area (entries 48, 52, 53); upper = wide worst case, recent-growth A' (entries 35, 42); upper_tight = tight worst case, c x geo-blend area in the learned order (entry 50, 53)",
  "upper_method": "size-calibrated worst case: sized to capture ~80% of growth for fires of this size; scripts/worstcase_calibrate.py",
  "worst_case_params": {
   "a": 0.1709762288668944,

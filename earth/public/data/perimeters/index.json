@@ -1,0 +1,20 @@
+{
+  "perimeters": [
+    {
+      "fire_id": 66510,
+      "name": "Widemouth 2",
+      "issued": "2026-08-02T12:00:00+00:00",
+      "hours": [
+        0,
+        6,
+        12,
+        24
+      ],
+      "grid_resolution_m": [
+        37.5,
+        37.5
+      ],
+      "path": "66510/2026-08-02T1200.geojson"
+    }
+  ]
+}
