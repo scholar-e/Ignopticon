@@ -1,0 +1,3 @@
+2026-12-15 15:27:42,335 area_learn.py:131 selfcheck: plainA hits match rows_cv.csv on 198 Aug 2-7 fire-days
+2026-12-15 15:29:39,777 area_learn.py:150 OOF log-RMSE {'abs': 1.396056640726579, 'ratio': 1.3978170969303545} -> target abs
+2026-12-15 15:29:44,048 area_learn.py:169 learnedArea - plainA mean IoU Aug 2-11: +0.014 [+0.002, +0.026]
