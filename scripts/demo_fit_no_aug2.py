@@ -25,3 +25,10 @@ p = W.fit(d, 'geo', 'lrn', target)
     target_pooled_capture=float(target), fit_on='Aug 3-14 fire-days (Aug 2 excluded, demo out of sample)', n=len(d), kind=kind,
     in_sample=W.stats(d, 'geo', p, 'lrn'), a_prime=W.stats(d, 'wcp', (), 'cur')), indent=1))
 print(len(d), 'fire-days; c =', p, 'target', target, 'frozen c 8.838')
+
+# Aug 14 demo fire 64659: the frozen model.json saw Aug 14 outcomes, so refit the same recipe on Aug 2-13 (days before the issue).
+pre = C.load_all([f'2026-08-{d:02d}T12:00' for d in range(2, 14)])
+s_pre, _ = A.oof_cell(pre)
+M14 = A.ridge_fit(np.array([A.area_feats(fd, p) for fd, p in zip(pre, s_pre)]), np.array([A.target(fd['meta'], kind) for fd in pre]))
+(A.OUT / 'model_before_aug14.json').write_text(json.dumps(M14))
+print(len(pre), 'fire-days Aug 2-13 -> model_before_aug14.json')

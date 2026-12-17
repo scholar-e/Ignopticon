@@ -10,7 +10,7 @@ adj1's arrival time (so the 3/6/12 h bands stay); the others arrive at 12 h. Wri
 Entry 53: area = geo blend sqrt(n_persist x n_learnedArea) (entry 48), cells in the learned order.
   best_guess_export.py aug2     the 73 Aug 2 fires, out of sample: model_no_aug2.txt (Aug 3-11), area_learn/model_no_aug2.json and worstcase_v2/rule_no_aug2.json
                                 (scripts/demo_fit_no_aug2.py, Aug 3-14): FIRE/2026-08-02T1200-lower.json, -upper_tight.json (c x geo) + index.json
-  best_guess_export.py aug14    Aug 14 demo fire 64659: frozen area model, daily cell model for Aug 14: forecasts/64659/2026-08-14T1200.json
+  best_guess_export.py aug14    Aug 14 demo fire 64659: area model refit on Aug 2-13, daily cell model for Aug 14: forecasts/64659/2026-08-14T1200.json
 Wide worst case (A', unchanged): WORSTCASE_W=1.0 WORSTCASE_OUT=data/worstcase3 scripts/worstcase_calibrate.py export (rewrites index.json from the old one: run it BEFORE aug2).
 """
 import os, shutil, subprocess, sys, json
@@ -106,10 +106,10 @@ def aug2():
 
 
 def aug14():
-    import lightgbm as lgb  # frozen area model; cell order = the daily model for Aug 14 (trained on days < Aug 14, entry 49)
+    import lightgbm as lgb  # area model refit on days < Aug 14; cell order = the daily model for Aug 14 (trained on days < Aug 14, entry 49)
     fire, fid = 'map20260814-64659', 64659
     model = lgb.Booster(model_file=str(cr.OUT / 'daily/model_20260814.txt'))
-    M = json.loads((ROOT / 'data/area_learn/model.json').read_text())
+    M = json.loads((ROOT / 'data/area_learn/model_before_aug14.json').read_text())  # same recipe on Aug 2-13 (demo_fit_no_aug2.py)
     kind = json.loads((ROOT / 'data/area_learn/rule.json').read_text())['kind']
     a = export(fire, ROOT / f'data/perimeter_batch/{fire}/runs/physics3/adj1/outputs', '2026-08-14T12:00', fid, 'Border 2',
                ROOT / f'data/h2h/demo/{fire}-state.tif', None, ROOT / f'earth/public/data/forecasts/{fid}/2026-08-14T1200.json', model, M, kind)
