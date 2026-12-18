@@ -39,7 +39,8 @@ FEATS = ['toa_min_h', 'frac_reach', 'toa_adj1_h', 'dist_km', 'dist_rel', 'hot_di
 DEV = [f'2026-08-0{d}T12:00' for d in range(2, 8)]
 TEST = [f'2026-08-{d:02d}T12:00' for d in range(8, 12)]
 PARAMS = dict(objective='binary', learning_rate=0.05, num_leaves=31, min_data_in_leaf=200, feature_fraction=0.8,
-              bagging_fraction=0.8, bagging_freq=1, lambda_l2=1.0, verbose=-1, num_threads=4, seed=0)
+              bagging_fraction=0.8, bagging_freq=1, lambda_l2=1.0, verbose=-1, num_threads=4, seed=0,
+              deterministic=True, force_row_wise=True)  # 2026-12-17: repeatable runs (entry 55); earlier frozen models trained without these
 ROUNDS = 300
 cal = wc.params()
 logging.basicConfig(level=logging.INFO, format='%(asctime)s %(filename)s:%(lineno)d %(message)s',
@@ -306,7 +307,7 @@ def cmd_test():
 
 
 DAILY = OUT / 'daily'
-DPARAMS = dict(PARAMS, deterministic=True, force_row_wise=True)  # same recipe; only removes run-to-run nondeterminism
+DPARAMS = PARAMS  # daily models (entry 49); PARAMS is now deterministic too
 
 
 def prior_issues(issue):

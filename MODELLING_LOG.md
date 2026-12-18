@@ -1109,3 +1109,9 @@ Also checked (no change made): the 59 multi-day/h2h fire-days dropped for "no as
 - Pipeline unchanged: `h2h_manifest.py` per issue (same filters: FEDS uncontained + WFIGS-matched at issue, overlapping a complete PyreCast run started 0-18 h before issue, latest run per PyreCast fire), then `h2h_score.py --learned` over all 16 issues pooled. Ours = the existing Aug 15-30 adj1 control runs (`data/perimeter_batch/map2026MMDD-*/runs/physics3/adj1`); a manifest fire with no run of ours is counted as excluded ("no our run"), not dropped silently. Learned order = frozen `data/cell_rank/model.txt` (trained Aug 2-7), as in entry 46.
 - Primary: learned order minus PyreCast p50, recall of the top-N cells at equal area (N = observed growth), pooled and per-fire-day mean, paired bootstrap over fire-days. Secondary: adj1 order minus p50; each model's own threshold (IoU, recall, area ratio); buffer.
 - Scored once. Any code change needed to run it is committed before scoring.
+
+### 55. 2026-12-17 — Repeatable training (`cell_rank.PARAMS`)
+- What: `PARAMS` gets LightGBM `deterministic=True, force_row_wise=True` (the daily models already had them, entry 49). This covers every OOF and refit that goes through `cell_rank.train` (area_learn, worstcase_v2, screen, ensemble_ablation, demo_fit_no_aug2). Same recipe otherwise.
+- Why: re-running demo_fit_no_aug2.py gave c 8.559 vs the committed 8.573 (entry 53 addendum), so a frozen rule could not be rebuilt exactly.
+- Check: trained on Aug 3-4 (60 fire-days) twice in one process and once each in two processes; predictions on 4.4 M rows bitwise identical (md5 equal).
+- Caveat: frozen files made before this date (model.txt, model.json, rule.json, the *_no_aug2 and before_aug14 refits) were trained without these flags; re-running their scripts now gives slightly different numbers than logged (order of 0.001 in IoU, entry 48). They are kept as committed.
