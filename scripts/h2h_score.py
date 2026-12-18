@@ -136,6 +136,8 @@ def main(issues, learned=None):
         for r in rows:
             r['issue'] = issue
         counts[issue] = man['counts']
+        if not rows:
+            continue   # zero manifest fires (e.g. no PyreCast runs that day): nothing to report
         report(issue, man['counts'], rows, f'{PRE}{d}')
         allrows += rows
     if len(issues) > 1:
