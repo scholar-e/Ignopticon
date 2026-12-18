@@ -1,0 +1,5 @@
+2026-12-17 17:59:32,713 containment_aug2.py:59 29872 WFIGS incidents discovered by 2026-08-21T12:00
+2026-12-17 17:59:34,918 containment_aug2.py:89 Counter({'unmatched': 83, 'uncontained': 79, 'contained': 34})
+2026-12-17 17:59:34,946 h2h_manifest.py:54 FEDS known 196, containment {'unmatched': 83, 'uncontained': 79, 'contained': 34}, uncontained+matched 79
+2026-12-17 17:59:34,971 h2h_manifest.py:63 PyreCast fires with a complete run in window: 0 (runs in window 0)
+2026-12-17 17:59:34,972 h2h_manifest.py:102 counts {'feds_known_at_issue': 196, 'containment': {'unmatched': 83, 'uncontained': 79, 'contained': 34}, 'uncontained_matched': 79, 'pyrecast_fires_complete_run_in_window': 0, 'matched_to_pyrecast': 0, 'distinct_pyrecast_fires_used': 0}

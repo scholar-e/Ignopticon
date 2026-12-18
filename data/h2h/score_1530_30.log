@@ -1,0 +1,20 @@
+2026-12-17 19:02:48,161 h2h_score.py:189 # Head-to-head 2026-08-30T12:00 (ours adj1 control vs PyreCast), +12 h, FEDS truth
+
+Manifest 31 fires, scored 1; excluded: {'08-30 map20260830-61855': 'no our run', '08-30 map20260830-63368': 'no truth at T+12h', '08-30 map20260830-63369': 'no truth at T+12h', '08-30 map20260830-63588': 'no truth at T+12h', '08-30 map20260830-63715': 'no truth at T+12h', '08-30 map20260830-65080': 'no truth at T+12h', '08-30 map20260830-65682': 'no truth at T+12h', '08-30 map20260830-66244': 'no truth at T+12h', '08-30 map20260830-66433': 'no our run', '08-30 map20260830-67083': 'no truth at T+12h', '08-30 map20260830-67885': 'no truth at T+12h', '08-30 map20260830-68716': 'no truth at T+12h', '08-30 map20260830-68722': 'no truth at T+12h', '08-30 map20260830-69899': 'no truth at T+12h', '08-30 map20260830-70044': 'no truth at T+12h', '08-30 map20260830-71439': 'no truth at T+12h', '08-30 map20260830-72723': 'no truth at T+12h', '08-30 map20260830-73684': 'no our run', '08-30 map20260830-73980': 'no truth at T+12h', '08-30 map20260830-74030': 'no our run', '08-30 map20260830-74034': 'no our run', '08-30 map20260830-74177': 'no truth at T+12h', '08-30 map20260830-74581': 'no our run', '08-30 map20260830-74973': 'no truth at T+12h', '08-30 map20260830-75225': 'no truth at T+12h', '08-30 map20260830-75232': 'no our run', '08-30 map20260830-75247': 'no our run', '08-30 map20260830-75857': 'no truth at T+12h', '08-30 map20260830-75947': 'no our run', '08-30 map20260830-76190': 'no truth at T+12h'}
+
+## Ranking at equal area (recall of top-N, N = observed growth cells)
+
+| method | pooled | macro |
+|---|---|---|
+| ours | 0.050 | 0.050 |
+| learned | 0.067 | 0.067 |
+| buffer | 0.000 | 0.000 |
+| pyre10 | 0.383 | 0.383 |
+| pyre30 | 0.400 | 0.400 |
+| pyre50 | 0.117 | 0.117 |
+| pyre70 | 0.433 | 0.433 |
+| pyre90 | 0.383 | 0.383 |
+
+## Threshold metrics at each model's own calibration (pooled over fires)
+
+| model | recall | precision | IoU | area ratio (pooled) | area ratio (median) | macro recall | macro IoU |

@@ -1,0 +1,103 @@
+2026-11-15 20:37:14,700 containment_aug2.py:59 28568 WFIGS incidents discovered by 2026-08-14T12:00
+2026-11-15 20:37:16,552 containment_aug2.py:89 Counter({'unmatched': 81, 'uncontained': 74, 'contained': 19})
+2026-11-15 20:37:16,579 h2h_manifest.py:54 FEDS known 174, containment {'unmatched': 81, 'uncontained': 74, 'contained': 19}, uncontained+matched 74
+2026-11-15 20:37:16,604 h2h_manifest.py:63 PyreCast fires with a complete run in window: 35 (runs in window 61)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+/home/elinzi/Coding/ignopticon/scripts/h2h_manifest.py:71: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(tr, geoms[i][0]).buffer(1000)
+2026-11-15 20:37:55,421 h2h_manifest.py:102 counts {'feds_known_at_issue': 174, 'containment': {'unmatched': 81, 'uncontained': 74, 'contained': 19}, 'uncontained_matched': 74, 'pyrecast_fires_complete_run_in_window': 35, 'matched_to_pyrecast': 28, 'distinct_pyrecast_fires_used': 27}

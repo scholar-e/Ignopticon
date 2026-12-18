@@ -1,0 +1,398 @@
+{
+ "issue": "2026-08-30T12:00",
+ "manifest_counts": {
+  "feds_known_at_issue": 241,
+  "containment": {
+   "unmatched": 95,
+   "uncontained": 99,
+   "contained": 47
+  },
+  "uncontained_matched": 99,
+  "pyrecast_fires_complete_run_in_window": 40,
+  "matched_to_pyrecast": 31,
+  "distinct_pyrecast_fires_used": 30
+ },
+ "n_fires_manifest": 31,
+ "n_scored": 1,
+ "excluded": {
+  "08-30 map20260830-61855": "no our run",
+  "08-30 map20260830-63368": "no truth at T+12h",
+  "08-30 map20260830-63369": "no truth at T+12h",
+  "08-30 map20260830-63588": "no truth at T+12h",
+  "08-30 map20260830-63715": "no truth at T+12h",
+  "08-30 map20260830-65080": "no truth at T+12h",
+  "08-30 map20260830-65682": "no truth at T+12h",
+  "08-30 map20260830-66244": "no truth at T+12h",
+  "08-30 map20260830-66433": "no our run",
+  "08-30 map20260830-67083": "no truth at T+12h",
+  "08-30 map20260830-67885": "no truth at T+12h",
+  "08-30 map20260830-68716": "no truth at T+12h",
+  "08-30 map20260830-68722": "no truth at T+12h",
+  "08-30 map20260830-69899": "no truth at T+12h",
+  "08-30 map20260830-70044": "no truth at T+12h",
+  "08-30 map20260830-71439": "no truth at T+12h",
+  "08-30 map20260830-72723": "no truth at T+12h",
+  "08-30 map20260830-73684": "no our run",
+  "08-30 map20260830-73980": "no truth at T+12h",
+  "08-30 map20260830-74030": "no our run",
+  "08-30 map20260830-74034": "no our run",
+  "08-30 map20260830-74177": "no truth at T+12h",
+  "08-30 map20260830-74581": "no our run",
+  "08-30 map20260830-74973": "no truth at T+12h",
+  "08-30 map20260830-75225": "no truth at T+12h",
+  "08-30 map20260830-75232": "no our run",
+  "08-30 map20260830-75247": "no our run",
+  "08-30 map20260830-75857": "no truth at T+12h",
+  "08-30 map20260830-75947": "no our run",
+  "08-30 map20260830-76190": "no truth at T+12h"
+ },
+ "fires": [
+  {
+   "fire": "map20260830-61855",
+   "status": "no our run",
+   "issue": "2026-08-30T12:00"
+  },
+  {
+   "fire": "map20260830-63368",
+   "status": "no truth at T+12h",
+   "issue": "2026-08-30T12:00"
+  },
+  {
+   "fire": "map20260830-63369",
+   "status": "no truth at T+12h",
+   "issue": "2026-08-30T12:00"
+  },
+  {
+   "fire": "map20260830-63588",
+   "status": "no truth at T+12h",
+   "issue": "2026-08-30T12:00"
+  },
+  {
+   "fire": "map20260830-63715",
+   "status": "no truth at T+12h",
+   "issue": "2026-08-30T12:00"
+  },
+  {
+   "fire": "map20260830-65080",
+   "status": "no truth at T+12h",
+   "issue": "2026-08-30T12:00"
+  },
+  {
+   "fire": "map20260830-65682",
+   "status": "no truth at T+12h",
+   "issue": "2026-08-30T12:00"
+  },
+  {
+   "fire": "map20260830-66244",
+   "status": "no truth at T+12h",
+   "issue": "2026-08-30T12:00"
+  },
+  {
+   "fire": "map20260830-66433",
+   "status": "no our run",
+   "issue": "2026-08-30T12:00"
+  },
+  {
+   "fire": "map20260830-67083",
+   "status": "no truth at T+12h",
+   "issue": "2026-08-30T12:00"
+  },
+  {
+   "fire": "map20260830-67885",
+   "status": "no truth at T+12h",
+   "issue": "2026-08-30T12:00"
+  },
+  {
+   "fire": "map20260830-68716",
+   "status": "no truth at T+12h",
+   "issue": "2026-08-30T12:00"
+  },
+  {
+   "fire": "map20260830-68722",
+   "status": "no truth at T+12h",
+   "issue": "2026-08-30T12:00"
+  },
+  {
+   "fire": "map20260830-69899",
+   "status": "no truth at T+12h",
+   "issue": "2026-08-30T12:00"
+  },
+  {
+   "fire": "map20260830-70044",
+   "status": "no truth at T+12h",
+   "issue": "2026-08-30T12:00"
+  },
+  {
+   "fire": "map20260830-71439",
+   "status": "no truth at T+12h",
+   "issue": "2026-08-30T12:00"
+  },
+  {
+   "fire": "map20260830-72723",
+   "status": "no truth at T+12h",
+   "issue": "2026-08-30T12:00"
+  },
+  {
+   "fire": "map20260830-73684",
+   "status": "no our run",
+   "issue": "2026-08-30T12:00"
+  },
+  {
+   "fire": "map20260830-73980",
+   "status": "no truth at T+12h",
+   "issue": "2026-08-30T12:00"
+  },
+  {
+   "fire": "map20260830-74030",
+   "status": "no our run",
+   "issue": "2026-08-30T12:00"
+  },
+  {
+   "fire": "map20260830-74034",
+   "status": "no our run",
+   "issue": "2026-08-30T12:00"
+  },
+  {
+   "fire": "map20260830-74177",
+   "status": "no truth at T+12h",
+   "issue": "2026-08-30T12:00"
+  },
+  {
+   "fire": "map20260830-74363",
+   "status": "ok",
+   "slug": "tx-ross",
+   "run_ts": "20260830_083000",
+   "lag_h": 3.5,
+   "cell_m": 75.0,
+   "n_obs": 60,
+   "n_cand": 25891,
+   "n_obs_cand": 60,
+   "max_adv_m": 212.13203435596427,
+   "threshold": {
+    "ours": {
+     "pred": 24634,
+     "hits": 60,
+     "recall": 1.0,
+     "precision": 0.002435658033612081,
+     "iou": 0.002435658033612081,
+     "area_ratio": 410.56666666666666
+    },
+    "learned": {
+     "pred": 24634,
+     "hits": 60,
+     "recall": 1.0,
+     "precision": 0.002435658033612081,
+     "iou": 0.002435658033612081,
+     "area_ratio": 410.56666666666666
+    },
+    "pyre10": {
+     "pred": 730,
+     "hits": 54,
+     "recall": 0.9,
+     "precision": 0.07397260273972603,
+     "iou": 0.07336956521739131,
+     "area_ratio": 12.166666666666666
+    },
+    "pyre30": {
+     "pred": 2621,
+     "hits": 54,
+     "recall": 0.9,
+     "precision": 0.02060282334986646,
+     "iou": 0.020555767034640272,
+     "area_ratio": 43.68333333333333
+    },
+    "pyre50": {
+     "pred": 1194,
+     "hits": 54,
+     "recall": 0.9,
+     "precision": 0.04522613065326633,
+     "iou": 0.045,
+     "area_ratio": 19.9
+    },
+    "pyre70": {
+     "pred": 4863,
+     "hits": 54,
+     "recall": 0.9,
+     "precision": 0.011104256631708822,
+     "iou": 0.011090573012939002,
+     "area_ratio": 81.05
+    },
+    "pyre90": {
+     "pred": 1672,
+     "hits": 54,
+     "recall": 0.9,
+     "precision": 0.03229665071770335,
+     "iou": 0.03218116805721097,
+     "area_ratio": 27.866666666666667
+    }
+   },
+   "rank": {
+    "ours": {
+     "hits": 3,
+     "n": 60,
+     "recall": 0.05
+    },
+    "buffer": {
+     "hits": 0,
+     "n": 60,
+     "recall": 0.0
+    },
+    "pyre10": {
+     "hits": 23,
+     "n": 60,
+     "recall": 0.38333333333333336
+    },
+    "pyre30": {
+     "hits": 24,
+     "n": 60,
+     "recall": 0.4
+    },
+    "pyre50": {
+     "hits": 7,
+     "n": 60,
+     "recall": 0.11666666666666667
+    },
+    "pyre70": {
+     "hits": 26,
+     "n": 60,
+     "recall": 0.43333333333333335
+    },
+    "pyre90": {
+     "hits": 23,
+     "n": 60,
+     "recall": 0.38333333333333336
+    },
+    "learned": {
+     "hits": 4,
+     "n": 60,
+     "recall": 0.06666666666666667
+    }
+   },
+   "pyre_domain_obs_share": 0.9,
+   "issue": "2026-08-30T12:00"
+  },
+  {
+   "fire": "map20260830-74581",
+   "status": "no our run",
+   "issue": "2026-08-30T12:00"
+  },
+  {
+   "fire": "map20260830-74973",
+   "status": "no truth at T+12h",
+   "issue": "2026-08-30T12:00"
+  },
+  {
+   "fire": "map20260830-75225",
+   "status": "no truth at T+12h",
+   "issue": "2026-08-30T12:00"
+  },
+  {
+   "fire": "map20260830-75232",
+   "status": "no our run",
+   "issue": "2026-08-30T12:00"
+  },
+  {
+   "fire": "map20260830-75247",
+   "status": "no our run",
+   "issue": "2026-08-30T12:00"
+  },
+  {
+   "fire": "map20260830-75857",
+   "status": "no truth at T+12h",
+   "issue": "2026-08-30T12:00"
+  },
+  {
+   "fire": "map20260830-75947",
+   "status": "no our run",
+   "issue": "2026-08-30T12:00"
+  },
+  {
+   "fire": "map20260830-76190",
+   "status": "no truth at T+12h",
+   "issue": "2026-08-30T12:00"
+  }
+ ],
+ "pooled": {
+  "ours": {
+   "rank_recall_pooled": 0.05,
+   "rank_recall_macro": 0.05,
+   "recall_pooled": 1.0,
+   "precision_pooled": 0.002435658033612081,
+   "iou_pooled": 0.002435658033612081,
+   "area_ratio_pooled": 410.56666666666666,
+   "recall_macro": 1.0,
+   "iou_macro": 0.002435658033612081,
+   "area_ratio_median": 410.56666666666666
+  },
+  "learned": {
+   "rank_recall_pooled": 0.06666666666666667,
+   "rank_recall_macro": 0.06666666666666667,
+   "recall_pooled": 1.0,
+   "precision_pooled": 0.002435658033612081,
+   "iou_pooled": 0.002435658033612081,
+   "area_ratio_pooled": 410.56666666666666,
+   "recall_macro": 1.0,
+   "iou_macro": 0.002435658033612081,
+   "area_ratio_median": 410.56666666666666
+  },
+  "buffer": {
+   "rank_recall_pooled": 0.0,
+   "rank_recall_macro": 0.0
+  },
+  "pyre10": {
+   "rank_recall_pooled": 0.38333333333333336,
+   "rank_recall_macro": 0.38333333333333336,
+   "recall_pooled": 0.9,
+   "precision_pooled": 0.07397260273972603,
+   "iou_pooled": 0.07336956521739131,
+   "area_ratio_pooled": 12.166666666666666,
+   "recall_macro": 0.9,
+   "iou_macro": 0.07336956521739131,
+   "area_ratio_median": 12.166666666666666
+  },
+  "pyre30": {
+   "rank_recall_pooled": 0.4,
+   "rank_recall_macro": 0.4,
+   "recall_pooled": 0.9,
+   "precision_pooled": 0.02060282334986646,
+   "iou_pooled": 0.020555767034640272,
+   "area_ratio_pooled": 43.68333333333333,
+   "recall_macro": 0.9,
+   "iou_macro": 0.020555767034640272,
+   "area_ratio_median": 43.68333333333333
+  },
+  "pyre50": {
+   "rank_recall_pooled": 0.11666666666666667,
+   "rank_recall_macro": 0.11666666666666667,
+   "recall_pooled": 0.9,
+   "precision_pooled": 0.04522613065326633,
+   "iou_pooled": 0.045,
+   "area_ratio_pooled": 19.9,
+   "recall_macro": 0.9,
+   "iou_macro": 0.045,
+   "area_ratio_median": 19.9
+  },
+  "pyre70": {
+   "rank_recall_pooled": 0.43333333333333335,
+   "rank_recall_macro": 0.43333333333333335,
+   "recall_pooled": 0.9,
+   "precision_pooled": 0.011104256631708822,
+   "iou_pooled": 0.011090573012939002,
+   "area_ratio_pooled": 81.05,
+   "recall_macro": 0.9,
+   "iou_macro": 0.011090573012939002,
+   "area_ratio_median": 81.05
+  },
+  "pyre90": {
+   "rank_recall_pooled": 0.38333333333333336,
+   "rank_recall_macro": 0.38333333333333336,
+   "recall_pooled": 0.9,
+   "precision_pooled": 0.03229665071770335,
+   "iou_pooled": 0.03218116805721097,
+   "area_ratio_pooled": 27.866666666666667,
+   "recall_macro": 0.9,
+   "iou_macro": 0.03218116805721097,
+   "area_ratio_median": 27.866666666666667
+  }
+ }
+}

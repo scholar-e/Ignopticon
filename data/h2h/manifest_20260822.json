@@ -1,0 +1,80 @@
+{
+ "frozen_by": "scripts/h2h_manifest.py, before any scoring and before our runs exist",
+ "issue": "2026-08-22T12:00",
+ "frozen": "2026-12-18T02:00Z",
+ "rule": ", in order, each counted:\n 1 FEDS fires known at issue (latest geometry in snapshots <= issue; scripts/multiday.snapshot_geoms)\n 2 uncontained at issue and matched to a WFIGS incident (scripts/containment_aug2.py, same rule as multiday manifest)\n 3 spatially overlapping a PyreCast fire that has a complete run (5 percentiles) with run_dt_utc in [issue-18 h, issue]:\n   some cell with PyreCast p50 time-of-arrival > 0 (= not burned at its start) within 1 km of the FEDS polygon.\n   Per PyreCast fire the latest such run is used; a FEDS fire overlapping several PyreCast fires takes the one with most overlap cells.",
+ "counts": {
+  "feds_known_at_issue": 202,
+  "containment": {
+   "unmatched": 86,
+   "uncontained": 82,
+   "contained": 34
+  },
+  "uncontained_matched": 82,
+  "pyrecast_fires_complete_run_in_window": 7,
+  "matched_to_pyrecast": 4,
+  "distinct_pyrecast_fires_used": 3
+ },
+ "fires": [
+  {
+   "feds_id": "65080",
+   "fire": "map20260822-65080",
+   "incident": "Cascade",
+   "area_km2": 39.36,
+   "place": "Idaho Co., ID",
+   "slug": "id-cascade-three-links",
+   "run_ts": "20260822_101200",
+   "run_dt_utc": "2026-08-22T10:12:00Z",
+   "lag_h": 1.8,
+   "first_seen_archive": "2026-08-23T15:43:07Z",
+   "overlap_cells_30m": 46042,
+   "other_slugs": []
+  },
+  {
+   "feds_id": "68718",
+   "fire": "map20260822-68718",
+   "incident": "Frijoles",
+   "area_km2": 75.27,
+   "place": "Santa Fe Co., NM",
+   "slug": "nm-frijoles",
+   "run_ts": "20260821_182900",
+   "run_dt_utc": "2026-08-21T18:29:00Z",
+   "lag_h": 17.52,
+   "first_seen_archive": "2026-08-23T15:55:01Z",
+   "overlap_cells_30m": 46361,
+   "other_slugs": []
+  },
+  {
+   "feds_id": "73030",
+   "fire": "map20260822-73030",
+   "incident": "Movie Dome",
+   "area_km2": 9.86,
+   "place": "Miami-Dade Co., FL",
+   "slug": "fl-cane-patch",
+   "run_ts": "20260821_180900",
+   "run_dt_utc": "2026-08-21T18:09:00Z",
+   "lag_h": 17.85,
+   "first_seen_archive": "2026-08-24T03:17:14Z",
+   "overlap_cells_30m": 26856,
+   "other_slugs": [
+    "fl-dolphin"
+   ]
+  },
+  {
+   "feds_id": "73618",
+   "fire": "map20260822-73618",
+   "incident": "Chipmunk",
+   "area_km2": 10.09,
+   "place": "Miami-Dade Co., FL",
+   "slug": "fl-cane-patch",
+   "run_ts": "20260821_180900",
+   "run_dt_utc": "2026-08-21T18:09:00Z",
+   "lag_h": 17.85,
+   "first_seen_archive": "2026-08-24T03:17:14Z",
+   "overlap_cells_30m": 47627,
+   "other_slugs": [
+    "fl-dolphin"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1330 @@
+{
+ "issue": "2026-08-15T12:00",
+ "manifest_counts": {
+  "feds_known_at_issue": 176,
+  "containment": {
+   "unmatched": 78,
+   "uncontained": 76,
+   "contained": 22
+  },
+  "uncontained_matched": 76,
+  "pyrecast_fires_complete_run_in_window": 15,
+  "matched_to_pyrecast": 11,
+  "distinct_pyrecast_fires_used": 11
+ },
+ "n_fires_manifest": 11,
+ "n_scored": 10,
+ "excluded": {
+  "08-15 map20260815-65718": "no truth at T+12h"
+ },
+ "fires": [
+  {
+   "fire": "map20260815-61398",
+   "status": "ok",
+   "slug": "wa-luna",
+   "run_ts": "20260815_112800",
+   "lag_h": 0.53,
+   "cell_m": 37.5,
+   "n_obs": 13,
+   "n_cand": 1432,
+   "n_obs_cand": 13,
+   "max_adv_m": 37.5,
+   "threshold": {
+    "ours": {
+     "pred": 679,
+     "hits": 7,
+     "recall": 0.5384615384615384,
+     "precision": 0.010309278350515464,
+     "iou": 0.010218978102189781,
+     "area_ratio": 52.23076923076923
+    },
+    "learned": {
+     "pred": 679,
+     "hits": 0,
+     "recall": 0.0,
+     "precision": 0.0,
+     "iou": 0.0,
+     "area_ratio": 52.23076923076923
+    },
+    "pyre10": {
+     "pred": 769,
+     "hits": 1,
+     "recall": 0.07692307692307693,
+     "precision": 0.0013003901170351106,
+     "iou": 0.0012804097311139564,
+     "area_ratio": 59.15384615384615
+    },
+    "pyre30": {
+     "pred": 944,
+     "hits": 1,
+     "recall": 0.07692307692307693,
+     "precision": 0.001059322033898305,
+     "iou": 0.0010460251046025104,
+     "area_ratio": 72.61538461538461
+    },
+    "pyre50": {
+     "pred": 444,
+     "hits": 1,
+     "recall": 0.07692307692307693,
+     "precision": 0.0022522522522522522,
+     "iou": 0.0021929824561403508,
+     "area_ratio": 34.15384615384615
+    },
+    "pyre70": {
+     "pred": 537,
+     "hits": 1,
+     "recall": 0.07692307692307693,
+     "precision": 0.00186219739292365,
+     "iou": 0.0018214936247723133,
+     "area_ratio": 41.30769230769231
+    },
+    "pyre90": {
+     "pred": 457,
+     "hits": 1,
+     "recall": 0.07692307692307693,
+     "precision": 0.002188183807439825,
+     "iou": 0.0021321961620469083,
+     "area_ratio": 35.15384615384615
+    }
+   },
+   "rank": {
+    "ours": {
+     "hits": 0,
+     "n": 13,
+     "recall": 0.0
+    },
+    "buffer": {
+     "hits": 0,
+     "n": 13,
+     "recall": 0.0
+    },
+    "pyre10": {
+     "hits": 0,
+     "n": 13,
+     "recall": 0.0
+    },
+    "pyre30": {
+     "hits": 0,
+     "n": 13,
+     "recall": 0.0
+    },
+    "pyre50": {
+     "hits": 0,
+     "n": 13,
+     "recall": 0.0
+    },
+    "pyre70": {
+     "hits": 0,
+     "n": 13,
+     "recall": 0.0
+    },
+    "pyre90": {
+     "hits": 0,
+     "n": 13,
+     "recall": 0.0
+    },
+    "learned": {
+     "hits": 0,
+     "n": 13,
+     "recall": 0.0
+    }
+   },
+   "pyre_domain_obs_share": 0.3076923076923077,
+   "issue": "2026-08-15T12:00"
+  },
+  {
+   "fire": "map20260815-63374",
+   "status": "ok",
+   "slug": "or-0722-rosenbaum",
+   "run_ts": "20260815_102400",
+   "lag_h": 1.6,
+   "cell_m": 75.0,
+   "n_obs": 170,
+   "n_cand": 37713,
+   "n_obs_cand": 170,
+   "max_adv_m": 106.06601717798213,
+   "threshold": {
+    "ours": {
+     "pred": 35511,
+     "hits": 170,
+     "recall": 1.0,
+     "precision": 0.00478724902142998,
+     "iou": 0.00478724902142998,
+     "area_ratio": 208.88823529411764
+    },
+    "learned": {
+     "pred": 35511,
+     "hits": 169,
+     "recall": 0.9941176470588236,
+     "precision": 0.0047590887330686265,
+     "iou": 0.004758954719531426,
+     "area_ratio": 208.88823529411764
+    },
+    "pyre10": {
+     "pred": 495,
+     "hits": 0,
+     "recall": 0.0,
+     "precision": 0.0,
+     "iou": 0.0,
+     "area_ratio": 2.911764705882353
+    },
+    "pyre30": {
+     "pred": 711,
+     "hits": 0,
+     "recall": 0.0,
+     "precision": 0.0,
+     "iou": 0.0,
+     "area_ratio": 4.182352941176471
+    },
+    "pyre50": {
+     "pred": 717,
+     "hits": 0,
+     "recall": 0.0,
+     "precision": 0.0,
+     "iou": 0.0,
+     "area_ratio": 4.2176470588235295
+    },
+    "pyre70": {
+     "pred": 1304,
+     "hits": 0,
+     "recall": 0.0,
+     "precision": 0.0,
+     "iou": 0.0,
+     "area_ratio": 7.670588235294118
+    },
+    "pyre90": {
+     "pred": 934,
+     "hits": 0,
+     "recall": 0.0,
+     "precision": 0.0,
+     "iou": 0.0,
+     "area_ratio": 5.4941176470588236
+    }
+   },
+   "rank": {
+    "ours": {
+     "hits": 3,
+     "n": 170,
+     "recall": 0.01764705882352941
+    },
+    "buffer": {
+     "hits": 11,
+     "n": 170,
+     "recall": 0.06470588235294118
+    },
+    "pyre10": {
+     "hits": 0,
+     "n": 170,
+     "recall": 0.0
+    },
+    "pyre30": {
+     "hits": 0,
+     "n": 170,
+     "recall": 0.0
+    },
+    "pyre50": {
+     "hits": 0,
+     "n": 170,
+     "recall": 0.0
+    },
+    "pyre70": {
+     "hits": 0,
+     "n": 170,
+     "recall": 0.0
+    },
+    "pyre90": {
+     "hits": 0,
+     "n": 170,
+     "recall": 0.0
+    },
+    "learned": {
+     "hits": 12,
+     "n": 170,
+     "recall": 0.07058823529411765
+    }
+   },
+   "pyre_domain_obs_share": 0.08823529411764706,
+   "issue": "2026-08-15T12:00"
+  },
+  {
+   "fire": "map20260815-63715",
+   "status": "ok",
+   "slug": "or-hagen",
+   "run_ts": "20260815_104300",
+   "lag_h": 1.28,
+   "cell_m": 37.5,
+   "n_obs": 440,
+   "n_cand": 58379,
+   "n_obs_cand": 440,
+   "max_adv_m": 463.8493828819868,
+   "threshold": {
+    "ours": {
+     "pred": 3595,
+     "hits": 209,
+     "recall": 0.475,
+     "precision": 0.05813630041724618,
+     "iou": 0.05462624150548876,
+     "area_ratio": 8.170454545454545
+    },
+    "learned": {
+     "pred": 3595,
+     "hits": 328,
+     "recall": 0.7454545454545455,
+     "precision": 0.09123783031988873,
+     "iou": 0.08848125168599946,
+     "area_ratio": 8.170454545454545
+    },
+    "pyre10": {
+     "pred": 319,
+     "hits": 28,
+     "recall": 0.06363636363636363,
+     "precision": 0.0877742946708464,
+     "iou": 0.038303693570451436,
+     "area_ratio": 0.725
+    },
+    "pyre30": {
+     "pred": 518,
+     "hits": 40,
+     "recall": 0.09090909090909091,
+     "precision": 0.07722007722007722,
+     "iou": 0.04357298474945534,
+     "area_ratio": 1.1772727272727272
+    },
+    "pyre50": {
+     "pred": 528,
+     "hits": 44,
+     "recall": 0.1,
+     "precision": 0.08333333333333333,
+     "iou": 0.047619047619047616,
+     "area_ratio": 1.2
+    },
+    "pyre70": {
+     "pred": 643,
+     "hits": 36,
+     "recall": 0.08181818181818182,
+     "precision": 0.05598755832037325,
+     "iou": 0.034383954154727794,
+     "area_ratio": 1.4613636363636364
+    },
+    "pyre90": {
+     "pred": 1069,
+     "hits": 43,
+     "recall": 0.09772727272727273,
+     "precision": 0.040224508886810104,
+     "iou": 0.029331514324693043,
+     "area_ratio": 2.4295454545454547
+    }
+   },
+   "rank": {
+    "ours": {
+     "hits": 46,
+     "n": 440,
+     "recall": 0.10454545454545454
+    },
+    "buffer": {
+     "hits": 70,
+     "n": 440,
+     "recall": 0.1590909090909091
+    },
+    "pyre10": {
+     "hits": 30,
+     "n": 440,
+     "recall": 0.06818181818181818
+    },
+    "pyre30": {
+     "hits": 38,
+     "n": 440,
+     "recall": 0.08636363636363636
+    },
+    "pyre50": {
+     "hits": 41,
+     "n": 440,
+     "recall": 0.09318181818181819
+    },
+    "pyre70": {
+     "hits": 30,
+     "n": 440,
+     "recall": 0.06818181818181818
+    },
+    "pyre90": {
+     "hits": 28,
+     "n": 440,
+     "recall": 0.06363636363636363
+    },
+    "learned": {
+     "hits": 77,
+     "n": 440,
+     "recall": 0.175
+    }
+   },
+   "pyre_domain_obs_share": 0.9818181818181818,
+   "issue": "2026-08-15T12:00"
+  },
+  {
+   "fire": "map20260815-65080",
+   "status": "ok",
+   "slug": "id-cascade-three-links",
+   "run_ts": "20260815_102400",
+   "lag_h": 1.6,
+   "cell_m": 37.5,
+   "n_obs": 1,
+   "n_cand": 4552,
+   "n_obs_cand": 1,
+   "max_adv_m": 37.5,
+   "threshold": {
+    "ours": {
+     "pred": 2761,
+     "hits": 0,
+     "recall": 0.0,
+     "precision": 0.0,
+     "iou": 0.0,
+     "area_ratio": 2761.0
+    },
+    "learned": {
+     "pred": 2761,
+     "hits": 0,
+     "recall": 0.0,
+     "precision": 0.0,
+     "iou": 0.0,
+     "area_ratio": 2761.0
+    },
+    "pyre10": {
+     "pred": 206,
+     "hits": 0,
+     "recall": 0.0,
+     "precision": 0.0,
+     "iou": 0.0,
+     "area_ratio": 206.0
+    },
+    "pyre30": {
+     "pred": 623,
+     "hits": 0,
+     "recall": 0.0,
+     "precision": 0.0,
+     "iou": 0.0,
+     "area_ratio": 623.0
+    },
+    "pyre50": {
+     "pred": 640,
+     "hits": 0,
+     "recall": 0.0,
+     "precision": 0.0,
+     "iou": 0.0,
+     "area_ratio": 640.0
+    },
+    "pyre70": {
+     "pred": 517,
+     "hits": 0,
+     "recall": 0.0,
+     "precision": 0.0,
+     "iou": 0.0,
+     "area_ratio": 517.0
+    },
+    "pyre90": {
+     "pred": 2313,
+     "hits": 0,
+     "recall": 0.0,
+     "precision": 0.0,
+     "iou": 0.0,
+     "area_ratio": 2313.0
+    }
+   },
+   "rank": {
+    "ours": {
+     "hits": 0,
+     "n": 1,
+     "recall": 0.0
+    },
+    "buffer": {
+     "hits": 0,
+     "n": 1,
+     "recall": 0.0
+    },
+    "pyre10": {
+     "hits": 0,
+     "n": 1,
+     "recall": 0.0
+    },
+    "pyre30": {
+     "hits": 0,
+     "n": 1,
+     "recall": 0.0
+    },
+    "pyre50": {
+     "hits": 0,
+     "n": 1,
+     "recall": 0.0
+    },
+    "pyre70": {
+     "hits": 0,
+     "n": 1,
+     "recall": 0.0
+    },
+    "pyre90": {
+     "hits": 0,
+     "n": 1,
+     "recall": 0.0
+    },
+    "learned": {
+     "hits": 0,
+     "n": 1,
+     "recall": 0.0
+    }
+   },
+   "pyre_domain_obs_share": 1.0,
+   "issue": "2026-08-15T12:00"
+  },
+  {
+   "fire": "map20260815-65718",
+   "status": "no truth at T+12h",
+   "issue": "2026-08-15T12:00"
+  },
+  {
+   "fire": "map20260815-66244",
+   "status": "ok",
+   "slug": "id-little-weitas",
+   "run_ts": "20260815_104100",
+   "lag_h": 1.32,
+   "cell_m": 37.5,
+   "n_obs": 17,
+   "n_cand": 6341,
+   "n_obs_cand": 17,
+   "max_adv_m": 83.85254915624212,
+   "threshold": {
+    "ours": {
+     "pred": 6319,
+     "hits": 17,
+     "recall": 1.0,
+     "precision": 0.0026902990979585377,
+     "iou": 0.0026902990979585377,
+     "area_ratio": 371.70588235294116
+    },
+    "learned": {
+     "pred": 6319,
+     "hits": 17,
+     "recall": 1.0,
+     "precision": 0.0026902990979585377,
+     "iou": 0.0026902990979585377,
+     "area_ratio": 371.70588235294116
+    },
+    "pyre10": {
+     "pred": 235,
+     "hits": 4,
+     "recall": 0.23529411764705882,
+     "precision": 0.01702127659574468,
+     "iou": 0.016129032258064516,
+     "area_ratio": 13.823529411764707
+    },
+    "pyre30": {
+     "pred": 446,
+     "hits": 17,
+     "recall": 1.0,
+     "precision": 0.03811659192825112,
+     "iou": 0.03811659192825112,
+     "area_ratio": 26.235294117647058
+    },
+    "pyre50": {
+     "pred": 490,
+     "hits": 9,
+     "recall": 0.5294117647058824,
+     "precision": 0.018367346938775512,
+     "iou": 0.018072289156626505,
+     "area_ratio": 28.823529411764707
+    },
+    "pyre70": {
+     "pred": 839,
+     "hits": 14,
+     "recall": 0.8235294117647058,
+     "precision": 0.0166865315852205,
+     "iou": 0.0166270783847981,
+     "area_ratio": 49.35294117647059
+    },
+    "pyre90": {
+     "pred": 4551,
+     "hits": 17,
+     "recall": 1.0,
+     "precision": 0.0037354427598330037,
+     "iou": 0.0037354427598330037,
+     "area_ratio": 267.70588235294116
+    }
+   },
+   "rank": {
+    "ours": {
+     "hits": 6,
+     "n": 17,
+     "recall": 0.35294117647058826
+    },
+    "buffer": {
+     "hits": 0,
+     "n": 17,
+     "recall": 0.0
+    },
+    "pyre10": {
+     "hits": 0,
+     "n": 17,
+     "recall": 0.0
+    },
+    "pyre30": {
+     "hits": 0,
+     "n": 17,
+     "recall": 0.0
+    },
+    "pyre50": {
+     "hits": 0,
+     "n": 17,
+     "recall": 0.0
+    },
+    "pyre70": {
+     "hits": 0,
+     "n": 17,
+     "recall": 0.0
+    },
+    "pyre90": {
+     "hits": 0,
+     "n": 17,
+     "recall": 0.0
+    },
+    "learned": {
+     "hits": 2,
+     "n": 17,
+     "recall": 0.11764705882352941
+    }
+   },
+   "pyre_domain_obs_share": 1.0,
+   "issue": "2026-08-15T12:00"
+  },
+  {
+   "fire": "map20260815-66433",
+   "status": "ok",
+   "slug": "wa-sinlahekin",
+   "run_ts": "20260815_104100",
+   "lag_h": 1.32,
+   "cell_m": 37.5,
+   "n_obs": 491,
+   "n_cand": 89444,
+   "n_obs_cand": 491,
+   "max_adv_m": 318.1980515339464,
+   "threshold": {
+    "ours": {
+     "pred": 2130,
+     "hits": 109,
+     "recall": 0.2219959266802444,
+     "precision": 0.05117370892018779,
+     "iou": 0.04339171974522293,
+     "area_ratio": 4.338085539714868
+    },
+    "learned": {
+     "pred": 2130,
+     "hits": 303,
+     "recall": 0.6171079429735234,
+     "precision": 0.14225352112676057,
+     "iou": 0.13071613459879206,
+     "area_ratio": 4.338085539714868
+    },
+    "pyre10": {
+     "pred": 52,
+     "hits": 9,
+     "recall": 0.018329938900203666,
+     "precision": 0.17307692307692307,
+     "iou": 0.016853932584269662,
+     "area_ratio": 0.10590631364562118
+    },
+    "pyre30": {
+     "pred": 49,
+     "hits": 9,
+     "recall": 0.018329938900203666,
+     "precision": 0.1836734693877551,
+     "iou": 0.01694915254237288,
+     "area_ratio": 0.09979633401221996
+    },
+    "pyre50": {
+     "pred": 55,
+     "hits": 12,
+     "recall": 0.024439918533604887,
+     "precision": 0.21818181818181817,
+     "iou": 0.02247191011235955,
+     "area_ratio": 0.1120162932790224
+    },
+    "pyre70": {
+     "pred": 83,
+     "hits": 15,
+     "recall": 0.03054989816700611,
+     "precision": 0.18072289156626506,
+     "iou": 0.026833631484794274,
+     "area_ratio": 0.1690427698574338
+    },
+    "pyre90": {
+     "pred": 157,
+     "hits": 19,
+     "recall": 0.038696537678207736,
+     "precision": 0.12101910828025478,
+     "iou": 0.030206677265500796,
+     "area_ratio": 0.319755600814664
+    }
+   },
+   "rank": {
+    "ours": {
+     "hits": 44,
+     "n": 491,
+     "recall": 0.08961303462321792
+    },
+    "buffer": {
+     "hits": 46,
+     "n": 491,
+     "recall": 0.09368635437881874
+    },
+    "pyre10": {
+     "hits": 55,
+     "n": 491,
+     "recall": 0.1120162932790224
+    },
+    "pyre30": {
+     "hits": 55,
+     "n": 491,
+     "recall": 0.1120162932790224
+    },
+    "pyre50": {
+     "hits": 58,
+     "n": 491,
+     "recall": 0.11812627291242363
+    },
+    "pyre70": {
+     "hits": 61,
+     "n": 491,
+     "recall": 0.12423625254582485
+    },
+    "pyre90": {
+     "hits": 65,
+     "n": 491,
+     "recall": 0.13238289205702647
+    },
+    "learned": {
+     "hits": 214,
+     "n": 491,
+     "recall": 0.43584521384928715
+    }
+   },
+   "pyre_domain_obs_share": 0.5682281059063137,
+   "issue": "2026-08-15T12:00"
+  },
+  {
+   "fire": "map20260815-67083",
+   "status": "ok",
+   "slug": "id-moose-mountain",
+   "run_ts": "20260815_104100",
+   "lag_h": 1.32,
+   "cell_m": 37.5,
+   "n_obs": 578,
+   "n_cand": 10103,
+   "n_obs_cand": 578,
+   "max_adv_m": 320.40014044940744,
+   "threshold": {
+    "ours": {
+     "pred": 3871,
+     "hits": 411,
+     "recall": 0.7110726643598616,
+     "precision": 0.10617411521570654,
+     "iou": 0.10178306092124814,
+     "area_ratio": 6.697231833910035
+    },
+    "learned": {
+     "pred": 3871,
+     "hits": 577,
+     "recall": 0.9982698961937716,
+     "precision": 0.14905709119090674,
+     "iou": 0.1490185950413223,
+     "area_ratio": 6.697231833910035
+    },
+    "pyre10": {
+     "pred": 118,
+     "hits": 63,
+     "recall": 0.10899653979238755,
+     "precision": 0.5338983050847458,
+     "iou": 0.0995260663507109,
+     "area_ratio": 0.2041522491349481
+    },
+    "pyre30": {
+     "pred": 203,
+     "hits": 81,
+     "recall": 0.14013840830449828,
+     "precision": 0.39901477832512317,
+     "iou": 0.11571428571428571,
+     "area_ratio": 0.35121107266435986
+    },
+    "pyre50": {
+     "pred": 440,
+     "hits": 134,
+     "recall": 0.23183391003460208,
+     "precision": 0.30454545454545456,
+     "iou": 0.1515837104072398,
+     "area_ratio": 0.7612456747404844
+    },
+    "pyre70": {
+     "pred": 347,
+     "hits": 85,
+     "recall": 0.14705882352941177,
+     "precision": 0.24495677233429394,
+     "iou": 0.10119047619047619,
+     "area_ratio": 0.6003460207612457
+    },
+    "pyre90": {
+     "pred": 1228,
+     "hits": 110,
+     "recall": 0.1903114186851211,
+     "precision": 0.08957654723127036,
+     "iou": 0.06485849056603774,
+     "area_ratio": 2.124567474048443
+    }
+   },
+   "rank": {
+    "ours": {
+     "hits": 129,
+     "n": 578,
+     "recall": 0.2231833910034602
+    },
+    "buffer": {
+     "hits": 215,
+     "n": 578,
+     "recall": 0.3719723183391003
+    },
+    "pyre10": {
+     "hits": 228,
+     "n": 578,
+     "recall": 0.3944636678200692
+    },
+    "pyre30": {
+     "hits": 202,
+     "n": 578,
+     "recall": 0.3494809688581315
+    },
+    "pyre50": {
+     "hits": 229,
+     "n": 578,
+     "recall": 0.3961937716262976
+    },
+    "pyre70": {
+     "hits": 211,
+     "n": 578,
+     "recall": 0.36505190311418684
+    },
+    "pyre90": {
+     "hits": 72,
+     "n": 578,
+     "recall": 0.1245674740484429
+    },
+    "learned": {
+     "hits": 321,
+     "n": 578,
+     "recall": 0.5553633217993079
+    }
+   },
+   "pyre_domain_obs_share": 0.9757785467128027,
+   "issue": "2026-08-15T12:00"
+  },
+  {
+   "fire": "map20260815-68718",
+   "status": "ok",
+   "slug": "nm-frijoles",
+   "run_ts": "20260815_094900",
+   "lag_h": 2.18,
+   "cell_m": 37.5,
+   "n_obs": 2686,
+   "n_cand": 34336,
+   "n_obs_cand": 2686,
+   "max_adv_m": 711.5124735378854,
+   "threshold": {
+    "ours": {
+     "pred": 1521,
+     "hits": 141,
+     "recall": 0.05249441548771407,
+     "precision": 0.09270216962524655,
+     "iou": 0.03467781603541564,
+     "area_ratio": 0.5662695457930007
+    },
+    "learned": {
+     "pred": 1521,
+     "hits": 554,
+     "recall": 0.20625465376023827,
+     "precision": 0.36423405654174884,
+     "iou": 0.1516561730084862,
+     "area_ratio": 0.5662695457930007
+    },
+    "pyre10": {
+     "pred": 2784,
+     "hits": 1457,
+     "recall": 0.5424422933730454,
+     "precision": 0.5233477011494253,
+     "iou": 0.3630700224271119,
+     "area_ratio": 1.0364854802680565
+    },
+    "pyre30": {
+     "pred": 3621,
+     "hits": 1719,
+     "recall": 0.6399851079672375,
+     "precision": 0.4747307373653687,
+     "iou": 0.37467306015693114,
+     "area_ratio": 1.3481012658227849
+    },
+    "pyre50": {
+     "pred": 12123,
+     "hits": 2377,
+     "recall": 0.8849590469099032,
+     "precision": 0.1960735791470758,
+     "iou": 0.1912001287001287,
+     "area_ratio": 4.513402829486225
+    },
+    "pyre70": {
+     "pred": 16634,
+     "hits": 2434,
+     "recall": 0.9061801935964259,
+     "precision": 0.1463268005290369,
+     "iou": 0.14414307710529434,
+     "area_ratio": 6.192851824274014
+    },
+    "pyre90": {
+     "pred": 18657,
+     "hits": 2343,
+     "recall": 0.8723008190618019,
+     "precision": 0.12558289114005466,
+     "iou": 0.12331578947368421,
+     "area_ratio": 6.9460163812360385
+    }
+   },
+   "rank": {
+    "ours": {
+     "hits": 705,
+     "n": 2686,
+     "recall": 0.2624720774385704
+    },
+    "buffer": {
+     "hits": 1253,
+     "n": 2686,
+     "recall": 0.46649292628443784
+    },
+    "pyre10": {
+     "hits": 1429,
+     "n": 2686,
+     "recall": 0.5320178704393149
+    },
+    "pyre30": {
+     "hits": 1413,
+     "n": 2686,
+     "recall": 0.5260610573343262
+    },
+    "pyre50": {
+     "hits": 1451,
+     "n": 2686,
+     "recall": 0.5402084884586746
+    },
+    "pyre70": {
+     "hits": 1339,
+     "n": 2686,
+     "recall": 0.4985107967237528
+    },
+    "pyre90": {
+     "hits": 1080,
+     "n": 2686,
+     "recall": 0.40208488458674607
+    },
+    "learned": {
+     "hits": 906,
+     "n": 2686,
+     "recall": 0.33730454206999255
+    }
+   },
+   "pyre_domain_obs_share": 0.9776619508562919,
+   "issue": "2026-08-15T12:00"
+  },
+  {
+   "fire": "map20260815-69592",
+   "status": "ok",
+   "slug": "ca-mp18",
+   "run_ts": "20260815_104300",
+   "lag_h": 1.28,
+   "cell_m": 37.5,
+   "n_obs": 2717,
+   "n_cand": 30385,
+   "n_obs_cand": 2717,
+   "max_adv_m": 712.5,
+   "threshold": {
+    "ours": {
+     "pred": 12820,
+     "hits": 2004,
+     "recall": 0.7375782112624217,
+     "precision": 0.15631825273010921,
+     "iou": 0.14808246508534692,
+     "area_ratio": 4.718439455281561
+    },
+    "learned": {
+     "pred": 12820,
+     "hits": 2712,
+     "recall": 0.9981597350018403,
+     "precision": 0.21154446177847114,
+     "iou": 0.21146198830409357,
+     "area_ratio": 4.718439455281561
+    },
+    "pyre10": {
+     "pred": 504,
+     "hits": 285,
+     "recall": 0.1048951048951049,
+     "precision": 0.5654761904761905,
+     "iou": 0.0970708446866485,
+     "area_ratio": 0.18549871181450128
+    },
+    "pyre30": {
+     "pred": 622,
+     "hits": 372,
+     "recall": 0.1369157158630843,
+     "precision": 0.5980707395498392,
+     "iou": 0.12537917087967643,
+     "area_ratio": 0.22892896577107102
+    },
+    "pyre50": {
+     "pred": 1152,
+     "hits": 580,
+     "recall": 0.21347073978652925,
+     "precision": 0.5034722222222222,
+     "iou": 0.17634539373669808,
+     "area_ratio": 0.4239970555760029
+    },
+    "pyre70": {
+     "pred": 4587,
+     "hits": 1098,
+     "recall": 0.4041221935958778,
+     "precision": 0.2393721386527142,
+     "iou": 0.17692555591363196,
+     "area_ratio": 1.688259109311741
+    },
+    "pyre90": {
+     "pred": 10030,
+     "hits": 1406,
+     "recall": 0.5174825174825175,
+     "precision": 0.14017946161515454,
+     "iou": 0.12397495811656821,
+     "area_ratio": 3.6915715863084286
+    }
+   },
+   "rank": {
+    "ours": {
+     "hits": 1283,
+     "n": 2717,
+     "recall": 0.472211998527788
+    },
+    "buffer": {
+     "hits": 1200,
+     "n": 2717,
+     "recall": 0.4416635995583364
+    },
+    "pyre10": {
+     "hits": 1219,
+     "n": 2717,
+     "recall": 0.4486566065513434
+    },
+    "pyre30": {
+     "hits": 1240,
+     "n": 2717,
+     "recall": 0.4563857195436143
+    },
+    "pyre50": {
+     "hits": 1210,
+     "n": 2717,
+     "recall": 0.44534412955465585
+    },
+    "pyre70": {
+     "hits": 726,
+     "n": 2717,
+     "recall": 0.26720647773279355
+    },
+    "pyre90": {
+     "hits": 768,
+     "n": 2717,
+     "recall": 0.2826647037173353
+    },
+    "learned": {
+     "hits": 1412,
+     "n": 2717,
+     "recall": 0.5196908354803091
+    }
+   },
+   "pyre_domain_obs_share": 0.9550975340449025,
+   "issue": "2026-08-15T12:00"
+  },
+  {
+   "fire": "map20260815-70044",
+   "status": "ok",
+   "slug": "or-austin",
+   "run_ts": "20260815_104300",
+   "lag_h": 1.28,
+   "cell_m": 37.5,
+   "n_obs": 4,
+   "n_cand": 1803,
+   "n_obs_cand": 4,
+   "max_adv_m": 37.5,
+   "threshold": {
+    "ours": {
+     "pred": 789,
+     "hits": 0,
+     "recall": 0.0,
+     "precision": 0.0,
+     "iou": 0.0,
+     "area_ratio": 197.25
+    },
+    "learned": {
+     "pred": 789,
+     "hits": 0,
+     "recall": 0.0,
+     "precision": 0.0,
+     "iou": 0.0,
+     "area_ratio": 197.25
+    },
+    "pyre10": {
+     "pred": 592,
+     "hits": 3,
+     "recall": 0.75,
+     "precision": 0.005067567567567568,
+     "iou": 0.00505902192242833,
+     "area_ratio": 148.0
+    },
+    "pyre30": {
+     "pred": 633,
+     "hits": 3,
+     "recall": 0.75,
+     "precision": 0.004739336492890996,
+     "iou": 0.00473186119873817,
+     "area_ratio": 158.25
+    },
+    "pyre50": {
+     "pred": 690,
+     "hits": 3,
+     "recall": 0.75,
+     "precision": 0.004347826086956522,
+     "iou": 0.004341534008683068,
+     "area_ratio": 172.5
+    },
+    "pyre70": {
+     "pred": 1000,
+     "hits": 3,
+     "recall": 0.75,
+     "precision": 0.003,
+     "iou": 0.002997002997002997,
+     "area_ratio": 250.0
+    },
+    "pyre90": {
+     "pred": 976,
+     "hits": 3,
+     "recall": 0.75,
+     "precision": 0.0030737704918032786,
+     "iou": 0.0030706243602865915,
+     "area_ratio": 244.0
+    }
+   },
+   "rank": {
+    "ours": {
+     "hits": 0,
+     "n": 4,
+     "recall": 0.0
+    },
+    "buffer": {
+     "hits": 0,
+     "n": 4,
+     "recall": 0.0
+    },
+    "pyre10": {
+     "hits": 0,
+     "n": 4,
+     "recall": 0.0
+    },
+    "pyre30": {
+     "hits": 0,
+     "n": 4,
+     "recall": 0.0
+    },
+    "pyre50": {
+     "hits": 0,
+     "n": 4,
+     "recall": 0.0
+    },
+    "pyre70": {
+     "hits": 0,
+     "n": 4,
+     "recall": 0.0
+    },
+    "pyre90": {
+     "hits": 0,
+     "n": 4,
+     "recall": 0.0
+    },
+    "learned": {
+     "hits": 0,
+     "n": 4,
+     "recall": 0.0
+    }
+   },
+   "pyre_domain_obs_share": 0.75,
+   "issue": "2026-08-15T12:00"
+  }
+ ],
+ "pooled": {
+  "ours": {
+   "rank_recall_pooled": 0.3113671490796684,
+   "rank_recall_macro": 0.15226141914326086,
+   "recall_pooled": 0.43108051145145426,
+   "precision_pooled": 0.04383107606148923,
+   "iou_pooled": 0.04143426294820717,
+   "area_ratio_pooled": 9.83504285513559,
+   "recall_macro": 0.473660275625178,
+   "iou_macro": 0.04002578295143007,
+   "area_ratio_median": 30.20061188811189
+  },
+  "learned": {
+   "rank_recall_pooled": 0.4136574399325558,
+   "rank_recall_macro": 0.2211439207316544,
+   "recall_pooled": 0.6547702683715049,
+   "precision_pooled": 0.06657523287044974,
+   "iou_pooled": 0.06431755758905773,
+   "area_ratio_pooled": 9.83504285513559,
+   "recall_macro": 0.5559364420442743,
+   "iou_macro": 0.07387833964561837,
+   "area_ratio_median": 30.20061188811189
+  },
+  "buffer": {
+   "rank_recall_pooled": 0.3927216523816215,
+   "rank_recall_macro": 0.15976119900045435
+  },
+  "pyre10": {
+   "rank_recall_pooled": 0.4160460868343403,
+   "rank_recall_macro": 0.1555336256271568,
+   "recall_pooled": 0.2599409863706618,
+   "precision_pooled": 0.30457688508396447,
+   "iou_pooled": 0.1631249448902213,
+   "area_ratio_pooled": 0.8534494871434594,
+   "recall_macro": 0.19005174351672408,
+   "iou_macro": 0.06372930235307991,
+   "area_ratio_median": 1.9741250930752048
+  },
+  "pyre30": {
+   "rank_recall_pooled": 0.4142194744976816,
+   "rank_recall_macro": 0.1530307675378731,
+   "recall_pooled": 0.3150203737529858,
+   "precision_pooled": 0.26786140979689366,
+   "iou_pooled": 0.16927142317855795,
+   "area_ratio_pooled": 1.1760573275256427,
+   "recall_macro": 0.2853201338867192,
+   "iou_macro": 0.07201831322743132,
+   "area_ratio_median": 2.765227103499628
+  },
+  "pyre50": {
+   "rank_recall_pooled": 0.4199803287902206,
+   "rank_recall_macro": 0.159305448073387,
+   "recall_pooled": 0.44400730644934666,
+   "precision_pooled": 0.1828809537588981,
+   "iou_pooled": 0.14880391787530609,
+   "area_ratio_pooled": 2.4278488127019813,
+   "recall_macro": 0.28110384568935987,
+   "iou_macro": 0.06138269961969237,
+   "area_ratio_median": 4.365524944154878
+  },
+  "pyre70": {
+   "rank_recall_pooled": 0.33258395391316564,
+   "rank_recall_macro": 0.13231872482983761,
+   "recall_pooled": 0.5179148517633835,
+   "precision_pooled": 0.13914159525876713,
+   "iou_pooled": 0.12318695274380055,
+   "area_ratio_pooled": 3.7222144161865955,
+   "recall_macro": 0.3220181779394686,
+   "iou_macro": 0.0504922269855498,
+   "area_ratio_median": 6.931720029784065
+  },
+  "pyre90": {
+   "rank_recall_pooled": 0.2828438948995363,
+   "rank_recall_macro": 0.10053363180459143,
+   "recall_pooled": 0.5538850639314318,
+   "precision_pooled": 0.09764193005053007,
+   "iou_pooled": 0.09052288332146875,
+   "area_ratio_pooled": 5.672614865814247,
+   "recall_macro": 0.3543441642557998,
+   "iou_macro": 0.03806256930286505,
+   "area_ratio_median": 6.220067014147431
+  }
+ },
+ "bootstrap_rank_recall": {
+  "ours_minus_pyre50": {
+   "pooled_diff": -0.10861317971055223,
+   "pooled_ci": [
+    -0.24604551107926975,
+    0.023839444808662662
+   ],
+   "macro_diff": -0.0070440289301261175,
+   "macro_ci": [
+    -0.09902179241756943,
+    0.08841677794728538
+   ],
+   "p_ours_better_pooled": 0.1416
+  },
+  "ours_minus_buffer": {
+   "pooled_diff": -0.0813545033019531,
+   "pooled_ci": [
+    -0.18443390527331457,
+    0.02175218102479703
+   ],
+   "macro_diff": -0.0074997798571934835,
+   "macro_ci": [
+    -0.08503227175042757,
+    0.08548322846787952
+   ],
+   "p_ours_better_pooled": 0.1298
+  },
+  "learned_minus_pyre50": {
+   "pooled_diff": -0.006322888857664799,
+   "pooled_ci": [
+    -0.15201068739428486,
+    0.2046889089269612
+   ],
+   "macro_diff": 0.061838472658267384,
+   "macro_ci": [
+    -0.017160100241767832,
+    0.1390879540745486
+   ],
+   "p_ours_better_pooled": 0.5015
+  },
+  "learned_minus_buffer": {
+   "pooled_diff": 0.020935787550934337,
+   "pooled_ci": [
+    -0.09249442367892466,
+    0.20794371364103822
+   ],
+   "macro_diff": 0.06138272173120003,
+   "macro_ci": [
+    -0.008213444156658485,
+    0.14150681322470715
+   ],
+   "p_ours_better_pooled": 0.6477
+  },
+  "learned_minus_ours": {
+   "pooled_diff": 0.10229029085288743,
+   "pooled_ci": [
+    0.05403556024169913,
+    0.27563602008357424
+   ],
+   "macro_diff": 0.06888250158839351,
+   "macro_ci": [
+    -0.026974820844789894,
+    0.16730256537095584
+   ],
+   "p_ours_better_pooled": 0.9994
+  },
+  "pyre50_minus_buffer": {
+   "pooled_diff": 0.027258676408599136,
+   "pooled_ci": [
+    -0.026371125709902885,
+    0.06247195139336354
+   ],
+   "macro_diff": -0.00045575092706736655,
+   "macro_ci": [
+    -0.02485397367064491,
+    0.022977045493491933
+   ],
+   "p_ours_better_pooled": 0.8119
+  }
+ }
+}

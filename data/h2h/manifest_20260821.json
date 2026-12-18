@@ -1,0 +1,19 @@
+{
+ "frozen_by": "scripts/h2h_manifest.py, before any scoring and before our runs exist",
+ "issue": "2026-08-21T12:00",
+ "frozen": "2026-12-18T01:59Z",
+ "rule": ", in order, each counted:\n 1 FEDS fires known at issue (latest geometry in snapshots <= issue; scripts/multiday.snapshot_geoms)\n 2 uncontained at issue and matched to a WFIGS incident (scripts/containment_aug2.py, same rule as multiday manifest)\n 3 spatially overlapping a PyreCast fire that has a complete run (5 percentiles) with run_dt_utc in [issue-18 h, issue]:\n   some cell with PyreCast p50 time-of-arrival > 0 (= not burned at its start) within 1 km of the FEDS polygon.\n   Per PyreCast fire the latest such run is used; a FEDS fire overlapping several PyreCast fires takes the one with most overlap cells.",
+ "counts": {
+  "feds_known_at_issue": 196,
+  "containment": {
+   "unmatched": 83,
+   "uncontained": 79,
+   "contained": 34
+  },
+  "uncontained_matched": 79,
+  "pyrecast_fires_complete_run_in_window": 0,
+  "matched_to_pyrecast": 0,
+  "distinct_pyrecast_fires_used": 0
+ },
+ "fires": []
+}

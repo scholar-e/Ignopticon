@@ -1,0 +1,190 @@
+2026-12-17 18:47:47,688 h2h_score.py:189 # Head-to-head 2026-08-15T12:00 (ours adj1 control vs PyreCast), +12 h, FEDS truth
+
+Manifest 11 fires, scored 10; excluded: {'08-15 map20260815-65718': 'no truth at T+12h'}
+
+## Ranking at equal area (recall of top-N, N = observed growth cells)
+
+| method | pooled | macro |
+|---|---|---|
+| ours | 0.311 | 0.152 |
+| learned | 0.414 | 0.221 |
+| buffer | 0.393 | 0.160 |
+| pyre10 | 0.416 | 0.156 |
+| pyre30 | 0.414 | 0.153 |
+| pyre50 | 0.420 | 0.159 |
+| pyre70 | 0.333 | 0.132 |
+| pyre90 | 0.283 | 0.101 |
+
+## Threshold metrics at each model's own calibration (pooled over fires)
+
+| model | recall | precision | IoU | area ratio (pooled) | area ratio (median) | macro recall | macro IoU |
+2026-12-17 18:48:02,276 h2h_score.py:189 # Head-to-head 2026-08-16T12:00 (ours adj1 control vs PyreCast), +12 h, FEDS truth
+
+Manifest 18 fires, scored 11; excluded: {'08-16 map20260816-63962': 'no truth at T+12h', '08-16 map20260816-66244': 'no truth at T+12h', '08-16 map20260816-69592': 'no truth at T+12h', '08-16 map20260816-69872': 'no our run', '08-16 map20260816-69899': 'no truth at T+12h', '08-16 map20260816-70286': 'no our run', '08-16 map20260816-71558': 'no truth at T+12h'}
+
+## Ranking at equal area (recall of top-N, N = observed growth cells)
+
+| method | pooled | macro |
+|---|---|---|
+| ours | 0.402 | 0.273 |
+| learned | 0.431 | 0.307 |
+| buffer | 0.267 | 0.169 |
+| pyre10 | 0.305 | 0.171 |
+| pyre30 | 0.424 | 0.190 |
+| pyre50 | 0.373 | 0.189 |
+| pyre70 | 0.381 | 0.193 |
+| pyre90 | 0.374 | 0.180 |
+
+## Threshold metrics at each model's own calibration (pooled over fires)
+
+| model | recall | precision | IoU | area ratio (pooled) | area ratio (median) | macro recall | macro IoU |
+2026-12-17 18:48:13,303 h2h_score.py:189 # Head-to-head 2026-08-17T12:00 (ours adj1 control vs PyreCast), +12 h, FEDS truth
+
+Manifest 17 fires, scored 8; excluded: {'08-17 map20260817-61398': 'no truth at T+12h', '08-17 map20260817-63962': 'no our run', '08-17 map20260817-64659': 'no truth at T+12h', '08-17 map20260817-65718': 'no burnable growth', '08-17 map20260817-66204': 'no our run', '08-17 map20260817-66433': 'no truth at T+12h', '08-17 map20260817-67083': 'no burnable growth', '08-17 map20260817-69592': 'no our run', '08-17 map20260817-69899': 'no burnable growth'}
+
+## Ranking at equal area (recall of top-N, N = observed growth cells)
+
+| method | pooled | macro |
+|---|---|---|
+| ours | 0.440 | 0.297 |
+| learned | 0.439 | 0.327 |
+| buffer | 0.313 | 0.187 |
+| pyre10 | 0.319 | 0.200 |
+| pyre30 | 0.275 | 0.191 |
+| pyre50 | 0.315 | 0.215 |
+| pyre70 | 0.313 | 0.208 |
+| pyre90 | 0.317 | 0.216 |
+
+## Threshold metrics at each model's own calibration (pooled over fires)
+
+| model | recall | precision | IoU | area ratio (pooled) | area ratio (median) | macro recall | macro IoU |
+2026-12-17 18:48:32,509 h2h_score.py:189 # Head-to-head 2026-08-18T12:00 (ours adj1 control vs PyreCast), +12 h, FEDS truth
+
+Manifest 20 fires, scored 15; excluded: {'08-18 map20260818-66204': 'no our run', '08-18 map20260818-66433': 'no our run', '08-18 map20260818-67572': 'no our run', '08-18 map20260818-67765': 'no our run', '08-18 map20260818-68722': 'no our run'}
+
+## Ranking at equal area (recall of top-N, N = observed growth cells)
+
+| method | pooled | macro |
+|---|---|---|
+| ours | 0.322 | 0.310 |
+| learned | 0.472 | 0.300 |
+| buffer | 0.264 | 0.209 |
+| pyre10 | 0.263 | 0.238 |
+| pyre30 | 0.267 | 0.237 |
+| pyre50 | 0.272 | 0.233 |
+| pyre70 | 0.266 | 0.201 |
+| pyre90 | 0.247 | 0.196 |
+
+## Threshold metrics at each model's own calibration (pooled over fires)
+
+| model | recall | precision | IoU | area ratio (pooled) | area ratio (median) | macro recall | macro IoU |
+2026-12-17 18:48:56,403 h2h_score.py:189 # Head-to-head 2026-08-19T12:00 (ours adj1 control vs PyreCast), +12 h, FEDS truth
+
+Manifest 20 fires, scored 18; excluded: {'08-19 map20260819-65718': 'no burnable growth', '08-19 map20260819-69592': 'no burnable growth'}
+
+## Ranking at equal area (recall of top-N, N = observed growth cells)
+
+| method | pooled | macro |
+|---|---|---|
+| ours | 0.332 | 0.293 |
+| learned | 0.417 | 0.382 |
+| buffer | 0.321 | 0.265 |
+| pyre10 | 0.322 | 0.295 |
+| pyre30 | 0.325 | 0.306 |
+| pyre50 | 0.306 | 0.283 |
+| pyre70 | 0.295 | 0.269 |
+| pyre90 | 0.229 | 0.235 |
+
+## Threshold metrics at each model's own calibration (pooled over fires)
+
+| model | recall | precision | IoU | area ratio (pooled) | area ratio (median) | macro recall | macro IoU |
+2026-12-17 18:49:22,017 h2h_score.py:189 # Head-to-head 2026-08-20T12:00 (ours adj1 control vs PyreCast), +12 h, FEDS truth
+
+Manifest 24 fires, scored 20; excluded: {'08-20 map20260820-68718': 'no truth at T+12h', '08-20 map20260820-69592': 'no truth at T+12h', '08-20 map20260820-72985': 'no truth at T+12h', '08-20 map20260820-73040': 'no truth at T+12h'}
+
+## Ranking at equal area (recall of top-N, N = observed growth cells)
+
+| method | pooled | macro |
+|---|---|---|
+| ours | 0.387 | 0.368 |
+| learned | 0.430 | 0.414 |
+| buffer | 0.303 | 0.244 |
+| pyre10 | 0.314 | 0.281 |
+| pyre30 | 0.327 | 0.286 |
+| pyre50 | 0.313 | 0.287 |
+| pyre70 | 0.304 | 0.297 |
+| pyre90 | 0.296 | 0.292 |
+
+## Threshold metrics at each model's own calibration (pooled over fires)
+
+| model | recall | precision | IoU | area ratio (pooled) | area ratio (median) | macro recall | macro IoU |
+2026-12-17 18:49:24,335 h2h_score.py:189 # Head-to-head 2026-08-22T12:00 (ours adj1 control vs PyreCast), +12 h, FEDS truth
+
+Manifest 4 fires, scored 2; excluded: {'08-22 map20260822-68718': 'no our run', '08-22 map20260822-73030': 'no our run'}
+
+## Ranking at equal area (recall of top-N, N = observed growth cells)
+
+| method | pooled | macro |
+|---|---|---|
+| ours | 0.239 | 0.236 |
+| learned | 0.256 | 0.283 |
+| buffer | 0.254 | 0.283 |
+| pyre10 | 0.248 | 0.286 |
+| pyre30 | 0.217 | 0.219 |
+| pyre50 | 0.147 | 0.201 |
+| pyre70 | 0.217 | 0.213 |
+| pyre90 | 0.127 | 0.128 |
+
+## Threshold metrics at each model's own calibration (pooled over fires)
+
+| model | recall | precision | IoU | area ratio (pooled) | area ratio (median) | macro recall | macro IoU |
+2026-12-17 18:49:49,723 h2h_score.py:189 # Head-to-head 2026-08-23T12:00 (ours adj1 control vs PyreCast), +12 h, FEDS truth
+
+Manifest 31 fires, scored 20; excluded: {'08-23 map20260823-61398': 'no our run', '08-23 map20260823-63960': 'no our run', '08-23 map20260823-64659': 'no our run', '08-23 map20260823-66244': 'no burnable growth', '08-23 map20260823-69004': 'no burnable growth', '08-23 map20260823-69872': 'no our run', '08-23 map20260823-71765': 'no our run', '08-23 map20260823-73030': 'no our run', '08-23 map20260823-73891': 'no truth at T+12h', '08-23 map20260823-73900': 'no our run', '08-23 map20260823-74176': 'no our run'}
+
+## Ranking at equal area (recall of top-N, N = observed growth cells)
+
+| method | pooled | macro |
+|---|---|---|
+| ours | 0.385 | 0.325 |
+| learned | 0.430 | 0.336 |
+| buffer | 0.339 | 0.287 |
+| pyre10 | 0.253 | 0.237 |
+| pyre30 | 0.247 | 0.232 |
+| pyre50 | 0.246 | 0.237 |
+| pyre70 | 0.241 | 0.205 |
+| pyre90 | 0.236 | 0.213 |
+
+## Threshold metrics at each model's own calibration (pooled over fires)
+
+| model | recall | precision | IoU | area ratio (pooled) | area ratio (median) | macro recall | macro IoU |
+2026-12-17 18:50:17,516 h2h_score.py:189 # Head-to-head 2026-08-24T12:00 (ours adj1 control vs PyreCast), +12 h, FEDS truth
+
+Manifest 32 fires, scored 22; excluded: {'08-24 map20260824-63960': 'no our run', '08-24 map20260824-65395': 'no our run', '08-24 map20260824-67885': 'no truth at T+12h', '08-24 map20260824-69872': 'no our run', '08-24 map20260824-73030': 'no truth at T+12h', '08-24 map20260824-73413': 'no truth at T+12h', '08-24 map20260824-73618': 'no truth at T+12h', '08-24 map20260824-73891': 'no our run', '08-24 map20260824-74148': 'no our run', '08-24 map20260824-74176': 'no our run'}
+
+## Ranking at equal area (recall of top-N, N = observed growth cells)
+
+| method | pooled | macro |
+|---|---|---|
+| ours | 0.334 | 0.306 |
+| learned | 0.426 | 0.347 |
+| buffer | 0.342 | 0.243 |
+| pyre10 | 0.321 | 0.229 |
+| pyre30 | 0.313 | 0.217 |
+| pyre50 | 0.293 | 0.211 |
+| pyre70 | 0.315 | 0.217 |
+| pyre90 | 0.305 | 0.210 |
+
+## Threshold metrics at each model's own calibration (pooled over fires)
+
+| model | recall | precision | IoU | area ratio (pooled) | area ratio (median) | macro recall | macro IoU |
+Traceback (most recent call last):
+  File "/home/elinzi/Coding/ignopticon/scripts/h2h_score.py", line 201, in <module>
+    main(a, learned)
+  File "/home/elinzi/Coding/ignopticon/scripts/h2h_score.py", line 135, in main
+    rows = [score_fire(f, T, learned=learned) for f in man['fires']]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/elinzi/Coding/ignopticon/scripts/h2h_score.py", line 86, in score_fire
+    assert lm.shape == toa.shape and (LP['start'] == start).all(), 'learned grid/start differs from h2h'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: learned grid/start differs from h2h
