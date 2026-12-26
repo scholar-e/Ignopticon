@@ -3,6 +3,7 @@
 // PNG R = round(P * 255), A = 255 on land (README.md there). Shown as a band: the cells at or above the model's
 // threshold, merged into one translucent area with a dashed outline. It is a coarse "fire likely here tomorrow" watch
 // area (10 km cells), not a perimeter. Only drawn when the view date is a predicted date.
+import {t} from "./i18n.js";
 const BASE = "/data/predictions/";
 const AMBER = "#FFB020";
 let index = null;
@@ -50,8 +51,8 @@ export async function setActivity(map, {on, date, arm, beforeId}) {
   const hide = () => ids.forEach((id) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", "none"));
   if (!on) { hide(); return ""; }
   const idx = await predictionIndex();
-  if (!idx) { hide(); return "Predictions unavailable"; }
-  if (!idx.dates.includes(date)) { hide(); return `Predictions only for ${idx.dates.join(", ")}`; }
+  if (!idx) { hide(); return t("Predictions unavailable"); }
+  if (!idx.dates.includes(date)) { hide(); return t("Predictions only for {dates}", {dates: idx.dates.join(", ")}); }
   arm = idx.arms[arm] ? arm : idx.default_arm;
   const b = await band(arm, idx), data = {type: "FeatureCollection", features: [b.fill, b.line]};
   if (map.getSource("activity")) map.getSource("activity").setData(data);
@@ -63,5 +64,5 @@ export async function setActivity(map, {on, date, arm, beforeId}) {
       paint: {"line-color": AMBER, "line-width": 2, "line-dasharray": [2, 1.5]}}, beforeId);
   }
   ids.forEach((id) => map.setLayoutProperty(id, "visibility", "visible"));
-  return `${arm}: ${b.cells} cells at P ≥ ${idx.arms[arm].threshold.toFixed(2)} (10 km squares)`;
+  return t("{arm}: {n} cells at P ≥ {p} (10 km squares)", {arm, n: b.cells, p: idx.arms[arm].threshold.toFixed(2)});
 }

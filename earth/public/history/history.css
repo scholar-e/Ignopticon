@@ -36,3 +36,4 @@ svg{width:100%;height:auto;display:block}svg text{fill:var(--muted);font:11px sy
 @media(max-width:560px){.grid2{grid-template-columns:minmax(0,1fr)}}
 
 .trt{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:8px}.trt th,.trt td{padding:3px 6px;text-align:right;border-bottom:1px solid var(--line)}.trt th:first-child,.trt td:first-child{text-align:left}.trt th{color:var(--muted);font-weight:600}
+#lang-toggle{font:600 12px system-ui;color:inherit;background:none;border:1px solid currentColor;border-radius:6px;padding:4px 9px;margin-left:12px;cursor:pointer}

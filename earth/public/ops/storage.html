@@ -33,50 +33,51 @@
   @media (max-width: 640px) { th:nth-child(4), td:nth-child(4) { display: none; } }
 </style>
 <script type="module">
+import {t, lang} from "./i18n.js";
 import {registerOffline, applyUpdate, listAreas, deleteArea, clearAll, storageInfo} from "./offline.js";
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"})[c]);
 const mb = (b) => (b / 1048576).toLocaleString("en-US", {maximumFractionDigits: b < 1048576 * 10 ? 1 : 0}) + " MB";
-const ago = (iso) => { const h = (Date.now() - new Date(iso)) / 3600e3; return h < 1 ? `${Math.round(h * 60)} min ago` : h < 48 ? `${Math.round(h)} h ago` : `${Math.round(h / 24)} days ago`; };
+const ago = (iso) => { const h = (Date.now() - new Date(iso)) / 3600e3; return h < 1 ? t("{n} min ago", {n: Math.round(h * 60)}) : h < 48 ? t("{n} h ago", {n: Math.round(h)}) : t("{n} days ago", {n: Math.round(h / 24)}); };
 const zooms = (sources) => Object.entries(sources).map(([s, [a, b]]) => `${s} z${a}–${b}`).join(", ");
 
 async function render() {
   const [areas, info] = await Promise.all([listAreas(), storageInfo()]);
-  $("#usage").textContent = `Using ${mb(info.usage)} of ${mb(info.quota)} available to this site. ` +
-    (info.persisted ? "Storage is persistent." : "Storage is not persistent: the browser may delete it when the device runs low on space.");
+  $("#usage").textContent = t("Using {a} of {b} available to this site.", {a: mb(info.usage), b: mb(info.quota)}) + " " +
+    t(info.persisted ? "Storage is persistent." : "Storage is not persistent: the browser may delete it when the device runs low on space.");
   $("#areas").innerHTML = areas.length ? areas.map((a) => `<tr>
       <th scope="row">${esc(a.label || a.id)}</th>
       <td class="num">${mb(a.bytes)}</td>
-      <td><time datetime="${esc(a.savedAt)}">${new Date(a.savedAt).toLocaleString()}</time><br><span class="muted">${ago(a.savedAt)}</span></td>
-      <td>${esc(zooms(a.sources))}${a.complete ? "" : `<br><span class="warn">Incomplete (${a.failed ? a.failed + " tiles failed" : "cancelled"}). Save again to resume.</span>`}</td>
-      <td><button type="button" data-id="${esc(a.id)}" aria-label="Delete ${esc(a.label || a.id)}">Delete</button></td>
-    </tr>`).join("") : `<tr><td colspan="5" class="muted">No saved areas. Open a fire on the map and choose “Save for offline”.</td></tr>`;
+      <td><time datetime="${esc(a.savedAt)}">${new Date(a.savedAt).toLocaleString(lang === "zh" ? "zh-CN" : undefined)}</time><br><span class="muted">${ago(a.savedAt)}</span></td>
+      <td>${esc(zooms(a.sources))}${a.complete ? "" : `<br><span class="warn">${t("Incomplete ({x}). Save again to resume.", {x: a.failed ? t("{n} tiles failed", {n: a.failed}) : t("cancelled")})}</span>`}</td>
+      <td><button type="button" data-id="${esc(a.id)}" data-name="${esc(a.label || a.id)}" aria-label="${t("Delete {name}", {name: esc(a.label || a.id)})}">${t("Delete")}</button></td>
+    </tr>`).join("") : `<tr><td colspan="5" class="muted">${t("No saved areas. Open a fire on the map and choose “Save for offline”.")}</td></tr>`;
 }
 
 $("#areas").addEventListener("click", async (e) => {
   const b = e.target.closest("button[data-id]");
   if (!b) return;
-  const name = b.getAttribute("aria-label").replace(/^Delete /, "");
+  const name = b.dataset.name;
   await deleteArea(b.dataset.id);
-  $("#msg").textContent = `Deleted ${name}.`;
+  $("#msg").textContent = t("Deleted {name}.", {name});
   await render();
   $("#clear").focus();  // the clicked button is gone
 });
 $("#clear").addEventListener("click", async () => {
-  if (!confirm("Delete all saved areas and cached fire data from this device? The map will need a connection again.")) return;
+  if (!confirm(t("Delete all saved areas and cached fire data from this device? The map will need a connection again."))) return;
   await clearAll();
-  $("#msg").textContent = "All offline data cleared.";
+  $("#msg").textContent = t("All offline data cleared.");
   await render();
 });
 
 registerOffline({onStatus: (s) => {
   $("#net").className = "panel" + (s.online ? "" : " offline");
-  $("#net").innerHTML = s.online ? "Online." : "<strong>Offline.</strong> Saved areas below still work.";
+  $("#net").innerHTML = t(s.online ? "Online." : "<strong>Offline.</strong> Saved areas below still work.");
   if (s.updateAvailable) {
-    $("#net").insertAdjacentHTML("beforeend", ' Update available. <button type="button" id="update">Reload</button>');
+    $("#net").insertAdjacentHTML("beforeend", ` ${t("Update available.")} <button type="button" id="update">${t("Reload")}</button>`);
     $("#update").addEventListener("click", applyUpdate);
   }
-}}).catch((e) => { $("#net").textContent = "Offline mode unavailable: " + e.message; });
+}}).catch((e) => { $("#net").textContent = t("Offline mode unavailable: {err}", {err: e.message}); });
 render();
 </script>
 </head>

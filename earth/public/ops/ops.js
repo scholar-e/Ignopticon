@@ -3,6 +3,8 @@ import {createHistory} from "./history.js";
 import {registerOffline, applyUpdate, saveArea, listAreas} from "./offline.js";
 import {setActivity} from "./predictions.js";
 import {windLayer} from "./wind.js";
+import {t, lang, MONTHS, EN_MONTHS, monthDay} from "./i18n.js";
+import "./tour.js";
 // Ignopticon Ops: fire list, map, forecast and timeline from /api/fires (dev-server.js).
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -33,10 +35,10 @@ const state = {
 let fires = [], byId = new Map(), at = null, map = null, cur = null;
 
 
-let gps = null, gpsMarker = null, gpsWatch = null, gpsMessage = "Waiting for GPS";
+let gps = null, gpsMarker = null, gpsWatch = null, gpsMessage = t("Waiting for GPS");
 let connected = navigator.onLine;
 function freshness() {
-  $("#fresh").textContent = "Updated every 12 h" + (connected ? "" : " · OFFLINE");
+  $("#fresh").textContent = t("Updated every 12 h") + (connected ? "" : " · " + t("OFFLINE"));
   $("#fresh").classList.toggle("offline", !connected);
 }
 // A new version of the page waits in the service worker until told to take over. Switch at once (one reload) when it
@@ -50,7 +52,7 @@ freshness();
 let refreshNotice = null;
 function offlineRefreshNotice() {
   const button = $("#refresh-data"), note = $("#refresh-note");
-  button.classList.add("offline"); note.textContent = "OFFLINE";
+  button.classList.add("offline"); note.textContent = t("OFFLINE");
   clearTimeout(refreshNotice);
   refreshNotice = setTimeout(() => { button.classList.remove("offline"); note.textContent = ""; }, 5000);
 }
@@ -98,18 +100,18 @@ function showPosition() {
   if (!map || !gps) return;
   if (!gpsMarker) {
     const dot = document.createElement("div");
-    dot.className = "gpsdot"; dot.title = "Your GPS position";
+    dot.className = "gpsdot"; dot.title = t("Your GPS position");
     gpsMarker = new maplibregl.Marker({element: dot});
   }
   gpsMarker.setLngLat(gps).addTo(map);
 }
 function requestGps() {
   if (gpsWatch !== null) navigator.geolocation.clearWatch(gpsWatch);
-  if (!navigator.geolocation) { gpsMessage = "GPS unavailable"; if (at) renderList(); return; }
+  if (!navigator.geolocation) { gpsMessage = t("GPS unavailable"); if (at) renderList(); return; }
   gpsWatch = navigator.geolocation.watchPosition(({coords}) => {
     gps = [coords.longitude, coords.latitude]; showPosition(); if (at) renderList();
     nav.gps(coords.longitude, coords.latitude, coords.accuracy);
-  }, () => { gps = null; gpsMarker?.remove(); gpsMessage = "GPS unavailable"; if (at) renderList(); nav.gpsError(); },
+  }, () => { gps = null; gpsMarker?.remove(); gpsMessage = t("GPS unavailable"); if (at) renderList(); nav.gpsError(); },
   {enableHighAccuracy: true, maximumAge: 10000, timeout: 15000});
 }
 const saves = new Map();
@@ -118,29 +120,29 @@ async function cacheFire(f) {
   const report = msg => { if (state.fire === f.id) $("#saved").textContent = msg; };
   if (!saves.has(key)) {
     const task = (async () => {
-      if (!window.caches || !navigator.serviceWorker) throw new Error("Offline storage requires HTTPS");
+      if (!window.caches || !navigator.serviceWorker) throw new Error(t("Offline storage requires HTTPS"));
       const cached = (await listAreas()).some(area => area.id === key && area.complete);
       if (!cached) {
-      if (!navigator.onLine) throw new Error("Reconnect to finish saving");
+      if (!navigator.onLine) throw new Error(t("Reconnect to finish saving"));
       const result = await saveArea({id:key, label:label(f), bbox:fireBounds(f), bufferKm:3,
         sources:{[BASE_TILES[state.base].src]:[7,13]}, urls:["/api/fires"+query(), "/api/fires/"+f.id+query()],
-        onProgress: p => report("Saving incident map · " + p.done + "/" + p.total)});
-      if (!result.complete) throw new Error("Some tiles are missing. Reopen while online to retry");
+        onProgress: p => report(t("Saving incident map · {done}/{total}", p))});
+      if (!result.complete) throw new Error(t("Some tiles are missing. Reopen while online to retry"));
       }
-      if (!navigator.serviceWorker.controller) await Promise.race([navigator.serviceWorker.ready, new Promise((_, reject) => setTimeout(() => reject(new Error("Offline app shell is not ready")), 15000))]);
+      if (!navigator.serviceWorker.controller) await Promise.race([navigator.serviceWorker.ready, new Promise((_, reject) => setTimeout(() => reject(new Error(t("Offline app shell is not ready"))), 15000))]);
     })();
     saves.set(key,task);
   }
-  report("Preparing offline incident map…");
-  try { await saves.get(key); report("Incident data and area map saved offline"); }
-  catch (e) { saves.delete(key); report("Offline map incomplete · " + e.message); }
+  report(t("Preparing offline incident map…"));
+  try { await saves.get(key); report(t("Incident data and area map saved offline")); }
+  catch (e) { saves.delete(key); report(t("Offline map incomplete · {err}", {err: e.message})); }
 }
 
 const fmts = {};
 function parts(iso, zone) {
   const f = fmts[zone] ||= new Intl.DateTimeFormat("en-US", {timeZone: zone, month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZoneName: "short"});
   const p = Object.fromEntries(f.formatToParts(new Date(iso)).map((x) => [x.type, x.value]));
-  return {time: `${p.hour}:${p.minute}`, tz: p.timeZoneName, day: `${p.month} ${p.day}`};
+  return {time: `${p.hour}:${p.minute}`, tz: p.timeZoneName, day: monthDay(p.month, p.day)};
 }
 function when(iso, zone) { // "06:00 MDT Aug 2 · 12:00 UTC"
   const u = parts(iso, "UTC");
@@ -151,18 +153,18 @@ function when(iso, zone) { // "06:00 MDT Aug 2 · 12:00 UTC"
 const short = (iso, zone) => { const l = parts(iso, zone || "UTC"); return `${l.day} ${l.time}`; };
 const zoneOf = (f) => f && f.tz;
 const hoursBetween = (a, b) => (new Date(b) - new Date(a)) / 3600e3;
-const COMPASS = "N NNE NE ENE E ESE SE SSE S SSW SW WSW W WNW NW NNW".split(" ");
+const COMPASS = (lang === "zh" ? "北 北东北 东北 东东北 东 东东南 东南 南东南 南 南西南 西南 西西南 西 西西北 西北 北西北" : "N NNE NE ENE E ESE SE SSE S SSW SW WSW W WNW NW NNW").split(" ");
 const compass = (deg) => COMPASS[Math.round(((deg % 360) + 360) % 360 / 22.5) % 16];
 const miles = (m) => { const v = m / 1609.344; return v < 10 ? v.toFixed(1) : num(v); };
 const chains = (v) => v < 1 ? v.toFixed(1) : num(v);
-const label = (f) => f.name || `Unnamed fire, ${f.place || "unknown place"}`;
+const label = (f) => f.name || t("Unnamed fire, {place}", {place: f.place || t("unknown place")});
 
 function growthText(f) {
-  if (f.growth_acres == null) return {text: "New in FEDS", cls: "new"};
-  if (f.perimeter_time !== at.snapshot) return {text: "No detections in last 12 h", cls: ""};
-  if (f.growth_acres === 0) return {text: "No growth in 12 h", cls: ""};
+  if (f.growth_acres == null) return {text: t("New in FEDS"), cls: "new"};
+  if (f.perimeter_time !== at.snapshot) return {text: t("No detections in last 12 h"), cls: ""};
+  if (f.growth_acres === 0) return {text: t("No growth in 12 h"), cls: ""};
   const g = f.growth_acres, sign = g > 0 ? "+" : "−", before = f.acres - g;
-  return {text: `${sign}${num(Math.abs(g))} ac${before > 0 ? ` (${sign}${num(Math.abs(g) / before * 100)}%)` : ""} in 12 h`, cls: g > 0 ? "up" : ""};
+  return {text: t("{g} ac{pct} in 12 h", {g: sign + num(Math.abs(g)), pct: before > 0 ? ` (${sign}${num(Math.abs(g) / before * 100)}%)` : ""}), short: `${sign}${num(Math.abs(g))} ${t("ac")}`, cls: g > 0 ? "up" : ""};
 }
 
 // "This week vs 2003-2025": percentile of the fire's week (and region box, as scripts/history_calendar.py) from /data/calendar.
@@ -176,7 +178,7 @@ async function weekLine(f) {
   const j = await fetch(`/data/calendar/${reg}.json`).then((r) => r.ok ? r.json() : null).catch(() => null), p = j && j.pct2026.harm[wk];
   if (p == null) return "";
   const sfx = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10 > 3 ? 0 : n % 10]);
-  return `<p class="muted" id="weekline">This week vs 2003-2025: ${sfx(p)} percentile (${esc(j.name)})</p>`;
+  return `<p class="muted" id="weekline">${t("This week vs 2003-2025: {p} percentile ({region})", {p: lang === "zh" ? p : sfx(p), region: esc(t(j.name))})}</p>`;
 }
 const api = (path) => fetch(path).then((r) => r.json().then((j) => r.ok ? j : Promise.reject(new Error(j.error || r.statusText))));
 const query = () => state.t ? `?time=${encodeURIComponent(state.t)}` : "";
@@ -190,7 +192,6 @@ const listReady = api(`/api/fires${query()}`);
 const showError = (msg) => $("#count").insertAdjacentHTML("beforeend", `<span class="error" role="alert">${esc(msg)}</span> `);
 // Date picker: Year, then Month, then Day, each listing only dates with a FEDS snapshot; a day opens at its latest
 // snapshot (12:00 UTC). Changing the year or month moves to the latest available day in it. "Today" is t=now.
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const go = (t) => { const p = new URLSearchParams(location.search); p.set("t", t); location.search = "?" + p; };
 // Date: one button showing the page's day; it opens the fire-history calendar, where a month opens its days and a
 // day sets the page's date. Fire perimeters (FEDS) exist from 2026; earlier days show that day's satellite fire layer.
@@ -198,7 +199,7 @@ let fedsDays = {}, firstFeds = null;  // "YYYY-MM-DD" -> its latest FEDS snapsho
 const pageDay = () => (state.t === "now" ? new Date().toISOString() : state.t || DEMO_DAY).slice(0, 10);
 function setDateButton() {
   const [y, m, d] = pageDay().split("-");
-  $("#d-pick").textContent = `${MONTHS[+m - 1]} ${+d}, ${y}`;  // the date itself; the pressed Today button says it is today
+  $("#d-pick").textContent = lang === "zh" ? `${y}年${MONTHS[+m - 1]}${+d}日` : `${EN_MONTHS[+m - 1]} ${+d}, ${y}`;  // the date itself; the pressed Today button says it is today
   $("#d-today").setAttribute("aria-pressed", state.t === "now");
 }
 function goDay(day) {  // a FEDS day opens at its latest snapshot; any other day at 18:00 UTC (afternoon passes), with no fire open
@@ -226,6 +227,7 @@ function writeUrl() {
   if (!state.labels) p.set("labels", "off");
   if (state.sort !== "closest") p.set("sort", state.sort);
   if (state.wind !== "surface") p.set("wind", state.wind);
+  if (params.get("lang")) p.set("lang", lang);
   history.replaceState(history.state, "", "?" + p);  // keep the Back-button marker (see androidBack)
 }
 
@@ -244,9 +246,9 @@ function renderList() {
   $("#list").innerHTML = rows.map((f) => {
     const g = growthText(f);
     return `<li><button type="button" class="fire" data-id="${f.id}"${f.id === state.fire ? ' aria-current="true"' : ""}>
-<span class="r1"><span class="nm">${esc(label(f))}</span><span class="st">${gps ? miles(distance(f)) + " mi · " : ""}${esc(f.state || "")}</span></span>
-<span class="r2"><span class="ac">${num(f.acres)}<small> ac</small></span><span class="gr ${g.cls}">${g.text}</span></span>
-<span class="r3">${f.forecast ? '<span class="badge">Forecast</span>' : ""}${f.contained != null && f.incident_as_of && f.incident_as_of <= at.time ? `<span>${f.contained}% contained (WFIGS)</span>` : ""}</span></button></li>`;
+<span class="r1"><span class="nm">${esc(label(f))}</span><span class="st">${gps ? miles(distance(f)) + ` ${t("mi")} · ` : ""}${esc(f.state || "")}</span></span>
+<span class="r2"><span class="ac">${num(f.acres)}<small> ${t("ac")}</small></span><span class="gr ${g.cls}">${g.text}</span></span>
+<span class="r3">${f.forecast ? `<span class="badge">${t("Forecast")}</span>` : ""}${f.contained != null && f.incident_as_of && f.incident_as_of <= at.time ? `<span>${t("{n}% contained (WFIGS)", {n: f.contained})}</span>` : ""}</span></button></li>`;
   }).join("");
 }
 
@@ -256,59 +258,59 @@ const bandAcres = (fc, h, w) => fc.features.filter((x) => x.properties.kind === 
   .reduce((s, x) => s + (x.properties.acres || 0), 0);
 function summary(fc, zone) {
   // Same per-hour figures as the forecast bar.
-  const rows = fcStops(fc).map((s) => `<li>By +${s.hours} h (${short(s.time, zone)}): <b>+${num(s.acres)} ac</b></li>`);
+  const rows = fcStops(fc).map((s) => `<li>${t("By +{h} h ({time}):", {h: s.hours, time: short(s.time, zone)})} <b>+${num(s.acres)} ${t("ac")}</b></li>`);
   const a = fc.features.filter((x) => x.properties.kind === "arrow" && where(x) === "front").map((x) => x.properties).reduce((m, p) => !m || p.distance_m > m.distance_m ? p : m, null);
   const start = fc.features.find((x) => x.properties.kind === "start");
-  return `<p>${fc.bound ? "Most likely growth" : "Predicted growth"}:</p><ul>${rows.join("")}</ul>` +
-    (a ? `<p>Largest advance: <b>${miles(a.distance_m)} mi ${compass(a.bearing_deg)} at ${chains(a.rate_ch_per_h)} ch/h</b></p>` : "") +
-    (start && start.properties.acres != null ? `<p class="muted">Model start area ${num(start.properties.acres)} ac</p>` : "") +
-    (bandAcres(fc, null, "interior") + bandAcres(fc, null, "detached") ? `<p>Also predicted: ${num(bandAcres(fc, null, "interior"))} ac interior burnout${state.layers.interior ? "" : " (hidden)"}, ` +
-      `${num(bandAcres(fc, null, "detached"))} ac on detached hotspots${state.layers.detached ? "" : " (hidden)"}</p>` : "");
+  return `<p>${t(fc.bound ? "Most likely growth" : "Predicted growth")}:</p><ul>${rows.join("")}</ul>` +
+    (a ? `<p>${t("Largest advance:")} <b>${t("{d} mi {dir} at {r} ch/h", {d: miles(a.distance_m), dir: compass(a.bearing_deg), r: chains(a.rate_ch_per_h)})}</b></p>` : "") +
+    (start && start.properties.acres != null ? `<p class="muted">${t("Model start area {a} ac", {a: num(start.properties.acres)})}</p>` : "") +
+    (bandAcres(fc, null, "interior") + bandAcres(fc, null, "detached") ? `<p>${t("Also predicted: {a} ac interior burnout{h1}, {b} ac on detached hotspots{h2}", {a: num(bandAcres(fc, null, "interior")), h1: state.layers.interior ? "" : t(" (hidden)"),
+      b: num(bandAcres(fc, null, "detached")), h2: state.layers.detached ? "" : t(" (hidden)")})}</p>` : "");
 }
 const bounded = (d) => !!(d && d.forecast_upper);
 function legendForecast(fc, d) {
   document.querySelectorAll(".legend .bnd").forEach((li) => { li.hidden = !bounded(d); });
-  $("#fc-name").textContent = bounded(d) ? "Most likely" : "Forecast";
-  $("#fc-legend").textContent = bounded(d) ? "Most likely growth (hatched, +3/+6/+12 h)" : fc || !cur ? "Predicted growth at the chosen hour (hatched)" : "No forecast for this fire";
+  $("#fc-name").textContent = t(bounded(d) ? "Most likely" : "Forecast");
+  $("#fc-legend").textContent = t(bounded(d) ? "Most likely growth (hatched, +3/+6/+12 h)" : fc || !cur ? "Predicted growth at the chosen hour (hatched)" : "No forecast for this fire");
   $("#fc-legend").closest("li").classList.toggle("none", !fc);
 }
 function containmentHtml(c, zone) {
   if (!c) return "";
-  const txt = c.status === "contained" ? `contained since ${c.contained_since ? when(c.contained_since, zone) : "before the forecast"}`
-    : c.status === "uncontained" ? "not contained" : "no incident match";
-  return `<p class="muted" title="From WFIGS dates at the forecast issue time${c.percent_contained_latest != null ? `; latest reported ${c.percent_contained_latest}% contained, not as of issue` : ""}">Containment as of forecast: ${txt}${c.status === "unmatched" ? "" : " (WFIGS)"}</p>`;
+  const txt = c.status === "contained" ? t("contained since {when}", {when: c.contained_since ? when(c.contained_since, zone) : t("before the forecast")})
+    : t(c.status === "uncontained" ? "not contained" : "no incident match");
+  return `<p class="muted" title="${t("From WFIGS dates at the forecast issue time")}${c.percent_contained_latest != null ? t("; latest reported {n}% contained, not as of issue", {n: c.percent_contained_latest}) : ""}">${t("Containment as of forecast:")} ${txt}${c.status === "unmatched" ? "" : " (WFIGS)"}</p>`;
 }
 function sumHtml(f, d, g) {
-  const fc = d && d.forecast, row = (k, v) => `<li><span>${k}</span><b>${v}</b></li>`, rows = [row("Size now", `${num(f.acres)} ac · day ${num(f.days)}`)];
-  const gt = /^[+−]/.test(g.text) ? g.text.replace(/ \([^)]*\)/, "").replace(/ in 12 h$/, "") : "";
-  if (gt) rows.push(row("Past 12 h", `<span class="${g.cls}">${gt}</span>`));
+  const fc = d && d.forecast, row = (k, v) => `<li><span>${k}</span><b>${v}</b></li>`, rows = [row(t("Size now"), t("{a} ac · day {d}", {a: num(f.acres), d: num(f.days)}))];
+  if (g.short) rows.push(row(t("Past 12 h"), `<span class="${g.cls}">${g.short}</span>`));
   return `<ul class="dsum">${rows.join("")}</ul>`;
 }
 // Forecast numbers (likely / worst case, and what actually happened), shown inside the forecast box.
 function fcRowsHtml(d) {
   const fc = d.forecast, row = (k, v) => `<li><span>${k}</span><b>${v}</b></li>`, rows = [];
-  const h = fc.hours[fc.hours.length - 1], t = fcStops(fc).at(-1).acres;
+  const h = fc.hours[fc.hours.length - 1], acres = fcStops(fc).at(-1).acres;
   const ac = (u) => num(Math.round(u.bound.area_km2 * 247.105));
-  if (d.forecast_upper) rows.push(row(`Next ${h} h, forecast`, `+${num(t)} ac likely<br><span class="muted">+${ac(d.forecast_upper)} ac worst case (by size)` +
-    (d.forecast_upper_tight ? `<br>+${ac(d.forecast_upper_tight)} ac worst case (by growth)` : "") + `</span>`));
-  else rows.push(row(`Next ${h} h, forecast`, `+${num(t)} ac`));
+  const next = t("Next {h} h, forecast", {h});
+  if (d.forecast_upper) rows.push(row(next, `${t("+{a} ac likely", {a: num(acres)})}<br><span class="muted">${t("+{a} ac worst case (by size)", {a: ac(d.forecast_upper)})}` +
+    (d.forecast_upper_tight ? `<br>${t("+{a} ac worst case (by growth)", {a: ac(d.forecast_upper_tight)})}` : "") + `</span>`));
+  else rows.push(row(next, `+${num(acres)} ${t("ac")}`));
   const o = (d.observed_after || []).find((x) => x.hours === h), now = d.history[d.history.length - 1].acres;
-  if (o) rows.push(row(`Next ${h} h, actual`, `${o.acres >= now ? "+" : "−"}${num(Math.abs(o.acres - now))} ac`));
+  if (o) rows.push(row(t("Next {h} h, actual", {h}), `${o.acres >= now ? "+" : "−"}${num(Math.abs(o.acres - now))} ${t("ac")}`));
   return `<ul class="dsum fcsum">${rows.join("")}</ul>`;
 }
 function renderDetail(f, d) {
   const zone = zoneOf(f), g = growthText(f), fc = d && d.forecast;
-  const fcHtml = !d ? `<p class="muted">Loading forecast…</p>` : fc ? `<div class="fc"><details><summary>Forecast details</summary>${fcRowsHtml(d)}${summary(fc, zone)}<p>Model: ${esc(fc.model)}</p><p>Issued ${when(fc.issued, zone)}</p></details>
-<p class="muted">Unsuppressed spread potential — firefighting not modelled</p>
-<p class="disclaimer">Experimental research forecast, not an official forecast. Do not use it alone for safety decisions.</p></div>` : `<div class="nofc"><h3>No spread forecast</h3><p>This fire has no forecast. The map shows observed perimeters only.</p></div>`;
+  const fcHtml = !d ? `<p class="muted">${t("Loading forecast…")}</p>` : fc ? `<div class="fc"><details><summary>${t("Forecast details")}</summary>${fcRowsHtml(d)}${summary(fc, zone)}<p>${t("Model: {m}", {m: esc(t(fc.model))})}</p><p>${t("Issued {when}", {when: when(fc.issued, zone)})}</p></details>
+<p class="muted">${t("Unsuppressed spread potential — firefighting not modelled")}</p>
+<p class="disclaimer">${t("Experimental research forecast, not an official forecast. Do not use it alone for safety decisions.")}</p></div>` : `<div class="nofc"><h3>${t("No spread forecast")}</h3><p>${t("This fire has no forecast. The map shows observed perimeters only.")}</p></div>`;
   const hs = d && d.hotspots;
-  $("#detail").innerHTML = `<button type="button" class="back" id="back">← All fires (Esc)</button>
-<h2 id="detail-name">${esc(label(f))}</h2><p class="muted">${esc(f.place || "")} · FEDS fire ${f.id}</p>
-${d ? containmentHtml(d.containment, zone) : ""}${sumHtml(f, d, g)}<button type="button" class="nav-open" data-nav-open><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z" fill="currentColor"/></svg>Navigate to this fire</button>${exposureHtml(f, d)}${fcHtml}
+  $("#detail").innerHTML = `<button type="button" class="back" id="back">${t("← All fires (Esc)")}</button>
+<h2 id="detail-name">${esc(label(f))}</h2><p class="muted">${esc(f.place || "")} · ${t("FEDS fire {id}", {id: f.id})}</p>
+${d ? containmentHtml(d.containment, zone) : ""}${sumHtml(f, d, g)}<button type="button" class="nav-open" data-nav-open><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z" fill="currentColor"/></svg>${t("Navigate to this fire")}</button>${exposureHtml(f, d)}${fcHtml}
 `;
-  $("#sources").innerHTML = `<details><summary>Data sources</summary><ul><li>Perimeters: NASA FEDS (VIIRS 375 m), ${when(f.perimeter_time, zone)}</li>
-<li>Hotspots: VIIRS S-NPP, NOAA-20, NOAA-21: ${hs ? `${num(hs.length)} detections in the 12 h to view time` : "none downloaded for this time"}</li>
-${fc ? `<li>Forecast: ELMFIRE + fire-history growth model · ${esc(fc.source || fc.model)}</li>` : ""}${d && d.containment ? "<li>Containment: NIFC WFIGS incident records</li>" : ""}<li id="nav-src"${nav.sourceText() ? "" : " hidden"}>${esc(nav.sourceText())}</li><li id="wind-src"${windSource ? "" : " hidden"}>${esc(windSource)}</li>${conditionSources()}${popOn ? "<li>Population: GHS-POP 2025, European Commission JRC (CC BY 4.0)</li>" : ""}<li>Map: Sentinel-2 cloudless 2024 (EOX); labels: Natural Earth; 3D terrain: AWS Terrain Tiles</li></ul></details>`;
+  $("#sources").innerHTML = `<details><summary>${t("Data sources")}</summary><ul><li>${t("Perimeters: NASA FEDS (VIIRS 375 m), {when}", {when: when(f.perimeter_time, zone)})}</li>
+<li>${t("Hotspots: VIIRS S-NPP, NOAA-20, NOAA-21: {x}", {x: hs ? t("{n} detections in the 12 h to view time", {n: num(hs.length)}) : t("none downloaded for this time")})}</li>
+${fc ? `<li>${t("Forecast: ELMFIRE + fire-history growth model · {src}", {src: esc(fc.source || fc.model)})}</li>` : ""}${d && d.containment ? `<li>${t("Containment: NIFC WFIGS incident records")}</li>` : ""}<li id="nav-src"${nav.sourceText() ? "" : " hidden"}>${esc(nav.sourceText())}</li><li id="wind-src"${windSource ? "" : " hidden"}>${esc(windSource)}</li>${conditionSources()}${popOn ? `<li>${t("Population: GHS-POP 2025, European Commission JRC (CC BY 4.0)")}</li>` : ""}<li>${t("Map: Sentinel-2 cloudless 2024 (EOX); labels: Natural Earth; 3D terrain: AWS Terrain Tiles")}</li></ul></details>`;
   $("#detail").hidden = false; $("#sources").hidden = false;
   weekLine(f).then((h) => { const p = $("#detail-name"); if (h && p && p.textContent === label(f) && !$("#weekline")) p.nextElementSibling.insertAdjacentHTML("afterend", h); }).catch(() => {});
   if (d) legendForecast(fc, d);
@@ -501,7 +503,7 @@ function setDetail(d) {
   }
   map.getSource("heads").setData(collection(heads));
   map.getSource("hot").setData(collection((d.hotspots || []).map((h) => ft({type: "Point", coordinates: [h[0], h[1]]}, {}))));
-  map.getSource("obs").setData(collection((d.observed_after || []).map((o) => ft(o.geometry, {hours: o.hours, label: `Observed ${short(o.time, zone)} (+${o.hours} h)`}))));
+  map.getSource("obs").setData(collection((d.observed_after || []).map((o) => ft(o.geometry, {hours: o.hours, label: t("Observed {time} (+{h} h)", {time: short(o.time, zone), h: o.hours})}))));
   applyView();
 }
 function clearDetail() {
@@ -572,7 +574,7 @@ function exposureHtml(f, d) {
   const x = exposure && exposure.fires[f.id];
   if (!x || !d || !d.forecast_upper || (at && at.time.slice(0, 10) !== "2026-08-02")) return "";
   const p = (n) => "~" + roundPeople(n).toLocaleString("en-US");
-  return `<p class="people">People inside: most likely ${p(x.likely)}, worst case ${p(x.worst)} <span class="muted">(GHS-POP 2025, ~1 km)</span></p>`;
+  return `<p class="people">${t("People inside: most likely {a}, worst case {b}", {a: p(x.likely), b: p(x.worst)})} <span class="muted">${t("(GHS-POP 2025, ~1 km)")}</span></p>`;
 }
 // Eric's next-day fire activity prediction (predictions.js), shown only for the dates it covers.
 let setWind = null, windSource = "";  // the wind file in use, listed under Data sources
@@ -583,10 +585,10 @@ function updateWind() {
   const flat = state.view !== "3d";
   $("#wind-level").disabled = !flat;
   setWind(flat ? state.wind : "off", at.time).then((note) => {
-    if (!flat) note = state.wind === "off" ? "" : "Wind is paused in 3D";
+    if (!flat) note = state.wind === "off" ? "" : t("Wind is paused in 3D");
     // Success ("GFS ...") goes to Data sources; only problems stay under the Wind selector.
     const ok = note.startsWith("GFS");
-    windSource = ok ? `Wind particles: ${note}` : "";
+    windSource = ok ? t("Wind particles: {note}", {note}) : "";
     $("#wind-note").textContent = ok ? "" : note;
     const li = $("#wind-src");
     if (li) { li.textContent = windSource; li.hidden = !windSource; }
@@ -595,7 +597,7 @@ function updateWind() {
 function updateActivity() {
   if (!map || !at) return;
   setActivity(map, {on: state.layers.activity, date: at.time.slice(0, 10), arm: state.arm, beforeId: "fires-fill"})
-    .then((note) => { $("#activity-note").textContent = note; }).catch(() => { $("#activity-note").textContent = "Predictions failed to load"; });
+    .then((note) => { $("#activity-note").textContent = note; }).catch(() => { $("#activity-note").textContent = t("Predictions failed to load"); });
 }
 
 // Observed perimeters only; forecast hours are a separate bar (fcStops).
@@ -623,9 +625,9 @@ function renderTimeline() {
   const zone = zoneOf(cur.fire), n = cur.stops.length;
   $("#stops").innerHTML = cur.stops.map((s, i) => {
     const pressed = state.mode === "step" && i === state.step;
-    const label = s.kind === "now" ? "Now" : short(s.time, zone);
+    const label = s.kind === "now" ? t("Now") : short(s.time, zone);
     const color = s.kind === "past" ? `color-mix(in srgb, ${PAST[0]}, ${PAST[1]} ${Math.round(100 * i / Math.max(1, n - 2))}%)` : RED;
-    return `<li class="stop ${s.kind}" style="--stop-color:${color}"><button type="button" data-step="${i}" aria-pressed="${pressed}" title="Observed ${when(s.time, zone)} · ${num(s.acres)} ac">${label}</button></li>`;
+    return `<li class="stop ${s.kind}" style="--stop-color:${color}"><button type="button" data-step="${i}" aria-pressed="${pressed}" title="${t("Observed {when} · {a} ac", {when: when(s.time, zone), a: num(s.acres)})}">${label}</button></li>`;
   }).join("");
   $("#tl-all").setAttribute("aria-pressed", state.mode !== "step");
   renderForecast();
@@ -636,18 +638,18 @@ function renderForecast() {
   if (!fc) return;
   const zone = zoneOf(cur.fire), stops = fcStops(fc);
   $("#fc-stops").innerHTML = [{hours: null}, ...stops].map((s, i) => {
-    const label = s.hours == null ? "Off" : `+${s.hours} h`, color = s.hours == null ? "transparent" : BANDS[Math.min(2, i - 1)];
-    const title = s.hours == null ? "Prediction off: show the fire as of the forecast issue time" : `${fc.bound ? "Most likely" : "Predicted"} by ${when(s.time, zone)} · +${num(s.acres)} ac`;
+    const label = s.hours == null ? t("Off") : `+${s.hours} h`, color = s.hours == null ? "transparent" : BANDS[Math.min(2, i - 1)];
+    const title = s.hours == null ? t("Prediction off: show the fire as of the forecast issue time") : t(fc.bound ? "Most likely by {when} · +{a} ac" : "Predicted by {when} · +{a} ac", {when: when(s.time, zone), a: num(s.acres)});
     return `<li class="stop" style="--stop-color:${color}"><button type="button" data-fc="${s.hours ?? "off"}" aria-pressed="${state.fc === s.hours}" title="${title}">${label}</button></li>`;
   }).join("");
   const s = stops.find((x) => x.hours === state.fc), obs = s && (cur.detail.observed_after || []).find((o) => o.hours === s.hours);
   const compare = $("#compare");
   compare.disabled = !obs;
-  compare.title = !s ? "Choose a forecast hour first" : obs ? `Draw the perimeter observed ${when(obs.time, zone)}` : `No perimeter mapped at ${when(s.time, zone)} (FEDS maps every 12 h)`;
+  compare.title = !s ? t("Choose a forecast hour first") : obs ? t("Draw the perimeter observed {when}", {when: when(obs.time, zone)}) : t("No perimeter mapped at {when} (FEDS maps every 12 h)", {when: when(s.time, zone)});
   compare.setAttribute("aria-pressed", state.compare && !!obs);
   const nowAcres = cur.detail.history[cur.detail.history.length - 1].acres;
-  $("#fc-read").innerHTML = !s ? "" : `<span>${fc.bound ? "Most likely" : "Predicted"} by ${short(s.time, zone)}: <b>+${num(s.acres)} ac</b></span>` +
-    (state.compare && obs ? `<span class="obs">Observed by ${short(obs.time, zone)}: <b>${obs.acres >= nowAcres ? "+" : "−"}${num(Math.abs(obs.acres - nowAcres))} ac</b></span>` : "");
+  $("#fc-read").innerHTML = !s ? "" : `<span>${t(fc.bound ? "Most likely by {time}:" : "Predicted by {time}:", {time: short(s.time, zone)})} <b>+${num(s.acres)} ${t("ac")}</b></span>` +
+    (state.compare && obs ? `<span class="obs">${t("Observed by {time}:", {time: short(obs.time, zone)})} <b>${obs.acres >= nowAcres ? "+" : "−"}${num(Math.abs(obs.acres - nowAcres))} ${t("ac")}</b></span>` : "");
 }
 function setStep(i, announce = true) {
   if (!cur || !cur.stops) return;
@@ -656,7 +658,7 @@ function setStep(i, announce = true) {
   const s = cur.stops[state.step];
   if (s.kind === "past") state.fc = null;  // a forecast starts from now, not from an earlier perimeter
   renderTimeline(); applyView();
-  if (announce) say(`${s.kind === "now" ? "Now" : "Observed"}, ${short(s.time, zoneOf(cur.fire))}, ${num(s.acres)} acres`);
+  if (announce) say(t(s.kind === "now" ? "Now, {time}, {a} acres" : "Observed, {time}, {a} acres", {time: short(s.time, zoneOf(cur.fire)), a: num(s.acres)}));
 }
 function setForecast(h) {
   if (!cur || !cur.detail || !cur.detail.forecast) return;
@@ -664,41 +666,41 @@ function setForecast(h) {
   if (h != null && state.mode === "step" && cur.stops[state.step].kind === "past") state.step = cur.stops.length - 1;
   renderTimeline(); applyView();
   const s = h != null && fcStops(cur.detail.forecast).find((x) => x.hours === h);
-  say(s ? `Predicted +${h} h, ${short(s.time, zoneOf(cur.fire))}, plus ${num(s.acres)} acres` : "Forecast off");
+  say(s ? t("Predicted +{h} h, {time}, plus {a} acres", {h, time: short(s.time, zoneOf(cur.fire)), a: num(s.acres)}) : t("Forecast off"));
 }
 
 const say = (msg) => { $("#announce").textContent = msg; };
 
-const metric = (n, unit, digits = 0) => Number.isFinite(n) ? n.toFixed(digits) + unit : "Unavailable";
+const metric = (n, unit, digits = 0) => Number.isFinite(n) ? n.toFixed(digits) + unit : t("Unavailable");
 function fuelName(code) {
-  if (!Number.isInteger(code)) return "Unavailable";
+  if (!Number.isInteger(code)) return t("Unavailable");
   const groups = [[101,109,"Grass"],[121,124,"Grass–shrub"],[141,149,"Shrub"],
     [161,165,"Timber–understory"],[181,189,"Timber litter"],[201,204,"Slash / blowdown"]];
   const group = groups.find(([lo,hi]) => code >= lo && code <= hi);
   const nonburnable = {91:"Urban / developed",92:"Snow / ice",93:"Agriculture",98:"Open water",99:"Barren"};
-  return (group?.[2] || nonburnable[code] || "Unclassified") + " (FBFM " + code + ")";
+  return t(group?.[2] || nonburnable[code] || "Unclassified") + " (FBFM " + code + ")";
 }
 // Conditions at the mapped fire center: one short line each; where they come from goes under Data sources.
 let wxSource = "";
-const conditionSources = () => `<li>Fuel: LANDFIRE LF2025 FBFM40 · Fire center</li><li id="wx-src"${wxSource ? "" : " hidden"}>${esc(wxSource)}</li>`;
+const conditionSources = () => `<li>${t("Fuel: LANDFIRE LF2025 FBFM40 · Fire center")}</li><li id="wx-src"${wxSource ? "" : " hidden"}>${esc(wxSource)}</li>`;
 function readConditions(f) {
   const active = () => state.fire === f.id;
-  for (const id of ["fuel","wind","weather"]) $("#"+id).textContent = "Loading…";
+  for (const id of ["fuel","wind","weather"]) $("#"+id).textContent = t("Loading…");
   $("#wx-time").textContent = ""; wxSource = "";
   const [lon,lat] = f.centroid;
   api("/identify/fuel?lon="+lon+"&lat="+lat).then(data => {
     if (active()) $("#fuel").textContent = fuelName(data.value);
-  }).catch(() => { if (active()) $("#fuel").textContent = "Unavailable"; });
+  }).catch(() => { if (active()) $("#fuel").textContent = t("Unavailable"); });
   api("/api/fires/"+f.id+"/weather?time="+encodeURIComponent(at.time)).then(wx => {
     if (!active()) return;
-    const zone = zoneOf(f), rain = Number.isFinite(wx.rain_mm) ? (wx.rain_mm > 0 ? `rain ${wx.rain_mm.toFixed(1)} mm` : "no rain") : "rain unavailable";
+    const zone = zoneOf(f), rain = Number.isFinite(wx.rain_mm) ? (wx.rain_mm > 0 ? t("rain {n} mm", {n: wx.rain_mm.toFixed(1)}) : t("no rain")) : t("rain unavailable");
     $("#wx-time").textContent = "· " + when(wx.time, zone).split(" · ")[0];
-    $("#wind").textContent = metric(wx.wind_mph," mph") + (Number.isFinite(wx.wind_from) && wx.wind_mph > 0 ? " from "+compass(wx.wind_from) : "") + " (10 m)";
-    $("#weather").textContent = metric(wx.temp_f," °F") + " · " + metric(wx.humidity,"% RH") + " · " + rain;
-    wxSource = `Weather: ${wx.source} · ${when(wx.time, zone)} · Fire center`;
+    $("#wind").textContent = metric(wx.wind_mph," "+t("mph")) + (Number.isFinite(wx.wind_from) && wx.wind_mph > 0 ? t(" from {dir}", {dir: compass(wx.wind_from)}) : "") + " (10 m)";
+    $("#weather").textContent = metric(wx.temp_f," °F") + " · " + (Number.isFinite(wx.humidity) ? t("{n}% RH", {n: wx.humidity.toFixed(0)}) : t("Unavailable")) + " · " + rain;
+    wxSource = t("Weather: {src} · {when} · Fire center", {src: t(wx.source), when: when(wx.time, zone)});
     const li = $("#wx-src");
     if (li) { li.textContent = wxSource; li.hidden = false; }
-  }).catch(() => { if (active()) { $("#wind").textContent = "Unavailable"; $("#weather").textContent = "Unavailable for this hour"; } });
+  }).catch(() => { if (active()) { $("#wind").textContent = t("Unavailable"); $("#weather").textContent = t("Unavailable for this hour"); } });
 }
 // Navigation (nav.js) replaces the old access-route box: the access point is its destination, a loaded dispatch
 // route is drawn and offered as a route option.
@@ -709,10 +711,10 @@ function parseRoute(value) {
   const points = geometry?.coordinates;
   if (geometry?.type !== "LineString" || !Array.isArray(points) || points.length < 2 || points.length > 20000 ||
       !points.every(p => Array.isArray(p) && p.length >= 2 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Math.abs(p[0]) <= 180 && Math.abs(p[1]) <= 85))
-    throw new Error("Choose a GeoJSON file containing one route LineString.");
+    throw new Error(t("Choose a GeoJSON file containing one route LineString."));
   const props = feature.properties || {};
-  if (props.fire_id != null && String(props.fire_id) !== String(state.fire)) throw new Error("This route belongs to another fire.");
-  return {type:"Feature",geometry:{type:"LineString",coordinates:points.map(p=>p.slice(0,2))},properties:{name:String(props.name || "Dispatch route").slice(0,120),fire_id:state.fire}};
+  if (props.fire_id != null && String(props.fire_id) !== String(state.fire)) throw new Error(t("This route belongs to another fire."));
+  return {type:"Feature",geometry:{type:"LineString",coordinates:points.map(p=>p.slice(0,2))},properties:{name:String(props.name || t("Dispatch route")).slice(0,120),fire_id:state.fire}};
 }
 function savedDispatch(provided) {
   let saved; try { saved = localStorage.getItem(routeKey()); } catch {}
@@ -754,7 +756,7 @@ $("#route-file").onchange = async e => {
   e.target.value = "";
   if (!file) return;
   try {
-    if (file.size > 2000000) throw new Error("Route file exceeds 2 MB.");
+    if (file.size > 2000000) throw new Error(t("Route file exceeds 2 MB."));
     const route = parseRoute(JSON.parse(await file.text()));
     if (!state.fire || routeKey() !== key) return;
     try { localStorage.setItem(key, JSON.stringify(route)); } catch {}
@@ -781,17 +783,17 @@ async function select(id, {fitMap = true} = {}) {
     if (d.forecast && state.fc == null) { const hs = d.forecast.hours; state.fc = hs.includes(12) ? 12 : hs[hs.length - 1]; }
     renderDetail(f, d); renderTimeline();
     if (map && map.getSource("fires")) setDetail(d);
-    say(`Selected ${label(f)}, ${num(f.acres)} acres. ${d.forecast ? "Spread forecast available." : "No spread forecast."}`);
+    say(t("Selected {name}, {a} acres.", {name: label(f), a: num(f.acres)}) + " " + t(d.forecast ? "Spread forecast available." : "No spread forecast."));
   } catch (e) {
     if (state.fire !== id) return;
-    $("#detail").insertAdjacentHTML("beforeend", `<p class="error" role="alert">Could not load fire details: ${esc(e.message)}</p>`);
+    $("#detail").insertAdjacentHTML("beforeend", `<p class="error" role="alert">${t("Could not load fire details: {err}", {err: esc(e.message)})}</p>`);
   }
 }
 function listSources() {
   if (!at) return;
-  $("#sources").innerHTML = `<details><summary>Data sources</summary><ul><li>Perimeters: NASA FEDS (VIIRS 375 m), ${when(at.time)}</li>
-<li>Fire names: NIFC WFIGS incidents, else county</li><li id="wind-src"${windSource ? "" : " hidden"}>${esc(windSource)}</li>
-<li>Map: Sentinel-2 cloudless 2024 (EOX); labels: Natural Earth; 3D terrain: AWS Terrain Tiles</li></ul></details>`;
+  $("#sources").innerHTML = `<details><summary>${t("Data sources")}</summary><ul><li>${t("Perimeters: NASA FEDS (VIIRS 375 m), {when}", {when: when(at.time)})}</li>
+<li>${t("Fire names: NIFC WFIGS incidents, else county")}</li><li id="wind-src"${windSource ? "" : " hidden"}>${esc(windSource)}</li>
+<li>${t("Map: Sentinel-2 cloudless 2024 (EOX); labels: Natural Earth; 3D terrain: AWS Terrain Tiles")}</li></ul></details>`;
   $("#sources").hidden = false;
 }
 function overview() {
@@ -801,7 +803,7 @@ function overview() {
   writeUrl(); renderList(); legendForecast(null); listSources();
   if (map && map.getSource("fires")) { clearDetail(); applyView(); }
   if (fires.length) fit(allBounds());
-  say("All fires");
+  say(t("All fires"));
 }
 
 // Rotation and tilt only make sense in 3D: in 2D the map stays north-up and flat, and the compass is hidden.
@@ -837,11 +839,13 @@ function setLabels(on) {
   for (const l of map.getStyle().layers) if (l.id.startsWith("lbl-")) map.setLayoutProperty(l.id, "visibility", on ? "visible" : "none");
 }
 
+const MAP_ZH = {"Map.Title": "地图", "NavigationControl.ZoomIn": "放大", "NavigationControl.ZoomOut": "缩小", "NavigationControl.ResetBearing": "拖动旋转地图,点击恢复正北",
+  "AttributionControl.ToggleAttribution": "显示数据署名", "ScaleControl.Feet": "英尺", "ScaleControl.Miles": "英里", "Marker.Title": "地图标记"};
 function initMap() {
-  if (!window.maplibregl) { showError("Map library failed to load"); return; }
+  if (!window.maplibregl) { showError(t("Map library failed to load")); return; }
   maplibregl.addProtocol("keyed", keyedTile);
   map = new maplibregl.Map({container: "map", style: style(), bounds: [[-125, 24], [-66, 50]], fitBoundsOptions: {padding: 40}, maxZoom: 20,
-    attributionControl: {compact: true}, maxPitch: 70, fadeDuration: reduced ? 0 : 300});
+    attributionControl: {compact: true}, maxPitch: 70, locale: lang === "zh" ? MAP_ZH : undefined, fadeDuration: reduced ? 0 : 300});
   window.opsMap = map; setWind = windLayer(map); allowRotation(state.view === "3d"); showPosition();
   if (at) fit(state.fire && byId.has(state.fire) ? fireBounds(byId.get(state.fire)) : allBounds());
   map.addControl(new maplibregl.NavigationControl({visualizePitch: true}), "top-right");
@@ -917,7 +921,7 @@ $("#timeline").addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
   if (b.dataset.step) setStep(+b.dataset.step);
-  else if (b.id === "tl-all") { state.mode = "progression"; renderTimeline(); applyView(); say("All observed perimeters"); }
+  else if (b.id === "tl-all") { state.mode = "progression"; renderTimeline(); applyView(); say(t("All observed perimeters")); }
 });
 $("#forecast").addEventListener("click", (e) => {
   const b = e.target.closest("button");
@@ -960,12 +964,12 @@ listReady.then((data) => {
   else if (map) { state.fire = null; fit(allBounds()); }
 }).catch((e) => {
   if (/No FEDS snapshot/.test(e.message)) return noOutlines(null);
-  showError("Could not load fires: " + e.message);
+  showError(t("Could not load fires: {err}", {err: e.message}));
 });
 // Days without FEDS perimeters (before 2026): say so, and map that day's satellite fire cells instead.
 function noOutlines(data) {
   const day = pageDay();
-  $("#count").innerHTML = `<span class="hint">No fire outlines for ${esc(day)} yet: perimeters start in ${firstFeds ? firstFeds.slice(0, 4) : "2026"}, and outlines for earlier years are being prepared. The map shows the satellite fire detections for that day.</span>`;
+  $("#count").innerHTML = `<span class="hint">${t("No fire outlines for {day} yet: perimeters start in {year}, and outlines for earlier years are being prepared. The map shows the satellite fire detections for that day.", {day: esc(day), year: firstFeds ? firstFeds.slice(0, 4) : "2026"})}</span>`;
   if (!data) { $("#list").innerHTML = ""; listSources && listSources(); }
   const show = () => fireHistory.showDay(day);
   firmsArchive(day);
@@ -983,7 +987,7 @@ async function firmsArchive(day) {
     n[fam] = (n[fam] || 0) + j.rows.length;
     for (const r of j.rows) feats.push({type: "Feature", geometry: {type: "Point", coordinates: [r[i("longitude")], r[i("latitude")]]}, properties: {frp: +r[i("frp")] || 0}});
   }
-  const note = feats.length ? `FIRMS archive (MODIS/VIIRS): ${Object.entries(n).map(([k, v]) => `${num(v)} ${k}`).join(", ")} detections, ${esc(prev)} to ${esc(day)} UTC. Colour = FRP: yellow under 10, orange 10-50, red 50-200, magenta over 200 MW.` : `No FIRMS archive data for ${esc(day)}.`;
+  const note = feats.length ? t("FIRMS archive (MODIS/VIIRS): {counts} detections, {prev} to {day} UTC. Colour = FRP: yellow under 10, orange 10-50, red 50-200, magenta over 200 MW.", {counts: Object.entries(n).map(([k, v]) => `${num(v)} ${k}`).join(", "), prev: esc(prev), day: esc(day)}) : t("No FIRMS archive data for {day}.", {day: esc(day)});
   $("#count").insertAdjacentHTML("beforeend", `<span class="hint"><br>${note}</span>`);
   if (!feats.length) return;
   while (!(map && map.getLayer("fires-fill"))) await new Promise((r) => setTimeout(r, 300));   // wait for the map's own layers

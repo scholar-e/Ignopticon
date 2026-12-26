@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="/technical/technical.css">
 </head>
 <body>
-<div class="fresh"><span class="wordmark">Ignopticon</span><nav><a href="/">Fire watch</a><a href="/history/">History</a><a href="/technical/" aria-current="page">Technical details</a></nav></div>
+<div class="fresh"><span class="wordmark">Ignopticon</span><nav><a href="/">Fire watch</a><a href="/history/">History</a><a href="/technical/" aria-current="page">Technical details</a><button type="button" id="lang-toggle">中文</button></nav></div>
 <main class="doc">
 <header class="top"><h1>Technical details</h1></header>
 <section class="card">
@@ -124,5 +124,13 @@
   <p>Built by team <b>Babylonian Belugas</b> for NASA Space Apps 2026.</p>
 </section>
 </main>
+<script type="module">
+import {lang} from "../ops/i18n.js";
+// The Chinese text of this page is a separate copy (zh.html): update it together with the English above.
+if (lang === "zh") fetch("/technical/zh.html").then((r) => r.ok ? r.text() : Promise.reject(r.status)).then((html) => {
+  document.querySelector("main").innerHTML = html;
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+});
+</script>
 </body>
 </html>

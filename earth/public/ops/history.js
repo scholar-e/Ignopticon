@@ -4,14 +4,14 @@
 //   or against the median of the same month over all years; click a month to see its busiest day on the map.
 // - Map layer: one day's 0.1 degree cells for one product, coloured by activity; unobserved cells are left clear.
 // - CSV: monthly calendar, or daily values, for the area and product.
+import {t, lang, MONTHS} from "./i18n.js";
 const PRODUCTS = {
-  harmonized: {label: "Harmonized (VIIRS-equivalent)", short: "Harmonized"},
-  MOD14A1: {label: "MODIS Terra (raw)", short: "MODIS Terra"},
-  MYD14A1: {label: "MODIS Aqua (raw)", short: "MODIS Aqua"},
-  VNP14A1: {label: "VIIRS S-NPP (raw)", short: "VIIRS S-NPP"},
-  VJ114A1: {label: "VIIRS NOAA-20 (raw)", short: "VIIRS NOAA-20"},
+  harmonized: {label: t("Harmonized (VIIRS-equivalent)"), short: t("Harmonized")},
+  MOD14A1: {label: t("MODIS Terra (raw)"), short: "MODIS Terra"},
+  MYD14A1: {label: t("MODIS Aqua (raw)"), short: "MODIS Aqua"},
+  VNP14A1: {label: t("VIIRS S-NPP (raw)"), short: "VIIRS S-NPP"},
+  VJ114A1: {label: t("VIIRS NOAA-20 (raw)"), short: "VIIRS NOAA-20"},
 };
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 // Sequential (low = dark ember, high = pale gold) and diverging (below median blue, above red) ramps.
 const SEQ = [[42, 36, 33], [110, 42, 24], [178, 54, 22], [232, 98, 32], [250, 160, 60], [255, 222, 140]];
 const DIV = [[60, 120, 200], [130, 170, 220], [200, 205, 212], [235, 150, 110], [215, 60, 45]];
@@ -37,13 +37,13 @@ export function createHistory(ctx) {
   function collapse(on) {
     $("#hist").classList.toggle("min", on);
     $("#hist-min").setAttribute("aria-expanded", String(!on));
-    $("#hist-min").textContent = on ? "Show calendar" : "Hide calendar";
+    $("#hist-min").textContent = t(on ? "Show calendar" : "Hide calendar");
   }
   async function open(opts = {}) {
     if (opts.pick) { pickDay = opts.pick; openMonth = pickDay.slice(0, 7); }
     $("#hist").hidden = false; collapse(false);
     const idx = await getIndex();
-    if (!idx) { $("#hist-body").innerHTML = `<p class="hist-msg">Daily fire layers are not available on this server.</p>`; return; }
+    if (!idx) { $("#hist-body").innerHTML = `<p class="hist-msg">${t("Daily fire layers are not available on this server.")}</p>`; return; }
     const sel = $("#hist-product");
     sel.innerHTML = Object.keys(PRODUCTS).filter((p) => idx.products[p]).map((p) =>
       `<option value="${p}">${PRODUCTS[p].label} · ${idx.products[p].first.slice(0, 4)}–${idx.products[p].last.slice(0, 4)}</option>`).join("");
@@ -55,22 +55,22 @@ export function createHistory(ctx) {
     const f = ctx.getFire(), m = ctx.getMap();
     if (f) {  // a selected fire: its surroundings, at least 1 degree across, where history is meaningful
       const [w, s, e, n] = f.bbox, cx = (w + e) / 2, cy = (s + n) / 2, hw = Math.max(0.5, (e - w) / 2 + 0.3), hh = Math.max(0.5, (n - s) / 2 + 0.3);
-      box = [cx - hw, cy - hh, cx + hw, cy + hh]; boxLabel = `around ${f.name || "the selected fire"}`;
+      box = [cx - hw, cy - hh, cx + hw, cy + hh]; boxLabel = t("around {name}", {name: f.name || t("the selected fire")});
     } else if (m) {
-      const b = m.getBounds(); box = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()]; boxLabel = "in the map view";
-    } else { box = [-125, 24, -66, 50]; boxLabel = "lower 48"; }
+      const b = m.getBounds(); box = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()]; boxLabel = t("in the map view");
+    } else { box = [-125, 24, -66, 50]; boxLabel = t("lower 48"); }
     load();
   }
   async function load() {
     const mine = ++loading;
-    $("#hist-body").innerHTML = `<p class="hist-msg">Summing ${PRODUCTS[product].short} days ${boxLabel}…</p>`;
+    $("#hist-body").innerHTML = `<p class="hist-msg">${t("Summing {product} days {area}…", {product: PRODUCTS[product].short, area: boxLabel})}</p>`;
     try {
       const q = new URLSearchParams({product, west: box[0], south: box[1], east: box[2], north: box[3]});
       const r = await fetch(`/api/history?${q}`), d = await r.json();
       if (!r.ok) throw new Error(d.error);
       if (mine !== loading) return;
       data = d; daily = null; drawBox(); render(); if (openMonth) showMonth(openMonth);
-    } catch (e) { if (mine === loading) $("#hist-body").innerHTML = `<p class="hist-msg error">Could not load history: ${esc(e.message)}</p>`; }
+    } catch (e) { if (mine === loading) $("#hist-body").innerHTML = `<p class="hist-msg error">${t("Could not load history: {err}", {err: esc(e.message)})}</p>`; }
   }
   function render() {
     const byYm = new Map(data.months.map(([ym, v, n]) => [ym, {v, n}]));
@@ -88,19 +88,19 @@ export function createHistory(ctx) {
       else {
         const med = median[m], ratio = med > 0 ? x.v / med : x.v > 0 ? 4 : 1;
         bg = rgb(ramp(DIV, 0.5 + Math.max(-0.5, Math.min(0.5, Math.log2(Math.max(ratio, 1 / 16)) / 4))));
-        label = med > 0 ? `${Math.round(ratio * 100)}%` : x.v > 0 ? "new" : "–";
+        label = med > 0 ? `${Math.round(ratio * 100)}%` : x.v > 0 ? t("new") : "–";
       }
-      const tip = `${MONTHS[m]} ${y}: ${fmt(x.v)} ${data.unit}${mode === "anomaly" ? ` (median ${fmt(median[m])})` : ""}${x.n < 28 ? ` · ${x.n} days of data` : ""}`;
+      const tip = `${lang === "zh" ? `${y}年${MONTHS[m]}` : `${MONTHS[m]} ${y}`}: ${fmt(x.v)} ${t(data.unit)}${mode === "anomaly" ? ` ${t("(median {v})", {v: fmt(median[m])})}` : ""}${x.n < 28 ? ` · ${t("{n} days of data", {n: x.n})}` : ""}`;
       return `<td><button type="button" data-ym="${ym}"${ym === openMonth ? ' aria-current="true"' : ""} style="background:${bg}" title="${esc(tip)}" aria-label="${esc(tip)}"><span>${label}</span></button></td>`;
     };
     $("#hist-body").innerHTML = `<div class="hist-scroll"><table class="hist-cal ${mode}"><thead><tr><th></th>${MONTHS.map((m) => `<th>${m}</th>`).join("")}</tr></thead><tbody>
 ${years.map((y) => `<tr><th>${y}</th>${MONTHS.map((_, m) => cell(y, m)).join("")}</tr>`).join("")}
-${mode === "anomaly" ? `<tr class="med"><th>Median</th>${median.map((v) => `<td>${fmt(v)}</td>`).join("")}</tr>` : ""}
+${mode === "anomaly" ? `<tr class="med"><th>${t("Median")}</th>${median.map((v) => `<td>${fmt(v)}</td>`).join("")}</tr>` : ""}
 </tbody></table></div>
 <div class="hist-legend">${mode === "total"
-      ? `<span>Less</span><i style="background:linear-gradient(90deg,${SEQ.map(rgb).join(",")})"></i><span>More</span>`
-      : `<span>Below median</span><i style="background:linear-gradient(90deg,${DIV.map(rgb).join(",")})"></i><span>Above</span>`}
-<span class="hist-note">Pick a month, then a day, to open that date.</span></div>`;
+      ? `<span>${t("Less")}</span><i style="background:linear-gradient(90deg,${SEQ.map(rgb).join(",")})"></i><span>${t("More")}</span>`
+      : `<span>${t("Below median")}</span><i style="background:linear-gradient(90deg,${DIV.map(rgb).join(",")})"></i><span>${t("Above")}</span>`}
+<span class="hist-note">${t("Pick a month, then a day, to open that date.")}</span></div>`;
   }
 
   // ---- Day strip: the days of one month, shaded by that day's activity; a day opens that date ----
@@ -109,7 +109,7 @@ ${mode === "anomaly" ? `<tr class="med"><th>Median</th>${median.map((v) => `<td>
     for (const b of document.querySelectorAll(".hist-cal [data-ym]")) b.toggleAttribute("aria-current", b.dataset.ym === ym);
     const el = $("#hist-days"); el.hidden = false;
     if (!daily) {
-      el.innerHTML = `<p class="hist-msg">Loading days…</p>`;
+      el.innerHTML = `<p class="hist-msg">${t("Loading days…")}</p>`;
       const q = new URLSearchParams({product, west: box[0], south: box[1], east: box[2], north: box[3], daily: 1});
       const d = await fetch(`/api/history?${q}`).then((r) => r.json());
       daily = new Map(d.days || []);
@@ -118,10 +118,10 @@ ${mode === "anomaly" ? `<tr class="med"><th>Median</th>${median.map((v) => `<td>
     const days = Array.from({length: n}, (_, i) => `${ym}-${String(i + 1).padStart(2, "0")}`);
     const max = Math.max(1, ...days.map((d) => daily.get(d) || 0));
     const lead = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
-    el.innerHTML = `<div class="hd-head"><b>${MONTHS[m - 1]} ${y}</b><span>${esc(PRODUCTS[product].short)} · ${esc(boxLabel)} · pick a day</span></div>
-<div class="hd-grid">${["S", "M", "T", "W", "T", "F", "S"].map((w) => `<span class="hd-w">${w}</span>`).join("")}${"<span></span>".repeat(lead)}
+    el.innerHTML = `<div class="hd-head"><b>${lang === "zh" ? `${y}年${MONTHS[m - 1]}` : `${MONTHS[m - 1]} ${y}`}</b><span>${esc(PRODUCTS[product].short)} · ${esc(boxLabel)} · ${t("pick a day")}</span></div>
+<div class="hd-grid">${(lang === "zh" ? [..."日一二三四五六"] : ["S", "M", "T", "W", "T", "F", "S"]).map((w) => `<span class="hd-w">${w}</span>`).join("")}${"<span></span>".repeat(lead)}
 ${days.map((d) => { const v = daily.get(d) || 0, c = v ? ramp(SEQ, Math.log1p(v) / Math.log1p(max)) : [30, 32, 34];
-      return `<button type="button" data-day="${d}" style="background:${rgb(c)}"${d === pickDay ? ' aria-current="date"' : ""} title="${d}: ${fmt(v)} ${esc(data.unit)}"><span>${+d.slice(8)}</span></button>`; }).join("")}</div>`;
+      return `<button type="button" data-day="${d}" style="background:${rgb(c)}"${d === pickDay ? ' aria-current="date"' : ""} title="${d}: ${fmt(v)} ${esc(t(data.unit))}"><span>${+d.slice(8)}</span></button>`; }).join("")}</div>`;
   }
 
   // ---- Map layer ----
@@ -135,7 +135,7 @@ ${days.map((d) => { const v = daily.get(d) || 0, c = v ? ramp(SEQ, Math.log1p(v)
       if (alt) { product = alt; if ($("#hist-product").options.length) $("#hist-product").value = alt; }
     }
     const img = new Image(); img.src = `/data/history/${product}/${date}.png`;
-    try { await img.decode(); } catch { $("#hist-daynote").textContent = `No ${PRODUCTS[product].short} layer for ${date}.`; hideDay(); return; }
+    try { await img.decode(); } catch { $("#hist-daynote").textContent = t("No {product} layer for {date}.", {product: PRODUCTS[product].short, date}); hideDay(); return; }
     const src = Object.assign(document.createElement("canvas"), {width: g.cols, height: g.rows}).getContext("2d");
     src.drawImage(img, 0, 0);
     const d = src.getImageData(0, 0, g.cols, g.rows).data;
@@ -165,7 +165,7 @@ ${days.map((d) => { const v = daily.get(d) || 0, c = v ? ramp(SEQ, Math.log1p(v)
       map.addLayer({id: "hist-day", type: "raster", source: "hist-day", paint: {"raster-resampling": "nearest", "raster-opacity": 0.9}}, "fires-fill");
     }
     map.setLayoutProperty("hist-day", "visibility", "visible");
-    $("#hist-daynote").textContent = `${PRODUCTS[product].short}, ${date}: ${fires.toLocaleString("en-US")} cells with fire${product === "harmonized" ? " (p ≥ 0.05)" : ""}; clear where not observed.`;
+    $("#hist-daynote").textContent = t("{product}, {date}: {n} cells with fire{p}; clear where not observed.", {product: PRODUCTS[product].short, date, n: fires.toLocaleString("en-US"), p: product === "harmonized" ? " (p ≥ 0.05)" : ""});
     $("#hist-clear").hidden = false;
   }
   function hideDay() {

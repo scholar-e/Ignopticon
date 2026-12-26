@@ -14,6 +14,8 @@
 // - Starts outside the routing area: an online road route toward the fire (/api/longroute) is joined to the
 //   on-device search, which may leave it at any of its junctions more than 10 km from the fire.
 
+import {t} from "./i18n.js";
+
 const CELL_COVERED = 2, CELL_MARGINAL = 1, NO_DATA = 255;
 const NEAR_FIRE_M = 5000, HOT_BUFFER_M = 500, BAND_PENALTY = 4, PARK_S = 60, XC_MAX_M = 1000, XC_FACTOR = 0.6;
 const F_WALK = 1, F_PRIVATE = 2, F_GATE = 4, F_4X4 = 8, F_TRAIL = 16, F_ONEWAY = 32;
@@ -39,8 +41,8 @@ const metres = (lon0, lat0, lon1, lat1) => {
   return 12742000 * Math.asin(Math.sqrt(Math.min(1, a)));
 };
 const tobler = (slope) => 6000 * Math.exp(-3.5 * Math.abs(Math.max(-1, Math.min(1, slope)) + 0.05)) / 3600;  // m/s, slope capped at 45 degrees
-const fmtMin = (s) => s < 3600 ? `${Math.max(1, Math.round(s / 60))} min` : `${Math.floor(s / 3600)} h ${Math.round(s % 3600 / 60)} min`;
-const fmtMi = (m) => { const v = m / 1609.344; if (m < 160) return `${Math.max(10, Math.round(m * 3.28084 / 10) * 10)} ft`; return v < 10 ? v.toFixed(1) + " mi" : Math.round(v) + " mi"; };
+const fmtMin = (s) => s < 3600 ? `${Math.max(1, Math.round(s / 60))} ${t("min")}` : t("{h} h {m} min", {h: Math.floor(s / 3600), m: Math.round(s % 3600 / 60)});
+const fmtMi = (m) => { const v = m / 1609.344; if (m < 160) return `${Math.max(10, Math.round(m * 3.28084 / 10) * 10)} ${t("ft")}`; return `${v < 10 ? v.toFixed(1) : Math.round(v)} ${t("mi")}`; };
 
 // Binary min-heap of (key, value) on typed arrays.
 class Heap {
@@ -76,7 +78,7 @@ export function createNav(ctx) {
   // ---------- Package ----------
   async function load(fire) {
     pkgFor = fire.id; pkg = null; hz = null;
-    status(""); note("Loading route data…");
+    status(""); note(t("Loading route data…"));
     try {
       const t0 = performance.now();
       const r = await fetch(`/data/nav/${fire.id}.json`);
@@ -93,11 +95,11 @@ export function createNav(ctx) {
       buildAdjacency();
       repeaters = loadRepeaters();
       const s = performance.now() - t0;
-      note(""); status(`Navigation: roads and trails © OpenStreetMap contributors; route data prepared for the ${raw.fire.snapshot.slice(5, 16).replace("T", " ")}Z perimeter; cell coverage SPLAT! estimates from FCC tower sites`);
+      note(""); status(t("Navigation: roads and trails © OpenStreetMap contributors; route data prepared for the {time}Z perimeter; cell coverage SPLAT! estimates from FCC tower sites", {time: raw.fire.snapshot.slice(5, 16).replace("T", " ")}));
       if (ctx.getDetail()) prepareHazards(ctx.getDetail());
     } catch (e) {
       if (pkgFor !== fire.id) return;
-      note(e.message === "missing" ? "Navigation is not prepared for this fire yet." : `Route data unavailable: ${e.message}`);
+      note(e.message === "missing" ? t("Navigation is not prepared for this fire yet.") : t("Route data unavailable: {err}", {err: e.message}));
     }
     render();
   }
@@ -366,21 +368,21 @@ export function createNav(ctx) {
   }
 
   async function findRoutes(quiet) {
-    if (!pkg || !hz) return say && say("Route data is still loading");
-    if (!start) return note("Set a start point first (your location, or Set on map).");
+    if (!pkg || !hz) return say && say(t("Route data is still loading"));
+    if (!start) return note(t("Set a start point first (your location, or Set on map)."));
     let long = null;
     if (!inArea(...start)) {
-      if (!quiet) note("Finding a road route to the fire area…");
+      if (!quiet) note(t("Finding a road route to the fire area…"));
       long = await longRoute();
       if (!long) return handOff();
     }
     if (!dest) {
       dest = suggestDestination(start, long); destSuggested = true;
-      if (!dest) return note("No reachable point found 0.5–2.5 km outside the fire. Pick a destination on the map.");
+      if (!dest) return note(t("No reachable point found 0.5–2.5 km outside the fire. Pick a destination on the map."));
     }
     const t0 = performance.now(), results = [];
     for (const lambda of LAMBDAS) { const r = trace(search(start, dest, lambda, long), start, dest, long); if (r) results.push(r); }
-    if (!results.length) { routes = []; chosen = null; render(); return note("No route found within the routing area. Try Drive + walk, allow rough roads, or move the destination."); }
+    if (!results.length) { routes = []; chosen = null; render(); return note(t("No route found within the routing area. Try Drive + walk, allow rough roads, or move the destination.")); }
     const fastest = results[0], cap = fastest.time * 1.5;
     const best = results.filter((r) => r.time <= cap).reduce((p, q) => q.keyCost < p.keyCost - 1e-6 ? q : p, fastest);
     // Best coverage is always listed; when it can't beat the fastest by a minute it is the fastest route itself.
@@ -388,7 +390,7 @@ export function createNav(ctx) {
     routes = [{...(same ? fastest : best), id: "cover", label: "Best coverage", same}, {...fastest, id: "fast", label: "Fastest"}];
     const dr = evaluateDispatch(); if (dr) routes.push(dr);
     chosen = chosen && routes.find((r) => r.id === chosen.id) || routes[0];
-    note(same && !quiet ? "No route within 1.5× the fastest time has at least 1 min less without coverage, so Best coverage is the same route." : "");
+    note(same && !quiet ? t("No route within 1.5× the fastest time has at least 1 min less without coverage, so Best coverage is the same route.") : "");
     if (!quiet) showCoverage(true);  // dead zones show with the routes, not only once navigation starts
     performance.mark("nav-routed"); console.log(`routes in ${Math.round(performance.now() - t0)} ms`);
     render();
@@ -429,7 +431,7 @@ export function createNav(ctx) {
     r.coords.forEach(([x, y], i) => { const d = metres(start[0], start[1], x, y); if (d < best) { best = d; vi = i; } });
     if (best > 2000) return null;
     const t0 = best / (30 / 3.6) - r.t[vi];
-    return {...r, provider: r.provider + " (saved)", coords: [start, ...r.coords.slice(vi)], t: [0, ...r.t.slice(vi).map((v) => v + t0)]};
+    return {...r, provider: r.provider + t(" (saved)"), coords: [start, ...r.coords.slice(vi)], t: [0, ...r.t.slice(vi).map((v) => v + t0)]};
   }
   const bboxOf = (cs) => cs.reduce((b, [x, y]) => [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)], [Infinity, Infinity, -Infinity, -Infinity]);
   function handOff() {
@@ -439,9 +441,9 @@ export function createNav(ctx) {
       return i0 < 0 ? null : [pkg.lon[i0], pkg.lat[i0]];
     })();
     routes = []; chosen = null; render();
-    if (!entry) return note("You are outside this fire's routing area.");
+    if (!entry) return note(t("You are outside this fire's routing area."));
     const url = "https://www.google.com/maps/dir/?" + new URLSearchParams({api: 1, origin: `${start[1]},${start[0]}`, destination: `${entry[1]},${entry[0]}`, travelmode: "driving"});
-    note(`You are outside this fire's routing area (about 50 km around it) and no online road route could be found (offline, or too far). <a href="${url}" target="_blank" rel="noopener noreferrer">Drive to the entry point in Google Maps ↗</a>, then switch back here.`, true);
+    note(`${t("You are outside this fire's routing area (about 50 km around it) and no online road route could be found (offline, or too far).")} <a href="${url}" target="_blank" rel="noopener noreferrer">${t("Drive to the entry point in Google Maps ↗")}</a>${t(", then switch back here.")}`, true);
   }
 
   // ---------- Repeaters ----------
@@ -492,7 +494,7 @@ export function createNav(ctx) {
   }
   function addRepeater(lon, lat) {
     const p = PRESETS[$("#nav-preset").value] || PRESETS.vhf;
-    const r = estimate({id: Date.now(), name: $("#nav-rname").value.trim() || p.name, lon, lat,
+    const r = estimate({id: Date.now(), name: $("#nav-rname").value.trim() || t(p.name), lon, lat,
       mast: +$("#nav-mast").value || p.mast, freq: +$("#nav-freq").value || p.freq, watts: +$("#nav-watts").value || p.watts});
     repeaters.push(r); saveRepeaters(); applyCoverage(); render(); refine(r);
   }
@@ -602,26 +604,26 @@ export function createNav(ctx) {
     }
     return out;
   }
-  const stagesHtml = (r) => r.estimated ? "" : `<span class="rt-legs">${stages(r).map((S) => `<b>${S.kind}</b> ${fmtMi(S.dist)} <i>(${fmtMin(S.time)})</i>`).join(" → ")}</span>`;
+  const stagesHtml = (r) => r.estimated ? "" : `<span class="rt-legs">${stages(r).map((S) => `<b>${t(S.kind)}</b> ${fmtMi(S.dist)} <i>(${fmtMin(S.time)})</i>`).join(" → ")}</span>`;
   function render() {
     const p = $("#navpanel"); if (!p) return;
     const fromIn = $("#nav-from-in"), toIn = $("#nav-to-in");
-    if (document.activeElement !== fromIn) fromIn.value = picking === "start" ? "Tap the map…" : !start ? (startManual ? "" : gpsFailed ? "Current location (GPS unavailable)" : "Current location (waiting for GPS)") :
-      startManual ? `${start[1].toFixed(5)}, ${start[0].toFixed(5)}` : `Current location (±${Math.round(startAcc || 0)} m)`;
-    if (document.activeElement !== toIn) toIn.value = picking === "dest" ? "Tap the map…" : !dest || destSuggested ? "Recommended spot (just outside the fire)" : `${dest[1].toFixed(5)}, ${dest[0].toFixed(5)}`;
+    if (document.activeElement !== fromIn) fromIn.value = picking === "start" ? t("Tap the map…") : !start ? (startManual ? "" : t(gpsFailed ? "Current location (GPS unavailable)" : "Current location (waiting for GPS)")) :
+      startManual ? `${start[1].toFixed(5)}, ${start[0].toFixed(5)}` : t("Current location (±{m} m)", {m: Math.round(startAcc || 0)});
+    if (document.activeElement !== toIn) toIn.value = picking === "dest" ? t("Tap the map…") : !dest || destSuggested ? t("Recommended spot (just outside the fire)") : `${dest[1].toFixed(5)}, ${dest[0].toFixed(5)}`;
     for (const b of document.querySelectorAll("[data-navmode]")) b.setAttribute("aria-pressed", b.dataset.navmode === mode);
     $("#nav-4x4").checked = allow4x4;
     $("#nav-add-rptr").setAttribute("aria-pressed", picking === "repeater");
     $("#nav-rform").hidden = picking !== "repeater";
-    $("#nav-repeaters").innerHTML = repeaters.map((r) => `<li><span>${esc(r.name)} · ${r.mast} m · ${r.freq} MHz · ${r.watts} W <small>(${esc(r.source || "")})</small></span><button type="button" data-delrptr="${r.id}" aria-label="Remove ${esc(r.name)}">Remove</button></li>`).join("");
+    $("#nav-repeaters").innerHTML = repeaters.map((r) => `<li><span>${esc(r.name)} · ${r.mast} m · ${r.freq} MHz · ${r.watts} W <small>(${esc(t(r.source || ""))})</small></span><button type="button" data-delrptr="${r.id}" aria-label="${t("Remove {name}", {name: esc(r.name)})}">${t("Remove")}</button></li>`).join("");
     $("#nav-routes").innerHTML = routes.map((r) => {
-      const warn = [r.gates && `${r.gates} gate${r.gates > 1 ? "s" : ""} (may be locked)`, r.restricted && "private or restricted road", r.rough && "rough 4×4 track",
-        r.xc >= 50 && `${fmtMi(r.xc)} off-trail`, r.band && "crosses the +6 h forecast area", r.blocked && "passes near the active fire edge", r.estimated && "time estimated at 30 km/h",
-        r.same && "same route as Fastest", r.road && `first ${fmtMi(r.road.dist)} on a ${r.road.provider} road route (no fire or coverage check there)`].filter(Boolean);
+      const warn = [r.gates && t("{n} gate(s) (may be locked)", {n: r.gates}), r.restricted && t("private or restricted road"), r.rough && t("rough 4×4 track"),
+        r.xc >= 50 && t("{d} off-trail", {d: fmtMi(r.xc)}), r.band && t("crosses the +6 h forecast area"), r.blocked && t("passes near the active fire edge"), r.estimated && t("time estimated at 30 km/h"),
+        r.same && t("same route as Fastest"), r.road && t("first {d} on a {p} road route (no fire or coverage check there)", {d: fmtMi(r.road.dist), p: r.road.provider})].filter(Boolean);
       return `<li><button type="button" class="rt rt-${r.id}" data-route="${r.id}" aria-pressed="${r === chosen}">
-<span class="rt-head"><b>${r.label}</b><span>${fmtMin(r.time)} · ${fmtMi(r.dist)}</span></span>
+<span class="rt-head"><b>${t(r.label)}</b><span>${fmtMin(r.time)} · ${fmtMi(r.dist)}</span></span>
 ${stagesHtml(r)}
-<span class="rt-cov">${fmtMin(r.none + r.marg)} without coverage near the fire${r.marg >= 30 ? ` (${fmtMin(r.marg)} marginal)` : ""} · ${fmtMin(r.noneAll)} ${r.road ? "in the fire area" : "on the whole trip"}</span>
+<span class="rt-cov">${t("{t} without coverage near the fire", {t: fmtMin(r.none + r.marg)})}${r.marg >= 30 ? ` ${t("({t} marginal)", {t: fmtMin(r.marg)})}` : ""} · ${t(r.road ? "{t} in the fire area" : "{t} on the whole trip", {t: fmtMin(r.noneAll)})}</span>
 ${warn.length ? `<span class="rt-warn">${warn.join(" · ")}</span>` : ""}</button></li>`;
     }).join("");
     $("#nav-start").hidden = !chosen || !!navigating;
@@ -631,11 +633,11 @@ ${warn.length ? `<span class="rt-warn">${warn.join(" · ")}</span>` : ""}</butto
   // ---------- Navigating ----------
   function startNav() {
     if (!chosen) return;
-    alertBox(ADVISORY, [["OK", () => { alertBox(); }]]);
+    alertBox(t(ADVISORY), [[t("OK"), () => { alertBox(); }]]);
     navigating = {route: chosen, startedAt: Date.now(), cum: cumulative(chosen.coords), stages: stageEnds(chosen)};
     showCoverage(true); $("#navbar").hidden = false; render(); updateNav();
     clearInterval(refreshTimer); refreshTimer = setInterval(checkFireData, 10 * 60e3);
-    say(`Navigating: ${chosen.label}, ${fmtMin(chosen.time)}`);
+    say(t("Navigating: {label}, {time}", {label: t(chosen.label), time: fmtMin(chosen.time)}));
   }
   function endNav() {
     navigating = null; clearInterval(refreshTimer); $("#navbar").hidden = true; alertBox(); offSince = 0;
@@ -649,7 +651,7 @@ ${warn.length ? `<span class="rt-warn">${warn.join(" · ")}</span>` : ""}</butto
     const k = st.findIndex((S) => at < S.end - 5); if (k < 0) return "";
     const S = st[k], N = st[k + 1], verb = {Drive: "Driving", Walk: "Walking", "Off-trail": "Off-trail on foot"}[S.kind];
     const next = N && {Drive: "drive", Walk: S.kind === "Drive" ? "park and walk" : "walk on the trail", "Off-trail": "leave the trail"}[N.kind];
-    return N ? `${verb} · ${next} in ${fmtMi(S.end - at)}` : `${verb} · ${fmtMi(S.end - at)} to the destination`;
+    return N ? t("{verb} · {next} in {d}", {verb: t(verb), next: t(next), d: fmtMi(S.end - at)}) : t("{verb} · {d} to the destination", {verb: t(verb), d: fmtMi(S.end - at)});
   }
   function cumulative(cs) { const out = [0]; for (let i = 1; i < cs.length; i++) out.push(out[i - 1] + metres(...cs[i - 1], ...cs[i])); return out; }
   function updateNav() {
@@ -668,12 +670,12 @@ ${warn.length ? `<span class="rt-warn">${warn.join(" · ")}</span>` : ""}</butto
     for (let i = 0; i < cs.length; i++) {
       if (cum[i] < at) continue;
       const k = cellIndex(cs[i][0], cs[i][1]);
-      if (k >= 0 && hz.toFire[k] <= NEAR_FIRE_M && hz.cls[k] === 0) { next = `No coverage in ${fmtMi(cum[i] - at)}`; break; }
+      if (k >= 0 && hz.toFire[k] <= NEAR_FIRE_M && hz.cls[k] === 0) { next = t("No coverage in {d}", {d: fmtMi(cum[i] - at)}); break; }
     }
-    $("#nb-left").textContent = `${fmtMin(route.time * frac)} · ${fmtMi(left)} left`;
+    $("#nb-left").textContent = t("{time} · {d} left", {time: fmtMin(route.time * frac), d: fmtMi(left)});
     $("#nb-leg").textContent = left < 30 ? "" : stageText(navigating.stages, at);
-    $("#nb-next").textContent = left < 30 ? "Arrived" : next || "Coverage ahead near the fire";
-    if (best > 50) { offSince = offSince || Date.now(); if (Date.now() - offSince > 20000 && !$("#navalert").dataset.kind) alertBox("You're off route.", [["Reroute", reroute], ["Dismiss", () => alertBox()]], "off"); }
+    $("#nb-next").textContent = left < 30 ? t("Arrived") : next || t("Coverage ahead near the fire");
+    if (best > 50) { offSince = offSince || Date.now(); if (Date.now() - offSince > 20000 && !$("#navalert").dataset.kind) alertBox(t("You're off route."), [[t("Reroute"), reroute], [t("Dismiss"), () => alertBox()]], "off"); }
     else { offSince = 0; if ($("#navalert").dataset.kind === "off") alertBox(); }
   }
   async function reroute() { alertBox(); const keep = chosen && chosen.id; await findRoutes(true); chosen = routes.find((r) => r.id === keep) || routes[0]; if (navigating && chosen) navigating = {...navigating, route: chosen, cum: cumulative(chosen.coords), stages: stageEnds(chosen)}; render(); updateNav(); }
@@ -684,7 +686,7 @@ ${warn.length ? `<span class="rt-warn">${warn.join(" · ")}</span>` : ""}</butto
       if (!d.snapshot || d.snapshot === hz.snapshot) return;
       prepareHazards(d);
       const k = cellIndex(dest[0], dest[1]), hit = navigating.route.coords.some(([x, y]) => { const c = cellIndex(x, y); return c >= 0 && hz.blocked[c]; });
-      if (hit || (k >= 0 && (hz.band[k] || hz.blocked[k]))) alertBox("New fire data: the active edge or forecast now affects your route or destination.", [["Reroute", reroute], ["Dismiss", () => alertBox()]], "fire");
+      if (hit || (k >= 0 && (hz.band[k] || hz.blocked[k]))) alertBox(t("New fire data: the active edge or forecast now affects your route or destination."), [[t("Reroute"), reroute], [t("Dismiss"), () => alertBox()]], "fire");
     } catch {}
   }
   function alertBox(msg, actions = [], kind = "") {
@@ -756,7 +758,7 @@ ${warn.length ? `<span class="rt-warn">${warn.join(" · ")}</span>` : ""}</butto
     gps(lon, lat, acc) {
       if (startManual && !navigating) return;
       // Use an approximate fix (laptops, indoors) rather than waiting forever; just warn about it.
-      if (acc > 100 && !start && !navigating) note("Your location is approximate (±" + Math.round(acc) + " m): set the start on the map for accurate routes.");
+      if (acc > 100 && !start && !navigating) note(t("Your location is approximate (±{m} m): set the start on the map for accurate routes.", {m: Math.round(acc)}));
       start = [lon, lat]; startAcc = acc; startManual = false; gpsFailed = false; render(); updateNav();
     },
     gpsError() { gpsFailed = true; render(); },

@@ -1,0 +1,112 @@
+<!-- Chinese copy of the <main> of technical/index.html: update both together. -->
+<header class="top"><h1>技术细节</h1></header>
+<section class="card">
+  <p class="warn">本页为 NASA Space Apps 2026 MODIS/VIIRS 挑战赛的实验性研究成果,并非官方预报。请勿用于疏散或扑救指挥决策。下列数字来自代码仓库中的 MODELLING_LOG.md(方括号内为条目编号)及其引用的结果文件。</p>
+  <p class="toc"><a href="#what">系统功能</a><a href="#data">数据</a><a href="#harm">数据归一化</a><a href="#forecast">预测方法</a><a href="#verify">检验</a><a href="#failed">无效的尝试</a><a href="#next">局限与后续工作</a></p>
+</section>
+
+<section class="card" id="what"><h2>1. 系统功能</h2>
+  <p><a href="/">火情监视</a>页面针对 NASA FEDS 于 2026 年 8 月 2 日火场周界快照中的 76 场火灾给出 12 小时蔓延预测,包括正在燃烧的周界、最可能情况、最坏情况、热点和风场。
+  <a href="/history/">历史</a>页面是美国本土 48 州 2000 至 2026 年的卫星火情活动日历(MODIS 数据已调整为可与 VIIRS 比较),并附逐日地图和 NASA FIRMS 热点叠加层。
+  较简短的概述(含外业地图功能和 Space Apps 项目摘要)见<a href="/about.html">关于页面</a>(英文)。本页更深入地介绍建模工作。</p>
+</section>
+
+<section class="card" id="data"><h2>2. 数据</h2>
+  <div class="tscroll"><table>
+  <tr><th>数据来源</th><th>用途</th></tr>
+  <tr><td><a href="https://lpdaac.usgs.gov/products/mod14a1v061/">MODIS Terra MOD14A1</a> 和 <a href="https://lpdaac.usgs.gov/products/myd14a1v061/">Aqua MYD14A1</a>(逐日,1 km)</td><td>2000 年起的火情记录(Aqua 自 2002 年起);归一化模型的输入</td></tr>
+  <tr><td>VIIRS S-NPP VNP14A1、NOAA-20 VJ114A1(<a href="https://ladsweb.modaps.eosdis.nasa.gov/">LAADS DAAC</a>),以及含 NOAA-21 的 <a href="https://firms.modaps.eosdis.nasa.gov/">FIRMS</a> 热点</td><td>归一化的目标值(S-NPP,自 2012-01-19 起);起火时刻的热点和历史页面叠加层</td></tr>
+  <tr><td><a href="https://firenrt.delta-backend.com/">NASA FEDS</a> 火场周界</td><td>火灾初始状态和检验真值,每 12 小时一次</td></tr>
+  <tr><td><a href="https://data-nifc.opendata.arcgis.com/">NIFC WFIGS</a> 事件记录</td><td>火灾名称、受控日期(仅用于显示和评分)</td></tr>
+  <tr><td><a href="https://rapidrefresh.noaa.gov/hrrr/">NOAA HRRR</a>(15 分钟风场)</td><td>火蔓延模型的气象输入</td></tr>
+  <tr><td><a href="https://www.climatologylab.org/gridmet.html">gridMET</a></td><td>活动模型和增长模型所用的逐日气象数据</td></tr>
+  <tr><td><a href="https://landfire.gov/">LANDFIRE LF2025</a></td><td>可燃物与冠层</td></tr>
+  <tr><td><a href="https://human-settlement.emergency.copernicus.eu/">GHS-POP R2023A,2025 时相</a></td><td>人口密度图层和预测范围内人口统计(约 1 km;欧盟委员会联合研究中心,CC BY 4.0)</td></tr>
+  <tr><td><a href="https://www.usgs.gov/3d-elevation-program">USGS 3DEP</a> 和 ETOPO 高程</td><td>地形</td></tr>
+  </table></div>
+  <p>本站提供的文件格式与目录结构见代码仓库中的 docs/DATASETS.md。</p>
+</section>
+
+<section class="card" id="harm"><h2>3. MODIS 与 VIIRS 的归一化</h2>
+  <p>MODIS(2000 年起)和 VIIRS(2012 年起)对火的探测能力不同,因此 MODIS 原始计数不能直接与 VIIRS 计数比较。我们为每个网格建立模型来回答一个问题:某一天、某个 0.1 度网格(约 10 km)内,在已知 MODIS Terra 和 Aqua 观测结果的情况下,VIIRS S-NPP 是否会探测到火?输入包括 MODIS 火点像元数与辐射功率、相邻网格及前后一天的同类信息、距上次着火的天数、月份和位置。模型为提升树模型,用 2012–2024 年两种传感器重叠期数据训练,且只使用 VIIRS 晴空观测的日子,因此云遮绝不会被记作“无火” [10]。</p>
+  <p><b>留出年份</b>(2013、2016、2019、2022;模型用另外九年训练)[10]:</p>
+  <div class="tscroll"><table>
+  <tr><th>方法</th><th class="n">AUC</th><th class="n">Brier 分数</th><th class="n">对数损失</th><th class="n">期望有火网格·日(实测 183,677)</th></tr>
+  <tr><td>直接使用 MODIS 火点</td><td class="n">0.739</td><td class="n">0.001255</td><td class="n">0.01733</td><td class="n">235,121</td></tr>
+  <tr><td>按月逻辑回归缩放</td><td class="n">0.783</td><td class="n">0.000809</td><td class="n">0.00543</td><td class="n">180,007</td></tr>
+  <tr><td>提升树归一化</td><td class="n">0.961</td><td class="n">0.000709</td><td class="n">0.00393</td><td class="n">179,844</td></tr>
+  </table></div>
+  <ul>
+  <li>概率经过良好校准:预测值 0.145 对应实测频率 0.142,0.963 对应 0.960。一个 MODIS 有火网格·日,只有 37% 的情况同时是 VIIRS 有火网格·日。</li>
+  <li><b>2012 年处没有跳变。</b>2003–2013 年间,归一化值与 MODIS 原始值之比每年都在 0.75 至 0.80。全国年总量接近于一个恒定比例缩放(约 ×0.78);真正的改进在于火情发生的地点和时间。MODIS 原始值使 VIIRS 有火网格·日高估约 27%,部分原因是一个大而热的 MODIS 像元会覆盖多个网格。</li>
+  <li><b>“未观测”不等于“无火”。</b>云、烟或缺少卫星过境会使地面无法观测。历史日历对此类周(该地区陆地晴空可见比例低于 35%)用斜线标示,而不是显示为零。</li>
+  <li><b>小火只能得到弥散的可能性分布。</b>对于网格内没有 MODIS 火点、仅 VIIRS 探测到的火(2013 年共 22,861 网格·日),期望总数是正确的(22,625),但其中只有 1.8% 落在实际网格上。按地区和月份汇总的总量可信;这类火的单网格分布图则不可信。</li>
+  <li><b>实验用的严格重拟合。</b>下述对比实验使用仅以 2012–2020 年拟合、应用于 2003–2011 年的版本,因此没有任何信息来自 2021–2024 年 [12]。历史页面使用截至 2024 年全部年份的拟合结果。</li>
+  </ul>
+</section>
+
+<section class="card" id="forecast"><h2>4. 预测方法</h2>
+  <ul>
+  <li><b>蔓延模型。</b><a href="https://github.com/lautenberger/elmfire">ELMFIRE</a>:采用 Rothermel 地表火蔓延公式和水平集火锋方法,网格 37.5 m,使用 LANDFIRE 可燃物和 3DEP 地形,从 12:00 UTC 已知的 FEDS 周界起运行 12 小时,并用 VIIRS 热点标记仍在燃烧的边缘 [13, 14]。</li>
+  <li><b>气象。</b>HRRR 15 分钟风场(10 m 风速乘以 0.87 换算到 20 英尺高度)。死可燃物含水率由 2 m 气温和湿度按平衡含水率估算(Simard 1968),10 小时和 100 小时时滞等级分别比 1 小时等级高 1 和 2 个百分点;活可燃物含水率取常数 [2, 23]。这些处理较粗略,未经调参。</li>
+  <li><b>校准。</b>ELMFIRE 原始结果高估面积:在 12 场留出火灾上,预测面积的中位数是实测面积的 2.7 倍 [24]。</li>
+  <li><b>最可能情况。</b>面积取两个估计值的几何平均:一个来自火灾近期增长速率,一个来自基于 ELMFIRE 和热点特征的岭回归模型;它取代了 ELMFIRE 的原始蔓延范围。由哪些网格填满这一面积,则由一个用其他日期火灾训练的 LightGBM 模型决定,输入包括 ELMFIRE 集合的到达时间、到火场的距离、过去 12 小时的 VIIRS 热点、过去一天周界的扩展位置以及地形和可燃物。8 月 2 日的地图使用在 8 月 3–14 日上拟合的模型(网格排序模型为 8 月 3–11 日),因此属于样本外结果;8 月 14 日的火灾使用在此前所有日期上重新训练的排序模型。在 343 个全新的火灾·日上(8 月 15–30 日,规则事先冻结,只评分一次),旧面积方法的平均增长 IoU 为 0.135,混合方法为 0.160(+0.024,95% 置信区间 +0.014 至 +0.035),逐日重训排序模型另增 +0.005(置信区间 +0.003 至 +0.007)。</li>
+  <li><b>两种最坏情况。</b>网格按学习到的顺序排列。按规模确定的情况(“宽范围”)依据火场大小决定面积(小、中、大火分别校准),目标是覆盖约 80% 的次日实测增长;当近期增长速率按 12 小时计的 6.5 倍更大时,则扩大到该值。按增长确定的情况(“紧凑”)约为最可能面积的 8.6 倍,而最可能面积随近期增长变化:通常远小于按规模的情况,但在快速蔓延的火灾上更大(占全新火灾·日的 16%,8 月 2 日 73 场火灾中的 25 场)。在 343 个全新火灾·日上,宽范围情况合并计算覆盖了 85.7% 的实测增长,面积为实测增长的 44.9 倍(按火灾·日平均为 0.957,93% 的火灾·日达到或超过 80%)。紧凑情况以 10.7 倍面积覆盖 81.4%,在增长最大的日子(0.803 对 0.788)和突发增长上(0.782 对 0.710)表现更好,但按火灾·日平均覆盖率为 0.797,且只有 69% 的火灾·日达到 80%。宽范围是更稳妥的轮廓,紧凑范围更实用。早期评分:在 7 场留出的未受控火灾上,宽范围情况覆盖了 90.5% [31, 34, 35]。</li>
+  <li><b>未扑救潜势。</b>未模拟灭火行动。WFIGS 的受控状态仅作为标签显示和用于分组评分,从不作为模型输入 [27]。</li>
+  </ul>
+</section>
+
+<section class="card" id="verify"><h2>5. 检验</h2>
+  <p>主要评估子集:预测发布时尚未受控且能匹配到 WFIGS 事件记录的野火,因为对已经受控的火灾预测未扑救蔓延没有意义。真值为 12 小时后的 FEDS 周界;发布时间为 2026 年 8 月 2 日 12:00 UTC。增长 IoU 指预测与实测<i>新增</i>面积的重叠度;“无增长”预测按定义得 0 分。</p>
+  <div class="tscroll"><table>
+  <tr><th>最可能情况,留出的 7 场未受控火灾(其中 6 场有增长)[27]</th><th class="n">增长 IoU</th><th class="n">增长召回率</th><th class="n">整体 IoU</th><th class="n">面积比中位数</th></tr>
+  <tr><td>无增长</td><td class="n">0</td><td class="n">0</td><td class="n">0.933</td><td class="n">0</td></tr>
+  <tr><td>ELMFIRE 原始结果</td><td class="n">0.104</td><td class="n">0.52</td><td class="n">0.744</td><td class="n">3.7</td></tr>
+  <tr><td>最可能情况(面积约束)</td><td class="n">0.113</td><td class="n">0.20</td><td class="n">0.897</td><td class="n">0.64</td></tr>
+  </table></div>
+  <p>在全部 12 场留出火灾上,最坏情况找回了 ELMFIRE 原始结果增长召回率的约四分之三,而误报面积约为其一半(每场 11.4 对 20.5 km2)[25]。这些火灾在任何模型运行之前就已冻结选定。</p>
+  <p><b>火往哪里扩展?</b>去掉“扩展多少”这一因素(每种方法都给定实际增长面积)后,在 26 场未受控且匹配到事件记录的火灾上,将 ELMFIRE 的到达顺序与简单的距火场距离缓冲区进行比较 [29]:</p>
+  <div class="tscroll"><table>
+  <tr><th>n = 26 场火灾</th><th class="n">AUC</th><th class="n">实测面积下的召回率</th><th class="n">增长 IoU</th></tr>
+  <tr><td>ELMFIRE 到达时间</td><td class="n">0.863</td><td class="n">0.277</td><td class="n">0.170</td></tr>
+  <tr><td>距离缓冲区</td><td class="n">0.880</td><td class="n">0.241</td><td class="n">0.148</td></tr>
+  <tr><td>顺风拉伸</td><td class="n">0.825</td><td class="n">0.220</td><td class="n">0.133</td></tr>
+  </table></div>
+  <p>8 月 2 日 ELMFIRE 减缓冲区:AUC -0.017(95% 置信区间 -0.045 至 +0.006),召回率 +0.037(-0.018 至 +0.085),处于噪声范围内。在随后三个留出的发布日(未据其做任何选择),优势变得明显:ELMFIRE / 缓冲区 / 顺风在实测面积下的召回率分别为 0.273 / 0.197 / 0.172(8 月 3 日,n=31)、0.331 / 0.252 / 0.224(8 月 4 日,n=29)、0.361 / 0.282 / 0.252(8 月 5 日,n=37),每一天 ELMFIRE 都高于两个基线(95% 置信区间均大于零)[33]。</p>
+  <p><b>与业务系统对比。</b>PyreCast(Pyregence 的业务化 ELMFIRE)公开存档,在相同火灾、相同真值和相同有效时间上比较,发布日期为 2026 年 8 月 12、13、14 日(33 个未受控火灾·日,运行前已冻结选定):相同面积下定位到的增长比例,我们为 0.328,PyreCast 中位数为 0.262,缓冲区为 0.267;33 个火灾·日中有 25 个我们更好,单场平均差值 +0.086(95% 置信区间 +0.042 至 +0.131),合并计算 +0.066(-0.001 至 +0.143)。PyreCast 的运行最多早 15 小时从其自身的火场轮廓起算,我们则从发布时的 FEDS 周界起算 [37, 38]。</p>
+  <p><b>最坏情况按覆盖率评分。</b>评判最坏情况,看的是实际发生的增长有多少落在其范围内,以及范围面积多大。在 7 场留出的未受控火灾上,最坏情况覆盖了 90.5% 的实测增长(合并计算),ELMFIRE 原始结果为 37%,面积约为实测增长面积的 25 倍 [35]。覆盖率与标记面积的关系,97 个留出火灾·日(8 月 3–5 日),合并计算 [34]:</p>
+  <div class="tscroll"><table>
+  <tr><th>标记面积(实测增长的倍数)</th><th class="n">距离缓冲区</th><th class="n">顺风</th><th class="n">ELMFIRE</th><th class="n">ELMFIRE 11 次运行并集</th></tr>
+  <tr><td>1x</td><td class="n">0.24</td><td class="n">0.24</td><td class="n">0.31</td><td class="n">0.32</td></tr>
+  <tr><td>2x</td><td class="n">0.40</td><td class="n">0.39</td><td class="n">0.45</td><td class="n">0.46</td></tr>
+  <tr><td>3x</td><td class="n">0.51</td><td class="n">0.49</td><td class="n">0.54</td><td class="n">0.56</td></tr>
+  <tr><td>5x</td><td class="n">0.67</td><td class="n">0.65</td><td class="n">0.68</td><td class="n">0.68</td></tr>
+  <tr><td>10x</td><td class="n">0.87</td><td class="n">0.84</td><td class="n">0.87</td><td class="n">0.87</td></tr>
+  </table></div>
+  <p>在不超过实测面积约三倍时,ELMFIRE 的形状能提高覆盖率(并集减缓冲区 +0.08、+0.06、+0.04,置信区间均大于零);达到五倍及以上时,简单缓冲区的覆盖率同样高。因此在 80% 覆盖率水平上,排序方式影响很小;最坏情况仍采用 ELMFIRE 集合排序,使其轮廓在模拟可达之处顺应地形和风向,并且在留出火灾上的覆盖率略高于纯距离包络(90.5% 对 88.9%)[35]。</p>
+  <p class="warn"><b>注意事项。</b>样本量小,只有一个发布日期,FEDS 边界的不确定性约 375 m(与许多火灾 12 小时的推进距离相当),许多火灾规模很小,留出集结果仅为描述性。样本内结果(面积换算、开发用火灾)在日志中已注明。</p>
+</section>
+
+<section class="card" id="failed"><h2>6. 测试过但无效的方法</h2>
+  <p>这些是研究发现,而非需要上报的故障。每一项都先在开发用火灾上测试,再在 12 场冻结的留出火灾上测试。</p>
+  <ul>
+  <li><b>全局蔓延系数。</b>拟合出的系数(例如 ×0.02)改善了一个个例,但要在物理上成立需要更湿的可燃物和更弱的风,而且它是依据很少的火灾选定的 [3, 7, 8]。</li>
+  <li><b>气象与可燃物修正。</b>在敏感性试验中,将风速减半并把死可燃物含水率提高 6 个百分点,效果与全局系数相当,但未经气象站数据证实 [7]。季节性活可燃物含水率代用指标和风速系数选项改善了开发用火灾(增长 IoU 0.066 升至 0.093,样本内),但无法迁移:留出火灾上从 0.058 降至 0.052,8 场中有 6 场变差 [23]。</li>
+  <li><b>用火灾自身近期进展做自校准。</b>仅一场火灾,有方向性信号但不可用;未采纳 [17]。</li>
+  <li><b>学习边缘活跃度与火头加权。</b>留出集增长 IoU 为 0.058(对照)、0.063(二值)和 0.055(加权);12 场中有 5 场没有边缘数据,差异在噪声范围内 [21, 22]。</li>
+  <li><b>基于归一化记录的火烧迹地可燃物修正。</b>没有效果:0.1 度的历史网格太粗,若排除与当前火场接触的网格,12 小时可达范围内就没有火烧迹地了 [26]。</li>
+  <li><b>增长模型使用归一化历史数据。</b>并不优于 MODIS 原始历史或仅 VIIRS(测试集 MAE 为 0.556、0.560、0.571 个网格;没有一个优于预测零增长)[24]。对尾部情况也一样:最坏情况的 pinball 损失上归一化仅比原始数据好 -0.008,置信区间 -0.026 至 +0.003 [25]。仅看未受控火灾·日亦然:Spearman 相关系数归一化 0.404、原始 0.400,差异在噪声范围内 [28]。</li>
+  <li><b>次日活动预测(U-Net)使用归一化历史数据。</b>测试集 AP:归一化 0.138,原始 0.139,仅 VIIRS 0.140(2021–2024,三个随机种子)[12]。归一化记录仍然适合用于历史页面,因为它消除了传感器更换造成的跳变。</li>
+  </ul>
+</section>
+
+<section class="card" id="next"><h2>7. 局限与后续工作</h2>
+  <ul>
+  <li>仅限美国。蔓延按未扑救情况计算;模型输出不是经过校准的概率。</li>
+  <li>留出评估只有一个发布日期、约十几场火灾。增长模型对几乎每场火灾都预测约 0.4 个新增 10 km 网格,因此其“最可能情况”接近无增长。</li>
+  <li>归一化模型使用次日的 MODIS 数据作为特征,因此历史记录是回溯性的,而非实时的。</li>
+  <li>后续:基于周界的精细火烧迹地图、更多发布日期和火灾、经气象站核对的可燃物含水率和风场、经过校准的最坏情况。</li>
+  </ul>
+  <p>代码与笔记:<a href="https://github.com/scholar-e/Ignopticon">github.com/scholar-e/Ignopticon</a>。完整日志:MODELLING_LOG.md。概述:<a href="/about.html">关于</a>(英文)。</p>
+  <p>由 <b>Babylonian Belugas</b> 团队为 NASA Space Apps 2026 制作。</p>
+</section>

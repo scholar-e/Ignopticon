@@ -1,12 +1,13 @@
 // The globe's wind particles on the ops map: GFS wind (earth/public/data/weather, the files the globe at / uses) at a
 // chosen height, drawn as fading white streaks on a canvas over the map. Particles move in lon/lat, so the field
 // stays put while you pan and zoom; brighter streaks are faster wind. Dates follow the view time.
+import {t} from "./i18n.js";
 const LEVELS = {surface: "surface-level", 1000: "isobaric-1000hPa", 850: "isobaric-850hPa", 700: "isobaric-700hPa",
   500: "isobaric-500hPa", 250: "isobaric-250hPa", 70: "isobaric-70hPa", 10: "isobaric-10hPa"};
 const live = (iso) => Date.now() - Date.parse(iso) < 24 * 3600e3;
 const files = new Map();
 const load = (url) => {
-  if (!files.has(url)) files.set(url, fetch(url).then((r) => r.ok ? r.json() : Promise.reject(new Error(r.status === 404 ? "no wind data for this day" : r.statusText)))
+  if (!files.has(url)) files.set(url, fetch(url).then((r) => r.ok ? r.json() : Promise.reject(new Error(r.status === 404 ? t("no wind data for this day") : r.statusText)))
     .catch((e) => { files.delete(url); throw e; }));
   return files.get(url);
 };
@@ -79,10 +80,10 @@ export function windLayer(map) {
     const day = time.slice(0, 10).replace(/-/g, "/"), lev = LEVELS[level];
     const url = live(time) ? `/data/weather/current/current-wind-${lev}-gfs-1.0.json` : `/data/weather/${day}/1800-wind-${lev}-gfs-1.0.json`;
     let u, v;
-    try { [u, v] = await load(url); } catch (e) { return "Wind: " + e.message; }
+    try { [u, v] = await load(url); } catch (e) { return t("Wind: {err}", {err: e.message}); }
     if (mine !== request) return "";  // a newer choice arrived while this one loaded
     field = {h: u.header, u: u.data, v: v.data};
     resize(); restart(); step();
-    return `GFS ${u.header.refTime.slice(0, 13).replace("T", " ")}Z · brighter = faster`;
+    return `GFS ${u.header.refTime.slice(0, 13).replace("T", " ")}Z · ${t("brighter = faster")}`;
   };
 }

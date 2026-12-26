@@ -1,10 +1,10 @@
 // Ignopticon History page: burning-activity calendar from precomputed regional JSON
 // (scripts/history_calendar.py -> /data/calendar/REGION.json) plus daily layers from /data/history/.
+import {t, lang, MONTHS, EN_MONTHS, monthDay} from "../ops/i18n.js";
 const $ = (s) => document.querySelector(s);
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const SEQ = [[30, 28, 30], [110, 42, 24], [178, 54, 22], [232, 98, 32], [250, 160, 60], [255, 226, 150]];
 const NOT_OBSERVED = 35;       // weekly mean clear percent below which a cell is hatched
-const DEMO = {year: 2026, week: 30, label: "Aug 2, 2026"};
+const DEMO = {year: 2026, week: 30, label: lang === "zh" ? "2026年8月2日" : "Aug 2, 2026"};
 const Y0 = 2000, Y1 = 2026, YEARS = Array.from({length: Y1 - Y0 + 1}, (_, i) => Y0 + i);
 const state = {region: "us", mode: "harm", data: null, week: null, year: null, day: null};
 const cache = {};
@@ -15,9 +15,9 @@ const ramp = (t) => {
   return SEQ[i].map((v, k) => Math.round(v + f * (SEQ[i + 1][k] - v)));
 };
 const rgb = (c, a = 1) => `rgba(${c.join(",")},${a})`;
-const fmt = (v) => v == null ? "none" : Math.round(v).toLocaleString("en-US");
+const fmt = (v) => v == null ? t("none") : Math.round(v).toLocaleString("en-US");
 const dateOf = (y, doy) => new Date(Date.UTC(y, 0, doy)).toISOString().slice(0, 10);
-const weekStart = (w) => new Date(Date.UTC(2001, 0, 1 + 7 * w)).toUTCString().slice(5, 11);  // "30 Jul"
+const weekStart = (w) => { const d = new Date(Date.UTC(2001, 0, 1 + 7 * w)); return lang === "zh" ? monthDay(EN_MONTHS[d.getUTCMonth()], d.getUTCDate()) : d.toUTCString().slice(5, 11); };  // "30 Jul"
 const NS = "http://www.w3.org/2000/svg";
 const el = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
 
@@ -71,9 +71,9 @@ function setupHeat() {
   c.addEventListener("mousemove", (e) => {
     const h = heatHit(e);
     if (!h || weekVal(h.year, h.week) == null) { tip.hidden = true; return; }
-    const clr = state.data.weekly[h.year].clear[h.week], lab = state.mode === "harm" ? "VIIRS-equivalent" : "raw";
+    const clr = state.data.weekly[h.year].clear[h.week], lab = t(state.mode === "harm" ? "VIIRS-equivalent" : "raw");
     tip.hidden = false;
-    tip.textContent = `${h.year}, week of ${weekStart(h.week)}: ${fmt(weekVal(h.year, h.week))} ${lab} cell-days, ${clr}% of land seen` + (clr < NOT_OBSERVED ? " (not observed)" : "");
+    tip.textContent = t("{y}, week of {w}: {v} {lab} cell-days, {c}% of land seen", {y: h.year, w: weekStart(h.week), v: fmt(weekVal(h.year, h.week)), lab, c: clr}) + (clr < NOT_OBSERVED ? " " + t("(not observed)") : "");
     const b = c.parentElement.getBoundingClientRect();
     tip.style.left = Math.min(e.clientX - b.left + 12 + c.parentElement.scrollLeft, c.parentElement.clientWidth - 280 + c.parentElement.scrollLeft) + "px"; tip.style.top = e.clientY - b.top + 14 + "px";
   });
@@ -120,12 +120,13 @@ function drawThisYear() {
   line(svg, cur.map((v, w) => v == null ? null : [X(w), Y(v)]), "#FF6B4A");
   if (cur[wk] != null) svg.append(el("circle", {cx: X(wk), cy: Y(cur[wk]), r: 5, fill: "#FF6B4A", stroke: "#fff", "stroke-width": 1.5}));
   svg.append(el("text", {x: W - m.r, y: m.t + 10, "text-anchor": "end", fill: "#FF6B4A"}, "2026"),
-    el("text", {x: W - m.r, y: m.t + 24, "text-anchor": "end"}, "median and P10-P90, 2003-2025"));
+    el("text", {x: W - m.r, y: m.t + 24, "text-anchor": "end"}, t("median and P10-P90, 2003-2025")));
   const pct = d.pct2026[mode][wk], clr = d.weekly[2026].clear[wk], med = cl.median[wk];
-  $("#ty-sub").textContent = d.name;
-  $("#ty-text").innerHTML = cur[wk] == null ? "No data for that week." :
-    `<b>Week of ${DEMO.label}</b> (7 days from Jul 30): <b>${fmt(cur[wk])}</b> ${mode === "harm" ? "VIIRS-equivalent" : "raw"} cell-days against a normal of ${fmt(med)}: ` +
-    `<b>percentile ${pct}</b> (busier than ${pct}% of the same week in 2003-2025). ` + (clr < NOT_OBSERVED ? `Only ${clr}% of the land was seen, so treat it as a floor.` : `${clr}% of the region's land cells were seen clearly.`);
+  $("#ty-sub").textContent = t(d.name);
+  $("#ty-text").innerHTML = cur[wk] == null ? t("No data for that week.") :
+    t("<b>Week of {date}</b> (7 days from {from}): <b>{v}</b> {lab} cell-days against a normal of {med}: <b>percentile {p}</b> (busier than {p}% of the same week in 2003-2025).",
+      {date: DEMO.label, from: monthDay("Jul", 30), v: fmt(cur[wk]), lab: t(mode === "harm" ? "VIIRS-equivalent" : "raw"), med: fmt(med), p: pct}) + " " +
+    t(clr < NOT_OBSERVED ? "Only {c}% of the land was seen, so treat it as a floor." : "{c}% of the region's land cells were seen clearly.", {c: clr});
 }
 
 // ---- Day strip and map ----
@@ -140,7 +141,7 @@ function selectWeek(y, w) {
   doys.forEach((d) => { if ((val(d) || 0) > (val(best) || 0)) best = d; });
   doys.forEach((d) => {
     const b = document.createElement("button"); b.type = "button"; b.dataset.doy = d;
-    const none = dd.raw[d - 1] == null; b.textContent = `${dateOf(y, d).slice(5)}: ${none ? "no data" : fmt(val(d))}`; b.title = none ? "No satellite data for this day (granules missing)" : `${dateOf(y, d)}: ${fmt(val(d))} fire cells, ${dd.clear[d - 1]}% seen`;
+    const none = dd.raw[d - 1] == null; b.textContent = `${dateOf(y, d).slice(5)}: ${none ? t("no data") : fmt(val(d))}`; b.title = none ? t("No satellite data for this day (granules missing)") : t("{date}: {v} fire cells, {c}% seen", {date: dateOf(y, d), v: fmt(val(d)), c: dd.clear[d - 1]});
     b.addEventListener("click", () => showDay(y, d)); days.append(b);
   });
   showDay(y, best);
@@ -149,16 +150,16 @@ function showDay(y, doy) {
   state.day = doy;
   document.querySelectorAll("#days button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.doy === doy)));
   const date = dateOf(y, doy);
-  $("#day-sub").textContent = `${date} harmonized layer`;
+  $("#day-sub").textContent = t("{date} harmonized layer", {date});
   drawDay(date);
 }
 // Overlay: the day's PNG (R fire pixels, A observed) drawn into a Web Mercator canvas so it sits correctly on the basemap.
 const LAT0 = 24, LAT1 = 50, LON0 = -125, LON1 = -66;
 const merc = (lat) => Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360));
 async function drawDay(date) {
-  const msg = $("#map-msg"); msg.hidden = false; msg.textContent = "Loading " + date + "...";
+  const msg = $("#map-msg"); msg.hidden = false; msg.textContent = t("Loading {date}...", {date});
   const img = new Image(); img.src = `/data/history/harmonized/${date}.png`;
-  try { await img.decode(); } catch { msg.textContent = `No layer for ${date}.`; drawFirms(date); return; }
+  try { await img.decode(); } catch { msg.textContent = t("No layer for {date}.", {date}); drawFirms(date); return; }
   const src = document.createElement("canvas"); src.width = img.width; src.height = img.height;
   const sg = src.getContext("2d", {willReadFrequently: true}); sg.drawImage(img, 0, 0);
   const sd = sg.getImageData(0, 0, img.width, img.height).data;
@@ -214,11 +215,11 @@ async function drawFirms(date) {
   for (const [fam, F] of Object.entries(FAMILY)) {
     const lab = document.createElement("label"), cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = firmsShow[fam];
     cb.addEventListener("change", () => { firmsShow[fam] = cb.checked; if (map.ready) map.obj.setLayoutProperty("firms-" + fam, "visibility", cb.checked ? "visible" : "none"); });
-    lab.append(cb, ` FIRMS ${F.name} hotspots (${geo[fam].features.length.toLocaleString("en-US")}${counts[fam].length > 1 ? "; " + counts[fam].join(", ") : ""}) `);
+    lab.append(cb, ` ${t("FIRMS {name} hotspots", {name: F.name})} (${geo[fam].features.length.toLocaleString("en-US")}${counts[fam].length > 1 ? "; " + counts[fam].join(", ") : ""}) `);
     box.append(lab);
   }
   const note = document.createElement("span"); note.className = "muted";
-  note.textContent = any ? "colour = FRP: yellow <10, orange 10-50, red 50-200, magenta >200 MW; zoom in to see pixel footprints" : "no FIRMS data for this day";
+  note.textContent = t(any ? "colour = FRP: yellow <10, orange 10-50, red 50-200, magenta >200 MW; zoom in to see pixel footprints" : "no FIRMS data for this day");
   box.append(note);
   const apply = () => {
     for (const fam of Object.keys(FAMILY)) {
@@ -263,32 +264,33 @@ async function drawTrends() {
   const r = state.region;
   if (!tcache[r]) tcache[r] = await (await fetch(`/data/trends/${r}.json`)).json();
   const T = tcache[r]; if (state.region !== r) return;
-  $("#tr-sub").textContent = T.name;
-  trendChart($("#tr-act"), T, "activity", "annual cell-days");
-  trendChart($("#tr-len"), T, "length", "season length, days (10% to 90% of activity)");
+  $("#tr-sub").textContent = t(T.name);
+  trendChart($("#tr-act"), T, "activity", t("annual cell-days"));
+  trendChart($("#tr-len"), T, "length", t("season length, days (10% to 90% of activity)"));
   const M = T.metrics, f1 = (v) => (v >= 0 ? "+" : "") + v.toFixed(1), pv = (p) => p < 0.001 ? "<0.001" : p.toFixed(3);
-  const row = (lab, k, big) => ["raw", "harm"].map((mo) => { const s = M[k][mo]; const slope = big ? (s.slope >= 0 ? "+" : "") + fmt(s.slope) : f1(s.slope); return `<td>${slope}/yr (p ${pv(s.p)})</td>`; });
+  const row = (lab, k, big) => ["raw", "harm"].map((mo) => { const s = M[k][mo]; const slope = big ? (s.slope >= 0 ? "+" : "") + fmt(s.slope) : f1(s.slope); return `<td>${t("{s}/yr (p {p})", {s: slope, p: pv(s.p)})}</td>`; });
   const mean = (k, mo, y0, y1) => { const v = M[k][mo].values.filter((_, i) => T.years[i] >= y0 && T.years[i] <= y1); return v.reduce((x, y) => x + y, 0) / v.length; };
-  const rows = [["Annual activity (cell-days)", "activity", true, fmt], ["Season start (day of year)", "start", false, (v) => v.toFixed(0)], ["Season end (day of year)", "end", false, (v) => v.toFixed(0)], ["Season length (days)", "length", false, (v) => v.toFixed(0)]];
-  $("#tr-table").innerHTML = `<tr><th></th><th>Raw trend</th><th>Harmonized trend</th><th>Harmonized mean 2003-11 / 2012-25</th></tr>` +
+  const rows = [[t("Annual activity (cell-days)"), "activity", true, fmt], [t("Season start (day of year)"), "start", false, (v) => v.toFixed(0)], [t("Season end (day of year)"), "end", false, (v) => v.toFixed(0)], [t("Season length (days)"), "length", false, (v) => v.toFixed(0)]];
+  $("#tr-table").innerHTML = `<tr><th></th><th>${t("Raw trend")}</th><th>${t("Harmonized trend")}</th><th>${t("Harmonized mean 2003-11 / 2012-25")}</th></tr>` +
     rows.map(([lab, k, big, ff]) => `<tr><td>${lab}</td>${row(lab, k, big).join("")}<td>${ff(mean(k, "harm", 2003, 2011))} / ${ff(mean(k, "harm", 2012, 2025))}</td></tr>`).join("");
-  const a = M.activity.raw, h = M.activity.harm, sig = (s) => s.step_p < 0.05 ? "significant" : "not significant";
-  $("#tr-note").textContent = `2012 step in annual activity (2012-2025 mean minus 2003-2011 mean): raw ${a.step_2012 >= 0 ? "+" : ""}${fmt(a.step_2012)} (permutation p ${pv(a.step_p)}, ${sig(a)}), harmonized ${h.step_2012 >= 0 ? "+" : ""}${fmt(h.step_2012)} (p ${pv(h.step_p)}, ${sig(h)}). ` +
-    "Trend: Theil-Sen slope, Mann-Kendall p. Season = 10% to 90% of the year's cumulative activity. Regions are boxes, so edges are approximate.";
+  const a = M.activity.raw, h = M.activity.harm, sig = (s) => t(s.step_p < 0.05 ? "significant" : "not significant");
+  const step = (s) => (s.step_2012 >= 0 ? "+" : "") + fmt(s.step_2012);
+  $("#tr-note").textContent = t("2012 step in annual activity (2012-2025 mean minus 2003-2011 mean): raw {a} (permutation p {ap}, {as}), harmonized {h} (p {hp}, {hs}).", {a: step(a), ap: pv(a.step_p), as: sig(a), h: step(h), hp: pv(h.step_p), hs: sig(h)}) + " " +
+    t("Trend: Theil-Sen slope, Mann-Kendall p. Season = 10% to 90% of the year's cumulative activity. Regions are boxes, so edges are approximate.");
 }
 
 // ---- Wiring ----
 async function render() {
   state.data = await load(state.region);
-  $("#cal-sub").textContent = `${state.data.name}: ${state.mode === "harm" ? "VIIRS-equivalent" : "raw"} fire-active cell-days per week`;
-  $("#mode-note").textContent = state.mode === "harm"
+  $("#cal-sub").textContent = t("{name}: {lab} fire-active cell-days per week", {name: t(state.data.name), lab: t(state.mode === "harm" ? "VIIRS-equivalent" : "raw")});
+  $("#mode-note").textContent = t(state.mode === "harm"
     ? "Harmonized: before 2012 this is the expected number of cells VIIRS would have flagged, so the 2012 step is gone. 2000-2002 are blank (no Aqua to train on)."
-    : "Raw: MODIS Terra and Aqua cells before 2012, VIIRS S-NPP after. The jump in 2012 is the sensor change. White outline: week of Aug 2, 2026.";
+    : "Raw: MODIS Terra and Aqua cells before 2012, VIIRS S-NPP after. The jump in 2012 is the sensor change. White outline: week of Aug 2, 2026.");
   drawHeat(); drawAnnual(); drawThisYear(); drawTrends().catch(() => {});
 }
 async function main() {
   const regions = await (await fetch("/data/calendar/regions.json")).json();
-  $("#region").replaceChildren(...regions.map((r) => Object.assign(document.createElement("option"), {value: r.id, textContent: r.name})));
+  $("#region").replaceChildren(...regions.map((r) => Object.assign(document.createElement("option"), {value: r.id, textContent: t(r.name)})));
   $("#ramp").style.background = `linear-gradient(90deg,${SEQ.map((c, i) => rgb(c) + " " + i * 20 + "%").join(",")})`;
   $("#region").addEventListener("change", async (e) => { state.region = e.target.value; await render(); if (state.week != null) selectWeek(state.year, state.week); });
   document.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", async () => {

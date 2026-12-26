@@ -465,3 +465,24 @@ body:not(.selected) .fires .list:empty{display:none}
   .navbar button,.navalert button{min-height:32px;padding:0 9px}
   .navalert{top:52px}
 }
+
+/* ---- Header buttons (tour, language) and the guided tour ---- */
+.hdrbtn{min-height:28px;padding:0 9px;border:1px solid var(--pill-line);border-radius:6px;background:var(--raise);color:#fff;font:600 12px system-ui}
+@media (max-width:600px), (max-height:500px){
+  .fresh{flex-wrap:wrap;row-gap:2px}
+  .fresh-r{flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+  .hdrbtn{min-height:24px;padding:0 7px;font-size:11px}
+}
+html[lang|="zh"] .keybox[open] summary::after{content:"收起图例"}
+@media (max-width:600px), (max-height:500px){ html[lang|="zh"] .keybox:not([open]) summary::after{content:"图例"} }
+.tour{position:fixed;margin:0;width:min(340px,calc(100vw - 16px));max-height:none;overflow:visible;padding:14px 16px;background:var(--panel);color:var(--text);
+  border:1px solid var(--sheet-edge);border-radius:10px;box-shadow:0 8px 30px #000a;font:.95rem/1.45 system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.tour::backdrop{background:transparent}
+.tour h2{margin:0 0 6px;font-size:1.1rem}
+.tour p{margin:0 0 12px}
+.tour-ring{position:fixed;z-index:1000;pointer-events:none;border-radius:8px;outline:3px solid var(--gold);box-shadow:0 0 0 200vmax rgba(0,0,0,.55)}
+.tour-row{display:flex;gap:6px;align-items:center}
+.tour-n{margin-right:auto;color:var(--muted);font-size:.85rem}
+.tour button{min-height:36px;padding:0 12px;background:var(--raise);border:1px solid var(--pill-line);border-radius:6px}
+.tour button[data-tour="next"]{background:var(--pill-on);color:var(--pill-on-text);font-weight:700}
+.tour button:disabled{opacity:.45;cursor:default}
