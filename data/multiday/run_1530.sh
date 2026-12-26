@@ -12,7 +12,7 @@ for d in $(seq 14 29); do
 done
 ISS=$(for d in $(seq 15 30); do printf '2026-08-%02dT12:00,' $d; done); ISS=${ISS%,}
 export MANIFEST=data/multiday/manifest_1530.json TASKS=data/multiday/tasks_1530.txt CATALOG=data/multiday/catalog_1530.csv
-[ -s $TASKS ] || MULTIDAY_ISSUES=$ISS uv run --script scripts/multiday.py manifest > data/multiday/manifest_1530.log 2>&1
+[ -s $TASKS ] || FOCUS=0 MULTIDAY_ISSUES=$ISS uv run --script scripts/multiday.py manifest > data/multiday/manifest_1530.log 2>&1
 n=$(wc -l < $TASKS); mkdir -p data/multiday/logs_1530
 seq 0 $((n-1)) | xargs -P4 -I{} sh -c 'env LANDSCAPE_DEM=landfire WORKERS=4 uv run --script scripts/multiday.py task {} > data/multiday/logs_1530/task{}.log 2>&1; echo "task {} exit $?"' > data/multiday/logs_1530/progress.log 2>&1
 touch data/multiday/RUN1530.DONE

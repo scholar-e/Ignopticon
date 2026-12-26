@@ -6,6 +6,21 @@ What goes online is `earth/`: the ops (fire-watch) page at `/` (also `/ops/`) an
 pipeline (ELMFIRE, Python scripts, `data/`) stays on the workstation, and new forecasts or snapshots go online by
 redeploying.
 
+
+## GitHub Pages
+
+https://scholar-e.github.io/Ignopticon/ is a copy of the site without a server. `.github/workflows/pages.yml` rebuilds it on every push
+to main that changes `earth/`. Build it by hand with `node earth/deploy/pages/build.js OUT_DIR /Ignopticon` (after `npm ci` in `earth/`)
+and serve the parent of a folder named `Ignopticon`.
+
+- `build.js` copies the tracked files of `earth/public`, prefixes their URLs with the site's path, and saves the server's `/api/fires`
+  answers for every moment the date picker offers.
+- `shim.js` does the other server routes in the browser: map tiles straight from the map services, heat layers, fuel, weather, long drives.
+- Not on Pages: SPLAT! radio coverage (the page keeps its own estimate) and the daily history images and FIRMS points
+  (3.2 GB, not in git; the History calendar and trends work).
+- A new server route in `dev-server.js` needs a counterpart in `shim.js`.
+- To serve it at a domain of its own, build with an empty base path (`""`) and set the domain under Settings -> Pages.
+
 ## How it is set up
 
 One EC2 instance (Ubuntu 24.04, Docker) runs two containers from

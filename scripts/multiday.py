@@ -19,6 +19,8 @@ the previous day's gridMET fm100 tif data/perimeter_batch/gridmet_fm100_PREVDAY.
 member set (adj1 control, wind direction -20/0/+20 x speed x0.75/1/1.25 without the 0/x1 duplicate, dead moisture -2/+2;
 11 members) on WORKERS cores, 12 h, INIT=feds, LH 90 (exactly the Aug 2 adj1 settings). Members land in
 data/perimeter_batch/FIRE/runs/physics3/NAME/ (where growth_bounds.py members() looks). Status: data/multiday/status/DAY/FIRE.json.
+New manifests keep only the FOCUS (default 5) fires per issue that grew fastest over the last ~24 h of FEDS perimeters; FOCUS=0
+keeps every fire (needed for an unbiased skill test).
 Env: PY (interpreter for the other scripts, python3 in the container), WORKERS, HOURS (12).
 """
 import concurrent.futures as cf
@@ -36,6 +38,7 @@ HOURS = int(os.environ.get('HOURS', '12'))
 TASKS = Path(os.environ.get('TASKS', MD / 'tasks.txt'))      # h2h: data/h2h/tasks_20260813.txt
 CATALOG = Path(os.environ.get('CATALOG', MD / 'catalog.csv'))
 MANIFEST = Path(os.environ.get('MANIFEST', MD / 'manifest.json'))  # later days: own manifest/tasks/catalog, frozen files untouched
+FOCUS = int(os.environ.get('FOCUS', '5'))                    # focus fires per issue, by recent growth (MODELLING_LOG entry 56); 0 = every fire
 MEMBERS = os.environ.get('MEMBERS')                         # e.g. adj1 = control only
 HRRR_HOURLY, HRRR_SUBH = Path('data/raw/hrrr_hourly'), Path('data/raw/hrrr_subh')
 PYRUN = (os.environ.get('PY') or 'uv run --script').split()
@@ -63,6 +66,28 @@ def snapshot_geoms(issue):
     return geoms
 
 
+def recent_growth(issue):
+    """km2 per hour per fire id: latest FEDS area at or before the issue minus the latest one >= 18 h before that (0 if there is none).
+    Same window as persist_size.recent_perims, from the snapshots alone, so nothing after the issue is read."""
+    issue_t, seen = dt.datetime.fromisoformat(issue), {}
+    for path in sorted(glob.glob(str(SNAP / '[0-9][0-9]-[0-9][0-9][0-9][0-9].json'))):
+        t = dt.datetime.strptime(issue[:8] + os.path.basename(path)[:7], '%Y-%m-%d-%H%M')
+        if t <= issue_t:
+            for f in json.load(open(path)).get('features', []):
+                seen.setdefault(str(f['properties']['id']), []).append((t, f['properties']['area_km2']))
+    out = {}
+    for i, v in seen.items():
+        t1, a1 = v[-1]
+        old = [x for x in v if x[0] <= t1 - dt.timedelta(hours=18)]
+        out[i] = (a1 - old[-1][1]) / ((t1 - old[-1][0]).total_seconds() / 3600) if old else 0.0
+    return out
+
+
+def focus(rows, growth, n):
+    """the n rows (dicts with feds_id, area_km2) that grew fastest; ties go to the larger fire. n = 0: all."""
+    return sorted(rows, key=lambda r: (-growth.get(r['feds_id'], 0.0), -(r['area_km2'] or 0)))[:n] if n else rows
+
+
 def cmd_manifest():
     import containment_aug2
     MD.mkdir(parents=True, exist_ok=True)
@@ -70,7 +95,7 @@ def cmd_manifest():
            'frozen': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
            'rule': 'FEDS fires known at issue (latest geometry in snapshots <= issue), matched to WFIGS incidents '
                    '(containment_aug2.py), kept if uncontained at issue and incident-matched',
-           'members': 'scripts/perimeter_batch.py worstcase', 'hours': HOURS, 'issues': {}}
+           'focus_per_issue': FOCUS or 'all', 'members': 'scripts/perimeter_batch.py worstcase', 'hours': HOURS, 'issues': {}}
     cat_rows, tasks = [], []
     for issue in NEW:
         geoms = snapshot_geoms(issue)
@@ -92,8 +117,14 @@ def cmd_manifest():
                              'end': (d + dt.timedelta(days=1)).isoformat(), 'feds_id': i})
             keep.append({'feds_id': i, 'fire': fire_dir(issue, i), 'incident': c['incident'], 'area_km2': props.get('area_km2'),
                          'place': props.get('place'), 'incident_acres': c.get('size_acres')})
-            tasks.append(f"new\t{issue}\t{fire_dir(issue, i)}\t{i}")
-        man['issues'][issue] = {'fires_known_at_issue': len(geoms), 'containment_counts': counts, 'fires': keep}
+        n_all, growth = len(keep), recent_growth(issue)
+        keep = focus(keep, growth, FOCUS)
+        for r in keep:
+            r['growth_km2_h'] = round(growth.get(r['feds_id'], 0.0), 4)
+            tasks.append(f"new\t{issue}\t{r['fire']}\t{r['feds_id']}")
+        kept = {r['fire'] for r in keep}
+        cat_rows = [r for r in cat_rows if not r['id'].startswith(f'map{day(issue)}-') or r['id'] in kept]
+        man['issues'][issue] = {'fires_known_at_issue': len(geoms), 'containment_counts': counts, 'eligible': n_all, 'fires': keep}
     if os.environ.get('MULTIDAY_ISSUES'):
         a2 = []
     else:  # Aug 2: every fire with a forecast (ensembles only; the control/skill for Aug 2 exist already)
