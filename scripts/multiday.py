@@ -21,7 +21,8 @@ member set (adj1 control, wind direction -20/0/+20 x speed x0.75/1/1.25 without 
 data/perimeter_batch/FIRE/runs/physics3/NAME/ (where growth_bounds.py members() looks). Status: data/multiday/status/DAY/FIRE.json.
 New manifests keep only the FOCUS (default 5) fires per issue that grew fastest over the last ~24 h of FEDS perimeters; FOCUS=0
 keeps every fire (needed for an unbiased skill test).
-Env: PY (interpreter for the other scripts, python3 in the container), WORKERS, HOURS (12).
+Env: PY (interpreter for the other scripts, python3 in the container), WORKERS, HOURS (12), FEDS_SNAP (snapshot month dir, default
+2026/08), FEDS_PREV (extra snapshot dir with the last days of the month before, for case perimeter history).
 """
 import concurrent.futures as cf
 import csv, datetime as dt, fcntl, glob, json, logging, os, subprocess, sys, time
@@ -32,7 +33,7 @@ os.chdir(Path(__file__).resolve().parent.parent)
 ISSUES = ['2026-08-02T12:00', '2026-08-03T12:00', '2026-08-04T12:00', '2026-08-05T12:00']
 NEW = os.environ['MULTIDAY_ISSUES'].split(',') if os.environ.get('MULTIDAY_ISSUES') else ISSUES[1:]  # later held-out days
 MD = Path('data/multiday')
-SNAP = Path('earth/public/data/fires/feds/2026/08')
+SNAP = Path(os.environ.get('FEDS_SNAP', 'earth/public/data/fires/feds/2026/08'))  # one month per run
 PB = Path('data/perimeter_batch')
 HOURS = int(os.environ.get('HOURS', '12'))
 TASKS = Path(os.environ.get('TASKS', MD / 'tasks.txt'))      # h2h: data/h2h/tasks_20260813.txt
@@ -202,7 +203,7 @@ def cmd_task(n, only=None):
     save(); t0 = time.time()
     logging.basicConfig(level=logging.INFO, format='%(asctime)s %(filename)s:%(lineno)d %(message)s',
                         handlers=[logging.StreamHandler(), logging.FileHandler(dest / 'multiday.log')], force=True)
-    os.environ['FEDS_SNAPSHOT_DIR'] = str(SNAP)
+    os.environ['FEDS_SNAPSHOT_DIR'] = os.pathsep.join(filter(None, [os.environ.get('FEDS_PREV'), str(SNAP)]))  # PREV: history before the month
     try:
         prefetch_hrrr(issue); st['t_hrrr_s'] = round(time.time() - t0); save()
         root = Path('data/training/fires') / fire

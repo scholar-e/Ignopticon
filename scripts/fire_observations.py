@@ -264,7 +264,8 @@ def perimeters(grid, lon, lat, radius_m, date, end_date=None):
         if os.environ.get('FEDS_SNAPSHOT_DIR'):
             import glob
             features = []
-            for path in sorted(glob.glob(os.path.join(os.environ['FEDS_SNAPSHOT_DIR'], '*-*.json'))):
+            for path in [p for d in os.environ['FEDS_SNAPSHOT_DIR'].split(os.pathsep)
+                         for p in sorted(glob.glob(os.path.join(d, '*-*.json')))]:
                 snapshot = json.load(open(path))
                 stamp = snapshot['time'].rstrip('Z') + 'Z'
                 if not params['datetime'].split('/')[0] <= stamp <= params['datetime'].split('/')[1]:
