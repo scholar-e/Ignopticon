@@ -1182,3 +1182,13 @@ Also checked (no change made): the 59 multi-day/h2h fire-days dropped for "no as
 - Primary: mean IoU at the observed growth area, our cell order minus ELMFIRE's, fires resampled. Secondary: ring and wind ellipse; the whole forecast at its own area vs ELMFIRE as it is; growth inside the tight worst case; each year.
 - Inputs as in entry 59 (archived HRRR 12Z forecast, previous-day gridMET fm100, 11 members) except fuels: LANDFIRE LF2016 instead of LF2025 (`LANDFIRE_YEAR`), because LF2025 maps already contain the scars of these fires, which would leak the answer. Cost: burns between 2017 and the fire are missing.
 - Other differences from 2026: S-NPP and NOAA-20 only (no NOAA-21), FEDS archive outlines, older HRRR versions (v3 until December 2020).
+
+### 64. 2026-12-30 — Result: the current model holds up on 2018-2021 fires (`data/past_test/results.md`, plan in entry 63, scored once, out of sample)
+- 139 of 160 sampled fire-days scored (104 fires). Not scored: 18 without satellite heat in the 6 h before the issue (by design), 1 HRRR file missing (404), 1 network failure not retried because the free-disk stop came first, 1 without burnable growth in the domain. No top-up.
+- Primary, mean IoU at the observed growth area: ours 0.227, ELMFIRE 0.182, +0.045 [+0.029, +0.061] (fires resampled; better 96, worse 38). Ring 0.172 (+0.055 [+0.035, +0.074]), ellipse 0.131 (+0.096 [+0.074, +0.117]).
+- Whole forecast at its own area: 0.177 vs ELMFIRE as it is 0.131, +0.046 [+0.028, +0.063]; median forecast / observed area 1.19 vs 4.06.
+- Tight worst case: 90.4% of all growth inside, 85.7% per fire-day on average, but only 79.1% of fire-days have at least 80% inside.
+- By year ours - ELMFIRE: 2018 +0.030, 2019 +0.055, 2020 +0.065, 2021 +0.033; every interval above 0. Worst case weakest in 2019 (79.5% of growth).
+- By growth size (thirds, looked at after scoring, so descriptive): ours 0.177 / 0.223 / 0.280, ELMFIRE 0.160 / 0.193 / 0.192. Most of the advantage is on larger growth. The worst case still missed 57% of the growth of one of the five largest days (map20210820-2021011421, 40 km2).
+- Reading: August 2026 training carries over to other seasons, with one satellite fewer and 2016 fuels. Not comparable one to one with 0.221 (August, cross-validated) or 0.201 (September): the fires, inputs and outline archive differ.
+- Caveats: only fire-days with growth, so false alarms on quiet fires are not measured; and those in entry 63.
