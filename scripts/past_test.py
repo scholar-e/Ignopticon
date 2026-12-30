@@ -132,7 +132,7 @@ def run_year(year, jobs, keep):
             if not Path(fm).exists():
                 go('scripts/gridmet_fm100_tif.py', str(d - dt.timedelta(1)), fm)
             go('scripts/multiday.py', 'task', str(i), FEDS_SNAP=str(OUT / 'feds' / d.strftime('%Y%m%d')), TASKS=str(OUT / 'tasks.txt'),
-               CATALOG=str(OUT / 'catalog.csv'), LANDFIRE_YEAR='2016', LANDSCAPE_DEM='landfire', WORKERS='4')
+               CATALOG=str(OUT / 'catalog.csv'), LANDFIRE_YEAR='2016', LANDSCAPE_DEM='landfire', LANDSCAPE_TILE='1024', WORKERS='4')
         s = state(issue, fire); log.info('%s %s (%d of %d in %s), %.0f GB free', fire, s, k + 1, len(jobs), year, free)
         # this worker owns the year and goes by date: nothing before the next window is needed again
         nxt = dt.date.fromisoformat(jobs[k + 1][1][:10]) if k + 1 < len(jobs) else dt.date.max

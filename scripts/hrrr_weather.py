@@ -30,10 +30,12 @@ Eskridge 1996). Dead fuel moisture per step:
           the run (never the same day's value: not known at issue); without it m1 + 2 as before.
 """
 import datetime
+import http.client
 import json
 import logging
 import os
 import sys
+import time
 import urllib.request
 
 import numpy as np
@@ -57,8 +59,14 @@ MS_TO_MPH = 2.23694
 
 def get(url, headers=None):
     req = urllib.request.Request(url, headers={"User-Agent": "ignopticon", **(headers or {})})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        return r.read()
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return r.read()
+        except (OSError, http.client.HTTPException) as err:  # time-outs, dropped connections; a missing file (4xx) is final
+            if attempt == 4 or 400 <= getattr(err, "code", 0) < 500:
+                raise
+            time.sleep(5 * (attempt + 1))
 
 
 def download(run, hour, rawdir):
