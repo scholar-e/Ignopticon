@@ -40,7 +40,9 @@ logging.basicConfig(
 )
 log = logging.getLogger(__name__)
 
-LANDFIRE = "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2025/LF2025_{}_CONUS/ImageServer/exportImage"
+# LANDFIRE_YEAR=2016 for 2018-2021 fires: LF2025 fuels already show those fires' own scars (past_test.py)
+LANDFIRE = ("https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF{0}/LF{0}_{{}}_CONUS/ImageServer/exportImage"
+            .format(os.environ.get("LANDFIRE_YEAR", "2025")))
 LF_ELEV = "https://lfps.usgs.gov/arcgis/rest/services/Landfire_Topo/LF2020_Elev_CONUS/ImageServer/exportImage"
 DEP3 = "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage"
 FETCH_CELL = 30.0

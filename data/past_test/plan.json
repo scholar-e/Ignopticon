@@ -1,0 +1,33 @@
+{
+ "drawn": "2026-12-30T11:48:26+00:00",
+ "population_size": {
+  "2018": 1441,
+  "2019": 520,
+  "2020": 1641,
+  "2021": 2202
+ },
+ "frozen": {
+  "data/sept_test/model_base.txt": "8ff85647d6c4fcaca46d4e47dc17e853ffafc0a87f6138daa9ee3cf00babe283",
+  "data/cell_rank/model.txt": "47fb35f9d6b34c028a583442220260a95b684b6f5e8e3037ec101696890d6cff",
+  "data/area_learn/model.json": "93219b5f5938d72c0e248fafbc8a6373dd38ed2d87f317cf0f44a4e879b6913f",
+  "data/area_learn/rule.json": "894c9171f6cdeb2d9f769ba04bcdaea4cb46e2856b19fbac33c93c000a12b2c9",
+  "data/persist_size/rule.json": "4672882c90b5f29785f87b2b34ec8c8932fa825c8e98ffb8bc8ade2b98b6d0fe",
+  "data/worstcase_v2/rule.json": "4e40412fbdf365e47f57416da47f7d9f3373b1cc2bc65a72d04a0226240a0f11"
+ },
+ "population": "12Z fire-days 2018-2021 (May-Nov, from 2018-07-13) of data/past_weather/rows.csv: FEDS large fire, uncontained WFIGS incident, an outline 18-72 h earlier, and growth > 0.01 km2 at +12 h (without growth the overlap score is undefined)",
+ "sample": "40 fire-days per year, numpy default_rng(0), drawn once, no top-up",
+ "primary": "mean growth IoU at the observed growth area: frozen base cell order minus ELMFIRE order, 95% interval resampling fires",
+ "secondary": [
+  "even ring, wind ellipse",
+  "IoU at the area actually forecast (geo rule) vs ELMFIRE as it is",
+  "share of growth inside the tight worst case",
+  "each year"
+ ],
+ "decision": "none: this measures the current model, nothing is tuned or adopted from it",
+ "caveats": [
+  "LANDFIRE LF2016 fuels, so no fire sees its own scar, but burns since 2017 are missing",
+  "two VIIRS satellites instead of three",
+  "FEDS archive outlines, not the near-real-time ones",
+  "WFIGS containment dates as recorded now"
+ ]
+}
