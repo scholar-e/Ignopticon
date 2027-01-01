@@ -1201,3 +1201,13 @@ Also checked (no change made): the 59 multi-day/h2h fire-days dropped for "no as
 - Primary: among quiet fire-days with a forecast, the share with at least 1 km2 of forecast growth, ours minus ELMFIRE as it is, fires resampled. Secondary: 0.5 and 5 km2, false area, AUC of forecast area for growing (entry 64) vs quiet against ELMFIRE and the recent growth rate, share of alarms on fires that grew, worst-case area.
 - Features are computed in the operational mode that never reads the +12 h outline (checked equal to the cached ones on an August fire). Inputs otherwise as entry 63.
 - Expectation noted in advance: the models were trained on growing fire-days only, so they have no way to forecast "nothing" (minimum one cell) and may overpredict here.
+
+### 66. 2027-01-01 — Result: few false alarms on quiet 2018-2021 fires, but the skill is the recent growth rate (`data/quiet_test/results.md`, plan in entry 65, scored once, out of sample)
+- 318 of 320 fire-days resolved (2 HRRR files missing, 404). 202 had no fresh VIIRS heat, so no forecast (every one had at least one overpass 06-12Z); 116 were simulated (101 fires). Weighted, 25.9% [20.6, 31.4] of quiet fire-days get a forecast at all.
+- Primary, quiet fire-days with a forecast, share with >= 1 km2 of forecast growth: ours 22.1% [14.9, 30.9], ELMFIRE 77.0% [66.3, 87.3], difference -54.9 points [-66.1, -43.4]. At 5 km2: 3.1% vs 35.4%.
+- Mean false area 0.95 km2 vs 13.60; median 0.03 vs 2.75. Tight worst case: mean 8.36, median 0.22.
+- Growing (entry 64) vs quiet by forecast area, AUC: ours 0.824 [0.766, 0.875], ELMFIRE 0.658. The fire's recent growth rate x 12 h alone gives 0.824; ours minus that 0.000 [-0.013, +0.012].
+- In the natural mix, 82.6% [75.8, 88.3] of our >= 1 km2 alarms are on fires that grew (ELMFIRE 63.9%; base rate 59.9%), while 70.3% of growing fire-days are alarmed (ELMFIRE 91.5%).
+- Weak spot: quiet days whose outline had just grown at the issue overpass: 40 of 64 alarmed, against 6 of 52 of the others (unweighted).
+- Reading: the expectation in entry 65 (overprediction on quiet fires) was wrong on average, because the geo area rule follows the recent growth rate. The same rule means the model adds nothing beyond that rate on whether a fire will grow, and it will miss fires that wake up. Its own contribution is where the growth goes (entry 64).
+- Caveats: those in entry 65; growing and quiet fire-days were drawn and simulated in separate runs of the same pipeline.
