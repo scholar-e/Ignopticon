@@ -186,11 +186,26 @@ def prefetch_hrrr(issue):
             list(pool.map(lambda h: hrrr_weather.download_subhourly(run_t, h, str(HRRR_SUBH)), range(HOURS + 1)))
 
 
-def cmd_task(n, only=None):
+def associate(obs, issue, crs):
+    """Keep only the pre-issue heat within 3 km of the latest FEDS outline (edits obs); -> (outline, hot cells in the 6 h before the issue)."""
     from elmfire_perimeters import utc
-    import numpy as np, rasterio, shapely
+    import numpy as np, shapely
     from shapely.geometry import shape
     from pyproj import Transformer
+    known = [p for p in obs['perimeters'] if utc(p['time']) <= utc(issue)]
+    if not known: raise ValueError('no FEDS start')
+    outline = max(known, key=lambda p: utc(p['time']))
+    pr = Transformer.from_crs('EPSG:4326', crs, always_xy=True)
+    g = shapely.transform(shape(outline['geometry']), lambda xy: np.column_stack(pr.transform(xy[:, 0], xy[:, 1]))).buffer(3000)
+    for f in obs['frames']:
+        if utc(f['time']) <= utc(issue):
+            f['cells'] = [c for c in f['cells'] if g.covers(shapely.Point(*pr.transform(c[0], c[1])))]
+    return outline, sum(len(f['cells']) for f in obs['frames'] if utc(issue) - dt.timedelta(hours=6) <= utc(f['time']) <= utc(issue))
+
+
+def cmd_task(n, only=None):
+    from elmfire_perimeters import utc
+    import numpy as np, rasterio
     from perimeter_batch import _worstcase
     only = only or (MEMBERS.split(',') if MEMBERS else None)
     kind, issue, fire, feds = TASKS.read_text().split('\n')[n].split('\t')
@@ -230,16 +245,8 @@ def cmd_task(n, only=None):
         if not built(): raise ValueError('case not ready after build')
         item = next(i for i in case['issues'] if i['issue'] == issue)
         obs = json.loads(Path(item['observed']).read_text())
-        known = [p for p in obs['perimeters'] if utc(p['time']) <= utc(issue)]
-        if not known: raise ValueError('no FEDS start')
-        outline = max(known, key=lambda p: utc(p['time']))
         with rasterio.open(root / 'fire-state.tif') as src: crs = src.crs
-        pr = Transformer.from_crs('EPSG:4326', crs, always_xy=True)
-        g = shapely.transform(shape(outline['geometry']), lambda xy: np.column_stack(pr.transform(xy[:, 0], xy[:, 1]))).buffer(3000)
-        for f in obs['frames']:
-            if utc(f['time']) <= utc(issue):
-                f['cells'] = [c for c in f['cells'] if g.covers(shapely.Point(*pr.transform(c[0], c[1])))]
-        hot = sum(len(f['cells']) for f in obs['frames'] if utc(issue) - dt.timedelta(hours=6) <= utc(f['time']) <= utc(issue))
+        outline, hot = associate(obs, issue, crs)
         st.update(hot_cells_before=hot, latest_perimeter=outline['time'])
         if hot == 0: raise ValueError('no associated VIIRS hot cells in 6 h before issue')
         assoc = dest / 'associated-observed.json'; assoc.write_text(json.dumps(obs, separators=(',', ':')))

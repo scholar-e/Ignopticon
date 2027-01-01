@@ -1192,3 +1192,12 @@ Also checked (no change made): the 59 multi-day/h2h fire-days dropped for "no as
 - By growth size (thirds, looked at after scoring, so descriptive): ours 0.177 / 0.223 / 0.280, ELMFIRE 0.160 / 0.193 / 0.192. Most of the advantage is on larger growth. The worst case still missed 57% of the growth of one of the five largest days (map20210820-2021011421, 40 km2).
 - Reading: August 2026 training carries over to other seasons, with one satellite fewer and 2016 fuels. Not comparable one to one with 0.221 (August, cross-validated) or 0.201 (September): the fires, inputs and outline archive differ.
 - Caveats: only fire-days with growth, so false alarms on quiet fires are not measured; and those in entry 63.
+
+### 65. 2027-01-01 — Plan: false alarms on 2018-2021 fire-days that did not grow, fixed before any run (`scripts/quiet_test.py`, `data/quiet_test/plan.json`)
+- What / why: entry 64 covers growing fire-days only, so it cannot say how often the model forecasts growth that never comes. Same frozen models (sha256 in plan.json), same four seasons; nothing is tuned or adopted.
+- Population: the 12Z fire-days of entry 63 with growth <= 0.01 km2 at +12 h instead of more: 13,264, against 5,804 growing ones, so about 70% of uncontained fire-days are quiet.
+- Sample: per year 20 whose outline grew at the issue overpass itself ("fresh") and 60 whose outline did not ("still"); 320 fire-days, 247 fires, seed 1, drawn once, no top-up. Averages are weighted back to the population.
+- No VIIRS heat within 3 km in the 6 h before the issue means no forecast, hence no false alarm, for ours and ELMFIRE alike. This is checked first and only fires with heat are simulated. The rule moved unchanged into `multiday.associate`, so the screen and the forecast share it.
+- Primary: among quiet fire-days with a forecast, the share with at least 1 km2 of forecast growth, ours minus ELMFIRE as it is, fires resampled. Secondary: 0.5 and 5 km2, false area, AUC of forecast area for growing (entry 64) vs quiet against ELMFIRE and the recent growth rate, share of alarms on fires that grew, worst-case area.
+- Features are computed in the operational mode that never reads the +12 h outline (checked equal to the cached ones on an August fire). Inputs otherwise as entry 63.
+- Expectation noted in advance: the models were trained on growing fire-days only, so they have no way to forecast "nothing" (minimum one cell) and may overpredict here.

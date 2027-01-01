@@ -1,0 +1,41 @@
+{
+ "drawn": "2027-01-01T15:35:49+00:00",
+ "population_size": {
+  "2018 fresh": 213,
+  "2018 grow": 1441,
+  "2018 still": 3156,
+  "2019 fresh": 166,
+  "2019 grow": 520,
+  "2019 still": 2009,
+  "2020 fresh": 230,
+  "2020 grow": 1641,
+  "2020 still": 3968,
+  "2021 fresh": 265,
+  "2021 grow": 2202,
+  "2021 still": 3257
+ },
+ "frozen": {
+  "data/sept_test/model_base.txt": "8ff85647d6c4fcaca46d4e47dc17e853ffafc0a87f6138daa9ee3cf00babe283",
+  "data/cell_rank/model.txt": "47fb35f9d6b34c028a583442220260a95b684b6f5e8e3037ec101696890d6cff",
+  "data/area_learn/model.json": "93219b5f5938d72c0e248fafbc8a6373dd38ed2d87f317cf0f44a4e879b6913f",
+  "data/area_learn/rule.json": "894c9171f6cdeb2d9f769ba04bcdaea4cb46e2856b19fbac33c93c000a12b2c9",
+  "data/persist_size/rule.json": "4672882c90b5f29785f87b2b34ec8c8932fa825c8e98ffb8bc8ade2b98b6d0fe",
+  "data/worstcase_v2/rule.json": "4e40412fbdf365e47f57416da47f7d9f3373b1cc2bc65a72d04a0226240a0f11"
+ },
+ "population": "12Z fire-days as entry 63 (same archive, incident match, uncontained, outline 18-72 h earlier, from 2018-07-13) but with growth <= 0.01 km2 at +12 h; the 1% without any +12 h outline are left out",
+ "sample": "per year {'fresh': 20, 'still': 60}, default_rng(1), drawn once, no top-up; every average is weighted back to the population (year x stratum)",
+ "no_forecast": "no VIIRS heat within 3 km of the outline in the 6 h before the issue: no forecast is issued, so no false alarm, for ours and ELMFIRE alike",
+ "primary": "among quiet fire-days with a forecast: share with at least 1 km2 of forecast growth, ours minus ELMFIRE as it is, 95% interval resampling fires",
+ "secondary": [
+  "shares at 0.5 and 5 km2, mean and median false area",
+  "AUC of forecast area, growing (entry 64, 139 fire-days) vs quiet: ours, ELMFIRE, recent growth rate x 12 h",
+  "at 1 km2: share of alarms on fires that did grow, in the natural mix",
+  "tight worst-case area on quiet days"
+ ],
+ "decision": "none: nothing is tuned or adopted from it",
+ "caveats": [
+  "growth is FEDS growth: cloud, smoke or a missed overpass can hide real growth",
+  "the models were trained on growing fire-days only",
+  "same input limits as entry 63"
+ ]
+}

@@ -63,7 +63,6 @@ def outlines(row):
 
 def cmd_sample():
     import numpy as np
-    from shapely.geometry import mapping
     if (OUT / 'tasks.txt').exists():
         sys.exit('tasks.txt exists: the sample is drawn once')
     rows = [r for r in csv.DictReader(open('data/past_weather/rows.csv')) if r['year'] in YEARS and r['day'] >= FIRST]
@@ -74,6 +73,17 @@ def cmd_sample():
     pick.sort(key=lambda r: (r['day'], r['fire']))
     with ThreadPoolExecutor(8) as p:
         P = list(p.map(outlines, pick))
+    cont = write_cases(OUT, pick, P)
+    for tag, f in cont.items():
+        Path(f'data/multiday/containment_{tag}.json').write_text(json.dumps(dict(source='WFIGS via scripts/past_weather.py', fires=f)))
+    (OUT / 'plan.json').write_text(json.dumps(dict(drawn=dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'), population_size=size,
+                                                   frozen={p: sha(p) for p in FROZEN}, **PLAN), indent=1) + '\n')
+    log.info('%d fire-days of %d fires on %d days, population %s', len(pick), len({r['fire'] for r in pick}), len(cont), size)
+
+
+def write_cases(OUT, pick, P):
+    """tasks.txt, catalog.csv and feds/DAY/ snapshots of the picked fire-days (year, day, fire) -> {day: {feds id: containment}}."""
+    from shapely.geometry import mapping
     OUT.mkdir(exist_ok=True); snaps, cont, cat, lines = {}, {}, [], []
     for r, per in zip(pick, P):
         d = dt.date.fromisoformat(r['day']); tag = d.strftime('%Y%m%d'); issue = f'{d}T12:00'
@@ -88,14 +98,10 @@ def cmd_sample():
     for (tag, t), f in snaps.items():
         p = OUT / 'feds' / tag; p.mkdir(parents=True, exist_ok=True)
         (p / f'{t[:10]}-{t[11:13]}00.json').write_text(json.dumps(dict(time=t, features=f)))
-    for tag, f in cont.items():
-        Path(f'data/multiday/containment_{tag}.json').write_text(json.dumps(dict(source='WFIGS via scripts/past_weather.py', fires=f)))
     with open(OUT / 'catalog.csv', 'w', newline='') as f:
         w = csv.DictWriter(f, cat[0]); w.writeheader(); w.writerows(cat)
-    (OUT / 'plan.json').write_text(json.dumps(dict(drawn=dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'), population_size=size,
-                                                   frozen={p: sha(p) for p in FROZEN}, **PLAN), indent=1) + '\n')
     (OUT / 'tasks.txt').write_text('\n'.join(lines) + '\n')
-    log.info('%d fire-days of %d fires on %d days, population %s', len(lines), len({l.split('\t')[3] for l in lines}), len(cont), size)
+    return cont
 
 
 def state(issue, fire):
