@@ -1211,3 +1211,12 @@ Also checked (no change made): the 59 multi-day/h2h fire-days dropped for "no as
 - Weak spot: quiet days whose outline had just grown at the issue overpass: 40 of 64 alarmed, against 6 of 52 of the others (unweighted).
 - Reading: the expectation in entry 65 (overprediction on quiet fires) was wrong on average, because the geo area rule follows the recent growth rate. The same rule means the model adds nothing beyond that rate on whether a fire will grow, and it will miss fires that wake up. Its own contribution is where the growth goes (entry 64).
 - Caveats: those in entry 65; growing and quiet fire-days were drawn and simulated in separate runs of the same pipeline.
+
+### 67. 2027-01-01 — Plan: a model for whether a fire grows at all in 12 h (`scripts/stop_wake.py`), fixed before any model was trained
+- What / why: entry 66 found that our forecast area separates growing from quiet fires no better than the recent growth rate. This trains on both kinds. Two cases: "stop" (fresh FEDS heat at the issue) and "wake-up" (none, but heat within 5 days; FEDS closes a fire after that).
+- Rows: every uncontained, WFIGS-matched 12Z FEDS fire-day May-Nov with outlines 18-72 h before and +12 h after: 13,015 in 2018-2021, 3,652 in 2026. Target: growth > 0.01 km2. FEDS heat agrees with the VIIRS screen of entry 65 on 258 of 320 quiet fire-days.
+- Data trap: in the 2026 NRT feed `t` repeats the last heat time for quiet fires and the real time is only in `primarykey`. Entry 62 used `t`; its rows are growing fire-days, which are not affected.
+- Inputs: growth history; then FEDS heat (new detections, FRP, active line length, time since heat); then gridMET weather of the day before (known at issue); then of the day itself (observed, so an upper bound for forecast weather, never frozen).
+- Development: 2018-2021, leave one year out, trees with fixed settings, no tuning. Primary: AUC on "stop" against the recent growth rate alone, fires resampled.
+- Freeze: history + heat; the day-before weather joins only if its development gain is at least +0.005 AUC with an interval above 0 on "stop". Then one test on 2026. Use it only if the 2026 "stop" gain over the recent rate has an interval above 0. "Wake-up" is secondary.
+- Caveat: the 2026 outlines were used for the growth-area and cell models (August) and entry 62, but never for this question.

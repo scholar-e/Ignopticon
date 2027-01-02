@@ -43,19 +43,19 @@ def get(url):
                 raise
 
 
-def month(job):
-    """[(fire, time, km2, box)] of one month."""
+def month(job, extra=()):
+    """[(year, fire, time, km2, *box, *extra properties)] of one month."""
     y, m = job; col = 'nrt' if y == 2026 else 'archive'; out, off = [], 0
     while True:
         d = get(FEDS % col + urllib.parse.urlencode({
             'datetime': f'{y}-{m:02d}-01T00:00:00Z/{y}-{m:02d}-{calendar.monthrange(y, m)[1]}T23:59:59Z', 'limit': 2000, 'offset': off,
-            'properties': 'fireid,t,farea,region', 'bbox-only': 'true'}))
+            'properties': ','.join(['fireid,t,farea,region', *extra]), 'bbox-only': 'true'}))
         f = d['features']; off += len(f)
         for x in f:
             p = x['properties']
             if p.get('region') in (None, 'CONUS') and x['geometry']:
                 xy = np.array(x['geometry']['coordinates'][0])[:, :2]
-                out.append((y, p['fireid'], dt.datetime.fromisoformat(p['t'][:19]), p['farea'], *xy.min(0), *xy.max(0)))
+                out.append((y, p['fireid'], dt.datetime.fromisoformat(p['t'][:19]), p['farea'], *xy.min(0), *xy.max(0), *(p.get(k) for k in extra)))
         if not f or off >= d['numberMatched']:
             return out
 
