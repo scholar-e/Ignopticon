@@ -1,0 +1,36 @@
+{
+ "frozen": "2027-01-02T03:03:38+00:00",
+ "arm": "history + heat",
+ "columns": [
+  "log_size",
+  "age",
+  "doy",
+  "grow12",
+  "grow24",
+  "grow48",
+  "grow96",
+  "since_grow",
+  "n_grow96",
+  "new12",
+  "new24",
+  "new48",
+  "new96",
+  "frp0",
+  "frp12",
+  "line0",
+  "line12",
+  "since_heat",
+  "log_pix",
+  "log_perim"
+ ],
+ "trained_on": [
+  2018,
+  2019,
+  2020,
+  2021
+ ],
+ "sha256": {
+  "active": "42865163d34fe7f6fd91b12cc6eb8b6388317a09e191c58654b41aa416b2f1cb",
+  "still": "d003d62a8efa49faedf17588f9d6ac1d4565708182bb9bba0e87781622033a7c"
+ }
+}

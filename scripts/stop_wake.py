@@ -163,6 +163,31 @@ def sim():
     return L
 
 
+def cmd_freeze():
+    if (OUT / 'rule.json').exists():
+        sys.exit('rule.json exists: frozen')
+    D = pd.read_csv(OUT / 'rows.csv'); D = D[D.year.isin(DEV)]; cols = ARMS['history + heat']; sha = {}
+    for s, (_, pick) in SETS.items():
+        f = OUT / f'model_{s}.txt'; fit(D[pick(D)], cols).save_model(str(f)); sha[s] = hashlib.sha256(f.read_bytes()).hexdigest()
+    (OUT / 'rule.json').write_text(json.dumps(dict(frozen=dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'), arm='history + heat', columns=cols,
+                                                   trained_on=list(DEV), sha256=sha), indent=1) + '\n')
+
+
+def cmd_test():
+    import lightgbm as lgb
+    if (OUT / 'test.md').exists():
+        sys.exit('test.md exists: tested once')
+    rule = json.loads((OUT / 'rule.json').read_text()); D = pd.read_csv(OUT / 'rows.csv'); D = D[D.year == 2026]
+    L = ['# Will it grow in 12 h? Frozen model (2018-2021) on 2026, tested once', '', 'Intervals resample fires.']
+    for s, (title, pick) in SETS.items():
+        f = OUT / f'model_{s}.txt'; assert hashlib.sha256(f.read_bytes()).hexdigest() == rule['sha256'][s]
+        d = D[pick(D)].reset_index(drop=True); p = lgb.Booster(model_file=str(f)).predict(d[rule['columns']].values)
+        d.assign(p=p)[['fire', 'day', 'growth', 'grow24', 'p']].to_csv(OUT / f'test_{s}.csv', index=False)
+        L += ['', f'## {title}', '', *table(d, {'history + heat (frozen)': p}), '', '| forecast chance | fire-days | mean forecast | grew |', '|---|---|---|---|']
+        b = pd.cut(p, [0, .1, .25, .5, .75, .9, 1]); L += [f'| {k} | {len(q)} | {q.p.mean():.2f} | {(q.growth > .01).mean():.2f} |' for k, q in d.assign(p=p).groupby(b, observed=True)]
+    (OUT / 'test.md').write_text('\n'.join(L) + '\n'); log.info('\n' + '\n'.join(L))
+
+
 def cmd_check():
     a = np.array; assert auc(a([3., 1, 2, 1]), a([True, True, False, False]), np.ones(4))[0] == 2.5 / 4
     t0 = dt.datetime(2020, 8, 1, 12); s = {t0 + H(12 * k): (1. + k, None, k, 2., .5, 3, 4.) for k in range(6)}; ts = sorted(s); t = ts[3]
