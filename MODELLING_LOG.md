@@ -1220,3 +1220,12 @@ Also checked (no change made): the 59 multi-day/h2h fire-days dropped for "no as
 - Development: 2018-2021, leave one year out, trees with fixed settings, no tuning. Primary: AUC on "stop" against the recent growth rate alone, fires resampled.
 - Freeze: history + heat; the day-before weather joins only if its development gain is at least +0.005 AUC with an interval above 0 on "stop". Then one test on 2026. Use it only if the 2026 "stop" gain over the recent rate has an interval above 0. "Wake-up" is secondary.
 - Caveat: the 2026 outlines were used for the growth-area and cell models (August) and entry 62, but never for this question.
+
+### 68. 2027-01-01 — Result: whether a fire grows is predictable beyond its recent growth rate (`data/stop_wake/{dev,test}.md`, plan in entry 67)
+- Test, frozen on 2018-2021, scored once on 2026 (out of sample). "Stop" (fresh heat, 1,482 fire-days, 215 fires, 72% grew): AUC 0.814 [0.784, 0.841] vs recent growth rate 0.714, +0.100 [+0.073, +0.130]. Passes the rule of entry 67. Flagging 90% of growing fire-days also flags 51% of quiet ones (recent rate 63%).
+- "Wake-up" (no fresh heat, heat within 5 days, 2,170 fire-days, 15% grew): 0.791 vs 0.762, +0.029 [+0.001, +0.054]; just above 0.
+- Chances are close to what happened on 2026 (e.g. forecast 0.96 / grew 0.94, 0.38 / 0.30, 0.04 / 0.04), slightly high in the middle.
+- Development (2018-2021, leave one year out): "stop" 0.823 vs 0.759, +0.064 [+0.052, +0.079], every year better. FEDS heat gives +0.042 over growth history. Weather of the day before +0.001 (left out by the rule). Observed weather of the day itself +0.027 [+0.021, +0.035] more: an upper bound for forecast weather.
+- On 232 of the 255 fire-days simulated for entries 64 and 66 (development, matched ones only): 0.799 vs 0.748 for our forecast area, +0.051 [+0.005, +0.100]. Most unmatched ones should be fires without FEDS heat for 5 days (not checked), so 0.748 is not comparable with the 0.824 of entry 66.
+- Status: accepted as a growth chance, not yet connected to the forecast, map or area rule. Whether it improves the forecast area or its overlap is not tested.
+- Caveats: growth is FEDS growth > 0.01 km2, so cloud and smoke hide some; the next outline is the same afternoon, so this is morning-to-afternoon growth; gridMET is a daily mean.
